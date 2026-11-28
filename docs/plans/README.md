@@ -10,6 +10,7 @@ Per workspace rule `.agents/rules/gap-tracking.md`:
 | # | Title | Target Scope | Status |
 |---|-------|--------------|--------|
 | [0006](0006-design-review-2026-11.md) | tantra-docs design review (2026-11): publishing, generated references & operator documentation | `mkdocs.yml`, `.github/workflows/`, `docs/operations/`, `docs/api/`, `docs/gaps/` | Proposed (2026-11-23) |
+| [0007](0007-autonomous-research-use-cases-and-mcp-acp-guides.md) | Autonomous Verifiable Research Use-Case Guides (UC1–UC3) & Dual-Mode MCP/ACP → Research Tab Sync | `docs/ai/`, `docs/user-guide/`, `mkdocs.yml` | Proposed (2026-11-28) — gap `0007`; root plan `docs/plans/0024` |
 
 0004 and 0005 are implemented (see below).
 
