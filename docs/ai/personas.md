@@ -1,6 +1,6 @@
 # Agent Personas
 
-Tantra defines 9 canonical agent personas (from `tantra-agent-prompt/src/persona.rs`). A persona
+Tantra defines 9 canonical agent personas (from `tantra-agent-core/src/prompt/persona.rs`). A persona
 is a fixed professional lens: it fixes the role, framing, and review priorities used when the AI
 layer generates, critiques, or validates a research hypothesis. The research loop and the prompt
 builder select personas per task, so a single thesis can be examined from several angles before

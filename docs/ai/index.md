@@ -81,8 +81,8 @@ NoFX untrusted-AI principle (LLMs propose; `tantra-risk` gates):
 | MCP server | `tantra-agent-mcp` | 22 tools (6 base, 13 quantitative, 3 discovery) over stdio and SSE/HTTP; Two-Tier Gateway Discovery (`tantra_search_tools` / `tantra_describe_tool` / `tantra_read_result`) |
 | Analytics engines | `tantra-agent-analytics` | DSR, PBO, walk-forward, regime classification, cointegration, cost stress, Monte Carlo, tearsheet |
 | Genetic synthesizer | `tantra-agent-genetic` | StockSharp Odysseus-style genetic programming & rule-tree strategy synthesizer |
-| Forecasting | `tantra-agent-forecast` | ARIMA, ETS, TBATS, Theta, gradient boost |
-| Panel econometrics | `tantra-agent-panel` | Fama-MacBeth, fixed effects, GMM, asset pricing |
+| Forecasting | `tantra-agent-analytics::forecast` | ARIMA, ETS, TBATS, Theta, gradient boost |
+| Panel econometrics | `tantra-agent-analytics::panel` | Fama-MacBeth, fixed effects, GMM, asset pricing |
 | Reports | `tantra-agent-report` | Typst/Markdown quantitative tearsheet & PDF report generator |
 | Conversational assistant | `tantra-agent-chat` | Turn state machine, `ToolRisk` levels (ReadOnly/LocalWrite/External/Execute), headless CLI runner |
 
