@@ -87,7 +87,7 @@ Market data endpoints (instruments, quotes, bars, depth)
 | `POST` | `/bars` | trade | Ingest tick/bar data | — | JSON (≤ 16384 KiB) | JSON |
 | `GET` | `/bars/{id}` | read | Historical bars for an instrument | `from`?, `to`?, `timeframe`? | — | JSON |
 | `GET` | `/depth/{id}` | read | Order book depth for an instrument | — | — | JSON |
-| `GET` | `/instruments` | read | List all instruments | — | — | array of `InstrumentId` |
+| `GET` | `/instruments` | read | List or fuzzy-search instruments | `exchange`?, `symbol`?, `q`?, `limit`? | — | array of `InstrumentId` |
 | `GET` | `/instruments/{id}` | read | Fetch a single instrument reference | — | — | JSON |
 | `GET` | `/options/chain` | read | Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain | `symbol`, `expiry`?, `as_of`? | — | `ResponseEnvelope_for_OptionsChainResponse` |
 | `GET` | `/quotes` | read | Get latest quotes | — | — | JSON |
