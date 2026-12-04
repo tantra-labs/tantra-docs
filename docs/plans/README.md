@@ -10,7 +10,6 @@ Per workspace rule `.agents/rules/gap-tracking.md`:
 | # | Title | Target Scope | Status |
 |---|-------|--------------|--------|
 | [0006](0006-design-review-2026-11.md) | tantra-docs design review (2026-11): publishing, generated references & operator documentation | `mkdocs.yml`, `.github/workflows/`, `docs/operations/`, `docs/api/`, `docs/gaps/` | Proposed (2026-11-23) |
-| [0007](0007-autonomous-research-use-cases-and-mcp-acp-guides.md) | Autonomous Verifiable Research Use-Case Guides (UC1–UC3) & Dual-Mode MCP/ACP → Research Tab Sync | `docs/ai/`, `docs/user-guide/`, `mkdocs.yml` | Proposed (2026-11-28) — gap `0007`; root plan `docs/plans/0024` |
 
 0004 and 0005 are implemented (see below).
 
@@ -18,6 +17,7 @@ Per workspace rule `.agents/rules/gap-tracking.md`:
 
 | # | Title | Target Scope | Implemented In |
 |---|-------|--------------|----------------|
+| 0007 | Autonomous Verifiable Research Use-Case Guides (UC1–UC3) & Dual-Mode MCP/ACP → Research Tab Sync | `docs/ai/`, `docs/user-guide/`, `mkdocs.yml` | Implemented 2026-12-04 (`4896696`, `8a5a240`) — dossier reference page, UC1–UC3 guides, HTTP MCP + ACP setup; gap `0007` closed; `mkdocs build --strict` green |
 | 0005 | Headless User Guide & Installation Guide — pre-UI daily-driver manual (CLI / REST / Python / AI) + superproject installation rewrite | `docs/user-guide/`, `docs/getting-started/` | Implemented 2026-11-16 — `docs/user-guide/` (index, cli, rest-api, python, ai), rewritten `installation.md` + `first-backtest.md` + `loading-data.md`, nav + home/getting-started indexes wired; paper trading cross-linked to `docs/paper-trading/` (plan 0004); `mkdocs build --strict` green |
 | 0004 | Paper Trading Exchange User Guide — CLI / REST+WS / Python SDK / web coverage of the paper exchange | `docs/paper-trading/` | Implemented 2026-11-16 (T14.15) — `index.md`, `python.md`, `cli.md`, `rest-ws.md`, `web.md`; nav + home index wired; `mkdocs build --strict` green |
 | 0002 | Documenting the Fincept/Quantcept Mapping and the Free-Tier LLM Backend | `docs/ai/` | Implemented in commit `1267490` (`docs/ai/fincept-vs-quantcept.md` and `docs/ai/omniroute_setup.md`) |
