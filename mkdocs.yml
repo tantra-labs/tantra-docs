@@ -137,6 +137,10 @@ nav:
       - MCP Gateway: ai/mcp_gateway.md
       - Result Protocol: ai/result_protocol.md
       - Verifiable Research Dossiers: ai/verifiable-research-dossiers.md
+      - Research Use Cases:
+          - "UC1: Lump Sum": ai/use-cases/uc1-lump-sum.md
+          - "UC2: Options Suitability": ai/use-cases/uc2-options-suitability.md
+          - "UC3: SIP Swing": ai/use-cases/uc3-sip-swing.md
       - Personas: ai/personas.md
       - MCP Clients:
           - Claude Code: ai/clients/claude_code.md

@@ -4,7 +4,7 @@
 
 - [Home](https://docs.tantra-labs.io/): Tantra documentation home.
 - [MCP Quickstart](https://docs.tantra-labs.io/getting-started/mcp/): install the tantra CLI, launch the MCP gateway, and run your first tool.
-- [MCP Gateway](https://docs.tantra-labs.io/ai/mcp_gateway/): the 22-tool MCP gateway reference — transports, Two-Tier Gateway Discovery, and the full tool catalog.
+- [MCP Gateway](https://docs.tantra-labs.io/ai/mcp_gateway/): the 22-tool MCP gateway reference — transports, Two-Tier Gateway Discovery, and the full tool catalog. Also served over HTTP at `/api/v2/mcp`, with an ACP WebSocket at `/api/v2/acp`.
 - [Universal Result Protocol](https://docs.tantra-labs.io/ai/result_protocol/): the tantra/result/v1 envelope every tool returns.
 - [Agent Personas](https://docs.tantra-labs.io/ai/personas/): the 9 canonical agent personas.
 - [Quantitative Toolsets](https://docs.tantra-labs.io/ai/toolsets/): index of the 15 quantitative engines.

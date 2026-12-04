@@ -495,6 +495,23 @@ Every config points the client at the stdio transport:
 }
 ```
 
+## 7a. HTTP and ACP transports
+
+The runtime also serves the gateway over HTTP, next to the stdio setup above.
+
+- **HTTP MCP**: `POST /api/v2/mcp` (JSON-RPC) and `DELETE /api/v2/mcp`. `initialize` returns an
+  `Mcp-Session-Id` response header; every later call must send it. Sessions are caller-scoped
+  (another caller gets 404; a request without a token gets 401) and `DELETE` closes the session (204). A per-caller session quota
+  applies (503 when exceeded). Missing header: 400.
+- **Auth**: bearer token. Start the server with `tantra serve --tokens-file <file>` and send
+  `Authorization: Bearer <token>`.
+- **ACP**: `GET /api/v2/acp` upgrades to a WebSocket carrying the Agent Client Protocol
+  (newline-delimited JSON-RPC, one message per text frame) for the Tantra chat agent. Optional
+  `?workspace=` scopes sessions; same caller auth.
+- `--approval-queue` is a pending flag (tantra-ui gap 0013), not yet available.
+
+See [Verifiable research dossiers](verifiable-research-dossiers.md) for the workflow built on this.
+
 ---
 
 ## 8. Verification

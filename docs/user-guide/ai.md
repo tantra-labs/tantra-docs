@@ -76,6 +76,15 @@ can call the same 22 quantitative tools. Step-by-step guides:
 [VS Code](../ai/clients/vs_code.md), [Gemini CLI](../ai/clients/gemini.md).
 Quickstart: [MCP Quickstart](../getting-started/mcp.md).
 
+### Remote HTTP and ACP
+
+With `tantra serve --tokens-file <file>`, the same tools are served over HTTP MCP at
+`/api/v2/mcp` (bearer token; `initialize` returns an `Mcp-Session-Id` header to send on later
+calls; `DELETE` closes the session; per-caller session quota) and the chat agent over an ACP
+WebSocket at `/api/v2/acp`. `--approval-queue` is pending (tantra-ui gap 0013). See the
+[MCP Gateway reference](../ai/mcp_gateway.md) and
+[Verifiable research dossiers](../ai/verifiable-research-dossiers.md).
+
 ## Autonomous Jobs: `tantra jobs`
 
 Schedule the agent to run research on a cron schedule, with budgets and an
