@@ -1,14 +1,14 @@
 # DDD Bounded Context Conflicts & Resolutions
 
-> **[STATUS: IMPLEMENTED]** — Migration from `honba-workspace` to `tantra-labs`; 7 of 9 conflicts resolved, 1 HIGH priority (Zero-I/O) in progress, 1 partial (Screener/Signal ownership).
+> **[STATUS: IMPLEMENTED]** — Workspace modularization into `tantra-labs`; 7 of 9 conflicts resolved, 1 HIGH priority (Zero-I/O) in progress, 1 partial (Screener/Signal ownership).
 >
-> This document identifies **DDD bounded context conflicts** that arose during the migration from `honba-workspace` to `tantra-labs` (the **new design**). Each conflict is mapped to its resolution, with responsibility assignments and dependency ordering.
+> This document identifies **DDD bounded context conflicts** that arose during the modularization into `tantra-labs` (the **new design**). Each conflict is mapped to its resolution, with responsibility assignments and dependency ordering.
 
 ---
 
 ## Executive Summary
 
-The migration from `honba-workspace` to `tantra-labs` introduced a strict DDD architecture with 15 bounded repositories across 6 layers. During this migration, 9 bounded-context conflicts were identified. This document records each conflict, the old (`honba-*`) state, the new (`tantra-*`) state, and the resolution.
+Modularization into `tantra-labs` introduced a strict DDD architecture with 15 bounded repositories across 6 layers. During this migration, 9 bounded-context conflicts were identified. This document records each conflict, the legacy pre-modularization state, the new (`tantra-*`) state, and the resolution.
 
 Overall status: **7/9 Resolved** | **1 HIGH Priority** (Zero-I/O domain purity) | **1 Partial** (Screener/Signal ownership).
 
@@ -54,7 +54,7 @@ See [Architectural Layers & Bounded Context Topology](architecture_layers.md) fo
 
 ### Conflict #1: Shared Kernel Bloat
 
-| Aspect | `honba-core` (Old) | `tantra-core` (New) | Resolution |
+| Aspect | Legacy Core (Old) | `tantra-core` (New) | Resolution |
 |:-------|:-------------------|:---------------------|:-----------|
 | **Portfolio Snapshot Types** | Included `PortfolioSnapshot`, `PortfolioPosition`, `PortfolioHolding`, `PortfolioTotals`, `PortfolioGreeks` | **MOVED** to `tantra-runtime-persistence` as repository read models | ✅ Clean separation: Domain events in core, read models in application layer |
 | **Screener Types** | Included `ScreenerScanRequest`, `ScreenerRow`, `FilterOp`, `MetricDefinition`, `Signal` | **MOVED** to `tantra-runtime` (strategy) or `tantra-ui` (UI) | ⚠️ **PENDING**: Decide between runtime (domain signals) vs UI (screening UI) |
@@ -71,7 +71,7 @@ See [Architectural Layers & Bounded Context Topology](architecture_layers.md) fo
 
 ### Conflict #2: Portfolio Aggregate Responsibility
 
-| Aspect | `honba-kokoro-portfolio` (Old) | `tantra-ledger-portfolio` (New) | Resolution |
+| Aspect | Legacy Portfolio (Old) | `tantra-ledger-portfolio` (New) | Resolution |
 |:-------|:-------------------------------|:---------------------------------|:-----------|
 | **FIFO Tax-Lot Matching** | Embedded in `InMemoryPositionRepository` (application layer) | **ENCAPSULATED** in `Portfolio` aggregate root | ✅ Correct - business logic in domain |
 | **Tax Lot Types** | Separate `Fitolot`, `CostBasisLot`, `TaxLot` | **UNIFIED** into single `TaxLot` entity | ✅ Correct - single canonical model |
@@ -87,9 +87,9 @@ See [Architectural Layers & Bounded Context Topology](architecture_layers.md) fo
 
 ### Conflict #3: Exchange / ProductType Unification
 
-| Aspect | `honba-*` (Old) | `tantra-*` (New) | Resolution |
+| Aspect | Legacy (Old) | `tantra-*` (New) | Resolution |
 |:-------|:----------------|:------------------|:-----------|
-| **Exchange Enum** | Redefined in `honba-kokoro-oms`, `honba-kokoro-ledger`, `honba-me-market`, `honba-te-*` | **CANONICAL** in `tantra-core::Exchange` with variants `{Nse, Bse, Nfo, Mcx, Cds}` | ✅ Correct - single source of truth |
+| **Exchange Enum** | Redefined in legacy OMS, ledger, market, and execution crates | **CANONICAL** in `tantra-core::Exchange` with variants `{Nse, Bse, Nfo, Mcx, Cds}` | ✅ Correct - single source of truth |
 | **Product Type** | Redefined in multiple places | **ADDED** to `tantra-core::ProductType` (if missing) | ⚠️ **VERIFY**: Ensure `ProductType::{Delivery, Intraday, Margin, CoverOrder, BracketOrder}` exists |
 
 **Status**: ✅ RESOLVED (Exchange) | ⚠️ VERIFY (ProductType)
@@ -110,13 +110,13 @@ pub enum ProductType {
 
 ### Conflict #4: Market Finance Ownership
 
-| Aspect | `honba-me-market` (Old) | `tantra-market-*` (New) | Resolution |
+| Aspect | Legacy Market (Old) | `tantra-market-*` (New) | Resolution |
 |:-------|:------------------------|:-----------------------|:-----------|
-| **Indian Market Profile** | `honba-me-market` owned `NseCalendar`, `CostModel`, `FnoContract`, statutory costs | **ASSIGNED** to `tantra-market-finance` | ✅ Correct |
+| **Indian Market Profile** | legacy market crate owned `NseCalendar`, `CostModel`, `FnoContract`, statutory costs | **ASSIGNED** to `tantra-market-finance` | ✅ Correct |
 | **Cost Schedule** | STT, Stamp Duty, GST, SEBI, Exchange turnover | **ASSIGNED** to `tantra-market-finance::india::costs` | ✅ Correct |
 | **Macro/Financial Series** | Mixed with market data | **ASSIGNED** to `tantra-market-finance` | ✅ Correct |
 
-**Sub-Crate Split**: `honba-me-feed` → `tantra-market-feed` + `tantra-market-store`
+**Sub-Crate Split**: legacy feed crate → `tantra-market-feed` + `tantra-market-store`
 
 | `tantra-market-feed` | `tantra-market-store` |
 |:---------------------:|:---------------------:|
@@ -131,11 +131,11 @@ pub enum ProductType {
 
 ### Conflict #5: Zero-I/O Domain Purity
 
-| Crate | `honba-*` Dependencies | `tantra-*` Dependencies | Status |
+| Crate | Legacy Dependencies | `tantra-*` Dependencies | Status |
 |:------|:----------------------|:------------------------|:-------|
 | `tantra-core` | No async | No `tokio` | ✅ Compliant |
 | `tantra-risk` | No async | No `tokio` | ✅ Compliant |
-| `tantra-ledger` | `honba-kokoro` had `tokio` | **MUST REMOVE** `tokio` from workspace | 🚧 **IN PROGRESS** |
+| `tantra-ledger` | legacy ledger had `tokio` | **MUST REMOVE** `tokio` from workspace | 🚧 **IN PROGRESS** |
 | `tantra-ledger-oms` | Had `#[tokio::test]` | Synchronous only with `now: DateTime<Utc>` | 🚧 **IN PROGRESS** |
 | `tantra-ledger-portfolio` | Had `async fn` methods | Synchronous with explicit timestamp | 🚧 **IN PROGRESS** |
 | `tantra-market-*` | Mixed `tokio`/`async-trait` | Compute crates: no `tokio`; Adapters: `tokio` OK | 🚧 **IN PROGRESS** |
@@ -154,10 +154,10 @@ pub enum ProductType {
 
 | Component | Old Location | New Location | Responsibility |
 |:----------|:-------------|:-------------|:---------------|
-| **Zerodha Kite Wire Format** | `honba-te-zerodha` (mixed) | `tantra-exec-zerodha` | ✅ ACL: `zerodha_proto` ↔ `tantra_core` |
-| **Upstox Protobuf Wire** | `honba-te-upstox` (mixed) | `tantra-exec-upstox` | ✅ ACL: `upstox_proto` ↔ `tantra_core` |
-| **Angel One SmartAPI** | `honba-te-angelone` (mixed) | `tantra-exec-angelone` | ✅ ACL: `angelone_json` ↔ `tantra_core` |
-| **Risk Engine Integration** | `honba-te-router` called `honba_mon::RiskEngine` | `tantra-exec-router` calls `tantra_risk::RiskEngine` | ✅ ACL: Risk check before broker order |
+| **Zerodha Kite Wire Format** | legacy Zerodha adapter (mixed) | `tantra-exec-zerodha` | ✅ ACL: `zerodha_proto` ↔ `tantra_core` |
+| **Upstox Protobuf Wire** | legacy Upstox adapter (mixed) | `tantra-exec-upstox` | ✅ ACL: `upstox_proto` ↔ `tantra_core` |
+| **Angel One SmartAPI** | legacy Angel One adapter (mixed) | `tantra-exec-angelone` | ✅ ACL: `angelone_json` ↔ `tantra_core` |
+| **Risk Engine Integration** | legacy router called monolithic `RiskEngine` | `tantra-exec-router` calls `tantra_risk::RiskEngine` | ✅ ACL: Risk check before broker order |
 
 **Status**: ✅ RESOLVED (ACL pattern established, implementation pending)
 
@@ -167,11 +167,11 @@ pub enum ProductType {
 
 | Type | Old Location | New Location | Reason |
 |:-----|:-------------|:-------------|:-------|
-| `PortfolioSnapshot` | `honba-core` (shared kernel) | `tantra-runtime-persistence` | Repository read model (application layer) |
-| `PortfolioPosition` | `honba-core` (shared kernel) | `tantra-runtime-persistence` | Repository read model |
-| `PortfolioHolding` | `honba-core` (shared kernel) | `tantra-runtime-persistence` | Repository read model |
-| `PortfolioTotals` | `honba-core` (shared kernel) | `tantra-runtime-persistence` | Repository read model |
-| `PortfolioGreeks` | `honba-core` (shared kernel) | `tantra-runtime-persistence` | Repository read model |
+| `PortfolioSnapshot` | legacy shared kernel | `tantra-runtime-persistence` | Repository read model (application layer) |
+| `PortfolioPosition` | legacy shared kernel | `tantra-runtime-persistence` | Repository read model |
+| `PortfolioHolding` | legacy shared kernel | `tantra-runtime-persistence` | Repository read model |
+| `PortfolioTotals` | legacy shared kernel | `tantra-runtime-persistence` | Repository read model |
+| `PortfolioGreeks` | legacy shared kernel | `tantra-runtime-persistence` | Repository read model |
 | `PortfolioSnapshot` (domain) | N/A | `tantra-ledger-portfolio::AccountState` | Domain state machine |
 
 **Status**: ✅ RESOLVED (read models moved to application layer)
@@ -186,7 +186,7 @@ pub enum ProductType {
 
 | Crate | Old Pattern | New Pattern | Status |
 |:------|:-----------|:-----------|:-------|
-| `honba-*` | `#[cfg(test)] mod tests` inline in `src/` | `crates/*/tests/*.rs` | 🚧 Migration in progress |
+| Legacy crates | `#[cfg(test)] mod tests` inline in `src/` | `crates/*/tests/*.rs` | 🚧 Migration in progress |
 | `tantra-*` | — | Strict parallel `tests/` directory | ✅ Policy established |
 
 **Rule**:
@@ -201,9 +201,9 @@ pub enum ProductType {
 
 ### Conflict #9: Agent-Runtime Dependency Cycle
 
-| Aspect | `honba-nou` (Old) | `tantra-agent` (New) | Resolution |
+| Aspect | Legacy Agent (Old) | `tantra-agent` (New) | Resolution |
 |:-------|:-----------------|:---------------------|:-----------|
-| **Dependency on Strategy** | `honba-nou-trader-loop` → `honba-ya-strategy` | `tantra-agent-trader-loop` → `tantra_risk` only | ✅ Cycle broken |
+| **Dependency on Strategy** | legacy trader-loop → legacy strategy | `tantra-agent-trader-loop` → `tantra_risk` only | ✅ Cycle broken |
 | **Strategy as Dependency** | `tantra-runtime` could depend on `tantra-agent` | **FORBIDDEN**: `tantra-runtime` depends on `tantra-core` only | ✅ Dependency graph simplified |
 
 **New Dependency Graph**:

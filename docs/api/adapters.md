@@ -1,64 +1,48 @@
-# Adapters: typed registry helpers
+# Adapters (`tantra.adapters`): Typed Registry & Contract
 
-> !!! warning "Not yet implemented in the `tantra` SDK"
->     The `tantra` wheel (built from `tantra-ffi`) does **not** ship a
->     `tantra.adapters` module today — `base.py`, `registry.py`, the role
->     protocols and `verify_adapter_contract` described below are the *target*
->     contract, not shipped code. The adapter layer that **is** implemented is
->     the separate [`tantra-adapters` package](adapters-package.md) with its own
->     entry-point registry (`tantra_adapters.registry.load_adapters`). This page
->     is retained as the design reference for the planned SDK-side registry;
->     when it lands, it will be re-synced against source.
+The `tantra` wheel (`tantra-ffi/python/tantra/adapters/`) defines the canonical Python adapter protocols (`tantra.adapters.base`), capability descriptors (`tantra.adapters.capabilities`), entry-point registry (`tantra.adapters.registry`), and contract verification suite (`tantra.adapters.contract`).
 
-Adapters implement the contract in `tantra/python/src/tantra/adapters/base.py` and are found
-through the registry in `tantra/python/src/tantra/adapters/registry.py`. Adapter packages advertise
-themselves under the `tantra.adapters` entry-point group; discovery is lazy and explicit
-registration always wins. See also [Adapter Interface](../architecture/adapter_interface.md).
+Concrete broker implementations live in the companion [`tantra-adapters`](adapters-package.md) distribution, which advertises all seven Indian brokers and the paper simulator under the `tantra.adapters` entry-point group. See also [Adapter Interface](../architecture/adapter_interface.md) and [Wheel API Reference — `tantra.adapters`](python/reference.md#typed-adapter-registry-contracts-tantraadapters).
 
-## Roles and Client protocols
+## Roles and Client Protocols
 
-`Adapter` is the facade (`capabilities()`, `connect()`, `disconnect()`, `session()`,
-`is_connected()`). Two role protocols say what an adapter can do:
+`Adapter` is the lifecycle facade (`capabilities()`, `connect()`, `disconnect()`, `session()`, `is_connected()`). Two role protocols define what an adapter supports:
 
 | Protocol | Methods |
 |---|---|
 | `MarketDataAdapter` | `instruments`, `search_instruments`, `quote`, `depth`, `historical_bars`, `subscribe`, `unsubscribe` |
 | `ExecutionAdapter` | `place_order`, `modify_order`, `cancel_order`, `cancel_all`, `order_status`, `orders`, `trades`, `positions`, `holdings`, `funds`, `margin` |
 
-`MarketDataClient` and `ExecutionClient` combine the lifecycle members (`name`, `capabilities`,
-`connect`, `disconnect`, `is_connected`, `session`) with one role. All four protocols are
-`@runtime_checkable`.
+`MarketDataClient`, `ExecutionClient`, and `FullAdapterClient` combine the lifecycle members (`name`, `capabilities`, `connect`, `disconnect`, `is_connected`, `session`) with one or both roles. All protocols are `@runtime_checkable`.
 
-## Creating a typed adapter
+## Creating a Typed Adapter
 
-`create_market_data` and `create_execution` build an adapter by name, check its role and return
-it typed, so a type checker sees the role's methods:
+`create_market_data`, `create_execution`, and `create_full` build an adapter by name, verify its role structurally, and return it typed:
 
 ```python
-from tantra.adapters.registry import default_registry
+from tantra.adapters import (
+    default_registry,
+    resolve_execution_adapter,
+    resolve_market_data_adapter,
+)
 
 registry = default_registry()
-adapter = registry.create_market_data(name, **config)
-await adapter.connect()
-found = await adapter.search_instruments("INFY")
-```
+md = registry.create_market_data("zerodha", config=...)
+await md.connect()
+found = await md.search_instruments("INFY")
 
-`create_execution(name, **config)` works the same way for order placement. Module-level
-shortcuts over the default registry are `resolve_market_data_adapter(name, **config)` and
-`resolve_execution_adapter(name, **config)`; `resolve_adapter` returns the untyped `Adapter`.
+# Module-level shortcuts over default_registry():
+exec_client = resolve_execution_adapter("paper")
+md_client = resolve_market_data_adapter("dhan", config=...)
+```
 
 Errors (all in `tantra.adapters.errors`):
 
-- `AdapterNotFound` if no adapter is registered under `name` (the message lists the installed
-  ones).
-- `AdapterError` if the factory returns something that is not an `Adapter`, or if the adapter
-  does not implement the requested role (`adapter 'x' does not implement market data` /
-  `execution`).
+- `AdapterNotFound` if no adapter is registered under `name` (the message lists installed adapters).
+- `AdapterError` if the factory does not return an `Adapter` or does not satisfy the requested role.
+- `CapabilityError` if an adapter refuses an unsupported operation before sending a request.
+- `SessionError` / `SessionExpired` on expired or invalid broker session tokens.
 
-## The role check is structural
+## Structural Role Checks vs Runtime Capabilities
 
-The role check is `isinstance(adapter, MarketDataClient)` (or `ExecutionClient`) against a
-runtime-checkable `Protocol`. That only tests that the **members exist** (the role's methods, the lifecycle methods and `name`). It does not consult
-`capabilities()`: an adapter that has the methods but declares no such capability still passes
-the check. Capabilities are enforced separately, when the adapter refuses an unsupported call with
-`CapabilityError` before sending a request (`require_capabilities`).
+The registry role check uses `isinstance(adapter, MarketDataClient)` (or `ExecutionClient` / `FullAdapterClient`) against `@runtime_checkable` `Protocol`s, verifying that required methods and attributes exist. Individual operations also enforce declared `AdapterCapabilities` at call time via `CapabilityError`.

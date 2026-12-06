@@ -5,216 +5,142 @@ toolchain, the test loop, the pre-commit hooks, and the common
 workflows.
 
 If you only want to *use* Tantra, see
-[Installation](https://tantra-labs.github.io/tantra-docs/getting-started/installation.md). This document is
+[Installation](../getting-started/installation.md). This document is
 for people changing the code.
 
 ## Prerequisites
 
-Same as the user installation — Rust, Python 3.10+, optionally Node.js
-for the frontend. Plus:
+Same as the user installation — Rust (`1.85+`), Python `3.11+`, optionally Node.js
+for `tantra-ui-web`. Plus:
 
-- `git` (obviously)
-- `just` or `make` for task running
-- `cargo-deny` for license auditing
-- `pre-commit` for git hooks
+- `git` (with `--recurse-submodules`)
+- `make` for workspace task running
+- `cargo-deny` for license and dependency auditing
+- `uv` for fast Python venv & wheel installation
 
 Install the extra tools:
 
-    cargo install cargo-deny cargo-watch
-    pip install pre-commit
+```bash
+cargo install cargo-deny cargo-watch
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
 ## Clone and Bootstrap
 
-    git clone https://github.com/tantra-labs/tantra.git
-    cd tantra
+```bash
+git clone --recurse-submodules https://github.com/tantra-labs/tantra-labs.git
+cd tantra-labs
 
-    # Install git hooks
-    pre-commit install
+# Build all Rust workspaces in the canonical prod profile
+make prod
 
-    # Build everything
-    make build
+# Create shared .venv, build tantra wheel, and install Python packages editable
+make prepare
 
-    # Install the Python extension in editable mode
-    make python
+# Run tests
+make test
+```
 
-    # Run the test suite
-    make test
+The `Makefile` at the workspace root defines the common tasks (always using the canonical `prod` profile — never bare `cargo build` or `--release`):
 
-The `Makefile` at the workspace root defines the common tasks:
-
-    make build      # cargo build --workspace
-    make test       # cargo test --workspace && pytest python/tests/
-    make lint       # cargo clippy + ruff
-    make fmt        # cargo fmt + ruff format
-    make python     # cd python && maturin develop
-    make clean      # cargo clean + remove Python build artifacts
-    make docs       # build mkdocs site
+```text
+make prod       # build all Rust workspaces (--profile prod -> target/prod)
+make check      # cargo check + fmt + clippy across workspaces (--profile prod)
+make test       # Rust + Python tests across submodules
+make prepare    # shared .venv + maturin wheel + editable Python installs
+make docs       # build tantra-docs with mkdocs --strict
+```
 
 ## The Inner Loop
 
 The development cycle depends on which layer you are working on.
 
-### Rust core (`crates/*`)
+### Rust core (`tantra-core`, `tantra-ledger`, `tantra-risk`, `tantra-runtime`, ...)
 
-    # Watch and rebuild on file change
-    cargo watch -x "check --workspace"
+```bash
+# Check a single workspace in prod profile
+cargo check --workspace --profile prod
 
-    # Run just the crate you're working on
-    cargo test -p tantra-marketssages
+# Run tests for a specific crate
+cargo test -p tantra-core --profile prod
 
-    # Run a specific test
-    cargo test -p tantra-market -- calendar
+# Run a filtered test
+cargo test -p tantra-market-finance --profile prod -- calendar
+```
 
-Rust incremental builds are fast for a single crate. Full workspace
-builds take 30–90 seconds on the first pass and a few seconds
-afterwards.
+### Python control plane & SDK packages
 
-### Python control plane (`python/`)
+```bash
+# Rebuild the Rust/PyO3 extension wheel in prod profile after Rust changes
+cd tantra-ffi && ../.venv/bin/maturin develop --profile prod
 
-    cd python
+# Run Python checks (ruff + mypy --strict + pytest)
+../.venv/bin/ruff check . && ../.venv/bin/ruff format --check .
+../.venv/bin/mypy --strict tantra_adapters tests
+../.venv/bin/pytest -q tests
+```
 
-    # Editable install (re-run after changing pyproject.toml)
-    maturin develop
+When you change Rust code in `tantra-ffi`, re-run `maturin develop --profile prod`. When you change only Python code in `tantra-adapters`, `tantra-data`, `tantra-strategies`, or `tantra-examples`, no rebuild is needed.
 
-    # Run tests
-    pytest tests/ -x
+### Documentation (`tantra-docs/`)
 
-    # Run a single test file
-    pytest tests/unit/test_calendar.py -v
-
-When you change Rust code that is exposed to Python, re-run
-`maturin develop`. When you change only Python code, no rebuild is
-needed.
-
-### Documentation (`docs/`)
-
-    mkdocs serve
-    # → http://localhost:8000
+```bash
+cd tantra-docs
+../.venv/bin/mkdocs serve
+# -> http://localhost:8000
+```
 
 Live reload works for markdown changes. Changes to `mkdocs.yml` require
 a restart.
 
-## Pre-Commit Hooks
+## Pre-Commit & Verification Gates
 
-The hooks run on every commit:
+Every change must satisfy `.agents/checklists/pre-commit-gate.md`:
 
 - `cargo fmt --check` — Rust formatting
-- `cargo clippy` — Rust lints
-- `ruff check` — Python lints
-- `ruff format --check` — Python formatting
-- `dependency_graph.py` — crate hierarchy enforcement
-- Trailing whitespace, end-of-file newline
-
-If a hook fails, fix the issue and re-commit. To bypass for a
-work-in-progress commit:
-
-    git commit --no-verify -m "wip"
-
-Do not bypass on commits that will be pushed.
+- `cargo clippy --workspace --all-targets --profile prod -- -D warnings` — Rust lints
+- `ruff check .` & `ruff format --check .` — Python lints & formatting
+- `mypy --strict` — Strict Python type checking
+- `mkdocs build --strict` & `python scripts/verify_conformance.py --strict` — Docs conformance
 
 ## Testing
 
 ### Rust tests
 
-Tests live in three places:
+All Rust tests live strictly in parallel `tests/` directories (`crates/<crate>/tests/` or `<repo>/tests/`). Inline `#[cfg(test)] mod tests` blocks inside `src/` are forbidden.
 
-- Inline unit tests (`#[cfg(test)] mod tests`) inside source files.
-- Integration tests in `crates/<crate>/tests/`.
-- Doc tests in `///` comments.
+```bash
+# All tests in a workspace
+cargo test --workspace --profile prod
 
-    # All tests in the workspace
-    cargo test --workspace
-
-    # Just one crate, with output
-    cargo test -p tantra-market -- --nocapture
-
-    # Doc tests only
-    cargo test --workspace --doc
+# A single crate with output
+cargo test -p tantra-risk --profile prod -- --nocapture
+```
 
 ### Python tests
 
-    cd python
-    pytest tests/unit/          # fast tests
-    pytest tests/integration/   # slow tests, need catalog
-    pytest tests/strategies/    # strategy regression tests
+```bash
+pytest -q tests/
+```
 
 Test markers:
 
-    @pytest.mark.slow         # excluded from the default run
-    @pytest.mark.integration  # requires a data catalog
-    @pytest.mark.llm          # requires an LLM API key
+```python
+@pytest.mark.live         # live broker integration tests (skipped unless TANTRA_LIVE_TESTS=1)
+@pytest.mark.slow         # excluded from fast CI runs
+@pytest.mark.integration  # requires a data catalog
+```
 
-Run slow tests only when needed:
+### Tier & Dependency Tests
 
-    pytest -m "slow"
-
-### The Dependency Test
-
-The most important test is the dependency hierarchy check:
-
-    python3 scripts/dependency_graph.py
-
-This runs in CI and fails the build if any crate imports from a layer
-above it. If you are adding a dependency and this test fails, read
-[Dependency Rules](dependency_rules.md) before adding an `#[allow]`.
-
-## Data for Testing
-
-Most tests do not require real market data — they use synthetic bars
-or fixtures. Integration tests that need a catalog will skip if
-`data/catalog/` does not exist.
-
-To populate a small test catalog:
-
-    python3 scripts/fetch_nse_data.py --universe nifty50 --start 2023-01-01 --end 2023-12-31
-    python3 scripts/fetch_amfi_nav.py --start 2023-01-01 --end 2023-12-31
-
-This downloads one year of data for NIFTY 50 constituents and a small
-set of mutual fund NAVs. It is enough for most integration tests.
-
-## Debugging
-
-### Rust
-
-    # Verbose logging
-    RUST_LOG=debug cargo test -p tantra-strategies -- --nocapture
-
-    # A specific module
-    RUST_LOG=tantra_strategies::cache=trace cargo run --example cache_demo
-
-### Python
-
-    # Enable debug logging
-    TANTRA_LOG_LEVEL=DEBUG pytest tests/unit/test_engine.py -v
-
-    # Drop into pdb on failure
-    pytest tests/unit/test_engine.py --pdb
-
-### Event Log Replay
-
-The backtest engine can write a structured event log to Parquet and
-replay it deterministically. This is the primary debugging tool for
-bugs that only appear under specific market conditions:
-
-    tantra.backtest(strategy, event_log="./debug/events.parquet")
-
-Then:
-
-    tantra debug replay ./debug/events.parquet --break-on order_submitted
+Tier rules (`L0`–`L6`) are enforced directly by Rust integration tests (e.g. `tantra-agent/crates/tantra-agent-chat/tests/dependency_rules.rs`) and workspace checks. See [Dependency Rules](dependency_rules.md) before adding a new internal dependency.
 
 ## Working with Brokers
 
-Broker adapters live in `tantra-adapters`, not in the core repository.
-If you are testing adapter code, clone that repository as a sibling:
-
-    parent/
-    ├── tantra-labs/
-    │   ├── tantra-adapters/
-    │   └── ...
-
-The adapter test suite is fully offline: canned `MockTransport` payloads and
-JSONL fixture replay — live broker credentials are never required, and nothing
-contacts a broker in CI. See
+Python broker ACL adapters live in `tantra-adapters`, while production Rust
+order execution lives in `tantra-exec`. The Python adapter test suite is fully
+offline by default (`MockTransport` + `PaperBroker`); live broker integration
+tests are gated behind `@pytest.mark.live` and `TANTRA_LIVE_TESTS=1`. See
 [Adapters Package](../api/adapters-package.md#testing-verification).
 
 ## Common Development Tasks
@@ -227,45 +153,17 @@ See [Adding Indicators](adding_indicators.md).
 
 See [Adding Adapters](adding_adapters.md).
 
-### Add a new crate
-
-1. Create `crates/tantra-<name>/` with `Cargo.toml`, `src/lib.rs`,
-   `README.md`, and `tests/`.
-2. Add it to the workspace `members` list in the root `Cargo.toml`.
-3. Add its dependencies to `[workspace.dependencies]`.
-4. Add the dependency rules to `scripts/dependency_graph.py`.
-5. Update `docs/architecture/crate_hierarchy.md` with the new crate
-   and its allowed dependencies.
-6. Add the crate to the workspace `Cargo.toml` in any crate that
-   needs it.
-
-Adding a crate is a significant change. Open an issue first to
-discuss whether the new crate is the right home for the code, or
-whether it belongs in an existing crate.
-
 ### Update the market calendar
 
-The calendar lives in
-`crates/tantra-market/src/india/calendar/` and `tantra.markets.india.calendar`. NSE publishes the
-following year's calendar in December. When the new calendar is
-released:
-
-1. Add calendar data for the new year.
-2. Add the year to the `Calendar::for_year()` match.
-3. Add tests for the new year.
-4. Bump the patch version of `tantra-market`.
-
-When NSE issues an amendment, update the same file and bump the patch
-version again. Historical calendars are never modified — a 2025
-backtest uses the 2025 calendar even if 2026 has different holidays.
+The NSE market calendar lives in `tantra-core` and `tantra-market-finance`. Historical calendars are never mutated retroactively — add new holiday tables per year and update tests in `tests/`.
 
 ## CI
 
-The GitHub Actions workflow runs on every push and pull request:
+Workspace and per-repo GitHub Actions workflows enforce:
 
 | Job | What it checks |
 |---|---|
-| `rust` | fmt, clippy, tests, dependency graph |
-| `python` | ruff, mypy, pytest |
-| `license-audit` | `cargo deny` |
-| `docs` | mkdocs build |
+| `rust` | `fmt`, `clippy --profile prod -- -D warnings`, `cargo test --profile prod`, `cargo deny` |
+| `python` | `ruff check`, `ruff format --check`, `mypy --strict`, `pytest -q` |
+| `web` | `tsc --noEmit`, `eslint`, `vitest`, `next build` |
+| `docs` | `mkdocs build --strict`, `verify_conformance.py --strict`, `gen_api_reference.py --check` |

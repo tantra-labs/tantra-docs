@@ -149,7 +149,7 @@ Base tools carry no `tantra_` prefix.
 |------|---------|------------|
 | `get_indicator_catalog` | Returns the JSON vocabulary of approved indicators and acceptable parameter bounds. | none |
 | `check_spec` | Validates strategy syntax and parameter ranges without running a backtest. | `strategy_manifest` |
-| `run_backtest` | Dispatches a backtest to the honba-ya actor runtime. | `strategy_manifest`, `run_config` |
+| `run_backtest` | Dispatches a backtest to `tantra-runtime`. | `strategy_manifest`, `run_config` |
 | `evaluate_metrics` | Computes un-cherrypicked statistics: Sharpe, Sortino, Max Drawdown, Win Rate, OTR, DSR, PBO. | `trade_log[]`, `risk_engine_state`, `config` |
 | `optimize_strategy` | Triggers a genetic or Bayesian parameter sweep. | `strategy_manifest`, `optimization_config` |
 | `explain_decision` | Returns the exact prompt, market context, and risk checks for a historical trade decision. | `decision`, `market_context`, `risk_check_results[]` |

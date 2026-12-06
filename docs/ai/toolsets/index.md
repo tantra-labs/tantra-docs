@@ -52,7 +52,7 @@ tools, see [Personas](../personas.md).
 | Ledger | [ledger.md](ledger.md) | FIFO tax-lot accounting, positions, P&L and tax reports. |
 | Calc | [calc.md](calc.md) | Indian statutory cost calculation (STT, GST, stamp duty, exchange charges). |
 | Research | [research.md](research.md) | Genetic/Bayesian strategy optimization. |
-| Backtest | [backtest.md](backtest.md) | Strategy-manifest validation and dispatch to the honba-ya runtime. |
+| Backtest | [backtest.md](backtest.md) | Strategy-manifest validation and dispatch to `tantra-runtime`. |
 | Forecast | [forecast.md](forecast.md) | Time-series point forecasts with prediction intervals. |
 | Derivatives | [derivatives.md](derivatives.md) | Black–Scholes–Merton pricing and the Greeks. |
 

@@ -82,10 +82,10 @@ Then activate it:
 
 Adapters ship in the single `tantra-adapters` package (already installed by
 `make prepare`): one module per broker, all seven brokers (Dhan, Zerodha,
-Angel One, Upstox, Fyers, Kotak, IIFL). Dhan and Zerodha are the
-contract-certified ones. The deterministic `PaperBroker` needs no credentials
-and no network — you never need live broker credentials for offline tests.
-See [Adapters Package](../api/adapters-package.md) and
+Angel One, Upstox, Fyers, Kotak, IIFL) are contract-certified. The
+deterministic `PaperBroker` needs no credentials and no network — you never
+need live broker credentials for offline tests. See
+[Adapters Package](../api/adapters-package.md) and
 [Adapter Configuration](../india/adapter_configuration.md).
 
 ## 6. Configuration
@@ -98,9 +98,8 @@ Minimal `.env` for backtesting / paper trading only — leave broker
 credentials blank, no live broker required:
 
     # Leave blank — no broker credentials required for backtests or paper
-    DHAN_CLIENT_ID=
-    DHAN_ACCESS_TOKEN=
-    DHAN_MODE=paper          # build adapters in paper mode (default is live)
+    TANTRA_DHAN_CLIENT_ID=
+    TANTRA_DHAN_ACCESS_TOKEN=
 
 For the AI agent, point at an OpenAI-compatible endpoint (local or cloud) or
 a local GGUF model:
@@ -132,8 +131,9 @@ a local GGUF model:
     tantra paper --seed 42
 
 If all four run, you are ready: read
-[Your First Backtest](first-backtest.md), then the
-[User Guide](../user-guide/index.md).
+[Your First Backtest](first-backtest.md), the
+[User Guide](../user-guide/index.md), or the
+[Operations & Deployment Guide](../operations/index.md) for production service setup.
 
 ## Common Issues
 

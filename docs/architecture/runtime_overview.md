@@ -2,7 +2,7 @@
 
 > **[STATUS: IMPLEMENTED]** — the `tantra-runtime` repo (14 crates). See [Platform Conformance Matrix](../conformance_matrix.md).
 
-`tantra-runtime` (bounded context: **Central Application & Orchestration Runtime**, Tier 3B "House") is the repo that wires the pure domain heart (`tantra-ledger`), the pre-trade risk gate (`tantra-risk`), market feeds (`tantra-market`), and execution gateways (`tantra-exec`) into four operational surfaces. It is the ported successor of `honba-ya`; every detail on this page is elaborated in the per-crate design docs of that repo (`docs/design/code-*.md`).
+`tantra-runtime` (bounded context: **Central Application & Orchestration Runtime**, Tier 3B "House") is the repo that wires the pure domain heart (`tantra-ledger`), the pre-trade risk gate (`tantra-risk`), market feeds (`tantra-market`), and execution gateways (`tantra-exec`) into four operational surfaces. Every detail on this page is elaborated in the per-crate design docs of that repo (`docs/design/code-*.md`).
 
 ## 1. Four operational surfaces
 

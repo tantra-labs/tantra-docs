@@ -1,14 +1,14 @@
 # Backtest
 
 The **Backtest** engine validates strategy manifests and dispatches backtests
-to the honba-ya runtime.
+to `tantra-runtime`.
 
 ## MCP gateway tools
 
 | Tool | Inputs | Returns |
 | :--- | :--- | :--- |
 | `check_spec` | strategy manifest | Manifest validation result (no backtest executed). |
-| `run_backtest` | strategy manifest, data range, parameters | Dispatch to the honba-ya runtime; backtest results and metrics. |
+| `run_backtest` | strategy manifest, data range, parameters | Dispatch to `tantra-runtime`; backtest results and metrics. |
 
 ## Chat-tool surface
 
@@ -45,7 +45,7 @@ served exclusively by the MCP gateway tools above.
   },
   "summary": "Backtest complete: 23 trades, Sharpe 1.42",
   "data": {
-    "runtime": "honba-ya",
+    "runtime": "tantra-runtime",
     "trades": 23,
     "sharpe": "1.42",
     "max_drawdown_pct": "-8.7"
@@ -67,6 +67,6 @@ served exclusively by the MCP gateway tools above.
 ## Status
 
 Both tools are shipped and live: `check_spec` runs without dispatching a
-backtest, while `run_backtest` dispatches to the honba-ya runtime. Feed the
+backtest, while `run_backtest` dispatches to `tantra-runtime`. Feed the
 results into `evaluate_metrics` on the [analytics](analytics.md) /
 [validation](validation.md) pages for DSR/PBO.

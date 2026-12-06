@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Generate ``docs/api/api-reference.md`` from the runtime's checked-in OpenAPI document.
+"""Generate ``docs/api/api-reference.md`` from the runtime's OpenAPI document.
 
-The source of truth is ``tantra-runtime/crates/tantra-runtime-api-rest/schema/openapi.v2.json``
+The canonical source of truth is ``tantra-runtime/crates/tantra-runtime-api-rest/schema/openapi.v2.json``
 (root design 0006 principle 5: docs are generated from ``openapi.v2.json``, never hand-listed).
+A synced copy lives at ``docs/api/openapi.v2.json`` so standalone ``tantra-docs``
+CI can verify provenance and serve interactive OpenAPI docs without a full
+monorepo checkout.
 
-    python3 scripts/gen_api_reference.py           # rewrite the page
-    python3 scripts/gen_api_reference.py --check   # exit 1 when the page is stale (CI)
+    python3 scripts/gen_api_reference.py           # sync openapi.v2.json + rewrite api-reference.md
+    python3 scripts/gen_api_reference.py --check   # exit 1 when spec or page is stale (CI)
 """
 
 from __future__ import annotations
@@ -17,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 DOCS_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SPEC = (
+UPSTREAM_SPEC = (
     DOCS_ROOT.parent
     / "tantra-runtime"
     / "crates"
@@ -25,6 +28,7 @@ DEFAULT_SPEC = (
     / "schema"
     / "openapi.v2.json"
 )
+LOCAL_SPEC = DOCS_ROOT / "docs" / "api" / "openapi.v2.json"
 OUTPUT = DOCS_ROOT / "docs" / "api" / "api-reference.md"
 METHODS = ("get", "post", "put", "patch", "delete")
 
@@ -101,7 +105,7 @@ def render(spec: dict[str, Any], spec_label: str) -> str:
         "rate 429, unavailable 503).",
         "- **Scope** is the bearer-token scope required when auth is enabled "
         "(`public` = no token).",
-        "- Machine-readable document: `GET /api/v2/openapi.json`; interactive UI: `/docs`.",
+        "- Machine-readable document: [`openapi.v2.json`](openapi.v2.json) (live endpoint `GET /api/v2/openapi.json`); interactive UI: `/docs` or [OpenAPI Explorer](openapi.md).",
         "",
     ]
     for tag in sorted(groups):
@@ -138,10 +142,34 @@ def render(spec: dict[str, Any], spec_label: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--spec", type=Path, default=DEFAULT_SPEC)
-    ap.add_argument("--check", action="store_true", help="fail when the page is stale")
+    ap.add_argument("--spec", type=Path, default=None)
+    ap.add_argument("--check", action="store_true", help="fail when the page or local spec copy is stale")
     args = ap.parse_args()
-    spec = json.loads(args.spec.read_text(encoding="utf-8"))
+
+    if args.spec is not None:
+        spec_path = args.spec
+    elif UPSTREAM_SPEC.exists():
+        spec_path = UPSTREAM_SPEC
+    else:
+        spec_path = LOCAL_SPEC
+
+    spec_text = spec_path.read_text(encoding="utf-8")
+    if args.check:
+        if args.spec is None and UPSTREAM_SPEC.exists():
+            local_text = LOCAL_SPEC.read_text(encoding="utf-8") if LOCAL_SPEC.exists() else ""
+            if local_text != spec_text:
+                print(
+                    f"{LOCAL_SPEC.relative_to(DOCS_ROOT)} is stale relative to {UPSTREAM_SPEC}; "
+                    "run scripts/gen_api_reference.py",
+                    file=sys.stderr,
+                )
+                return 1
+    else:
+        if spec_path != LOCAL_SPEC:
+            LOCAL_SPEC.write_text(spec_text, encoding="utf-8")
+            print(f"synced {LOCAL_SPEC.relative_to(DOCS_ROOT)}")
+
+    spec = json.loads(spec_text)
     label = "`tantra-runtime/crates/tantra-runtime-api-rest/schema/openapi.v2.json`"
     text = render(spec, label)
     if args.check:

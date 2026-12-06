@@ -446,7 +446,7 @@ Stage 8 is documentation and the master index:
 - **Full test suite parity**: 137 test modules (103 unit, 5 integration,
   2 snapshot goldens); `test_pitfalls_sections.py` enforces `Pitfalls::`
   docstring sections across all 94 topic scripts + 15 flat scripts;
-  `test_polyrepo_decoupling.py` verifies zero `honba` identifiers
+  `test_polyrepo_decoupling.py` verifies zero legacy workspace identifiers
 - All verification gates green: `pytest -q` (922 passed, 70 skipped),
   `ruff check`, `ruff format --check`, `mypy tantra_examples` (234 files)
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Code-to-documentation conformance checker for honba-docs.
+"""Code-to-documentation conformance checker for tantra-docs.
 
-Parses workspace Cargo.toml files and the mkdocs.yml nav to detect:
-1. Rust crates referenced in docs/architecture but absent from the workspace.
-2. Workspace crates with no corresponding documentation page.
-3. Docs nav entries that point to missing files.
+Parses workspace repository manifests and the mkdocs.yml nav to detect:
+1. Workspace repositories/crates with no documentation reference.
+2. Docs nav entries that point to missing files.
+3. Architecture pages missing a valid status badge.
 
 Usage:
-    python scripts/verify_conformance.py          # run from honba-docs root
+    python scripts/verify_conformance.py          # run from tantra-docs root
     python scripts/verify_conformance.py --strict # exit non-zero on any drift
 
 Exit codes:
@@ -22,15 +22,11 @@ import re
 import sys
 from pathlib import Path
 
-# Canonical workspace crates (discovered from Cargo.toml members + on-disk dirs).
-WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent  # honba-workspace/
-DOCS_ROOT = Path(__file__).resolve().parent.parent            # honba-docs/
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent  # tantra-labs/
+DOCS_ROOT = Path(__file__).resolve().parent.parent  # tantra-docs/
 MKDOCS_YML = DOCS_ROOT / "mkdocs.yml"
-
-# Architecture pages that should each have a status badge (M4-2).
 ARCHITECTURE_DIR = DOCS_ROOT / "docs" / "architecture"
 
-# Expected badge taxonomy.
 VALID_BADGES = {
     "[STATUS: IMPLEMENTED]",
     "[STATUS: IN-PROGRESS]",
@@ -39,34 +35,48 @@ VALID_BADGES = {
 }
 
 
-def discover_workspace_crates() -> set[str]:
-    """Return the set of crate directory names under the workspace.
+def discover_workspace_repos() -> set[str]:
+    """Return the set of Tantra workspace repository names on disk.
 
-    Excludes git worktree checkouts (names matching `*-wt-*`) which are
-    temporary copies of a crate on a feature branch, not workspace members.
+    Excludes git worktree checkouts (names matching ``*-wt-*``). Returns an
+    empty set when ``tantra-docs`` is checked out standalone (e.g. CI).
     """
-    crates: set[str] = set()
+    repos: set[str] = set()
+    if not WORKSPACE_ROOT.exists():
+        return repos
     for entry in WORKSPACE_ROOT.iterdir():
         if not entry.is_dir():
             continue
-        if not entry.name.startswith("honba-"):
+        if not entry.name.startswith("tantra-"):
             continue
-        if "-wt-" in entry.name:  # git worktree checkout, not a workspace member
+        if "-wt-" in entry.name:
             continue
-        if (entry / "Cargo.toml").exists():
-            crates.add(entry.name)
-    return crates
+        if any(
+            (entry / marker).exists()
+            for marker in ("Cargo.toml", "pyproject.toml", "package.json", "mkdocs.yml")
+        ):
+            repos.add(entry.name)
+    return repos
 
 
-def parse_mkdocs_nav() -> tuple[list[str], list[str]]:
-    """Return (referenced_doc_files, all_nav_path_strings) from mkdocs.yml."""
-    text = MKDOCS_YML.read_text()
+def parse_mkdocs_nav() -> list[str]:
+    """Return referenced markdown paths from mkdocs.yml nav."""
+    text = MKDOCS_YML.read_text(encoding="utf-8")
     referenced: list[str] = []
+    in_nav = False
     for line in text.splitlines():
-        m = re.search(r'-\s*(?:[^:\n]+:\s*)?(\S+\.md)', line)
+        if re.match(r"^nav\s*:", line):
+            in_nav = True
+            continue
+        if in_nav and re.match(r"^[a-zA-Z0-9_]+\s*:", line):
+            in_nav = False
+            continue
+        if not in_nav:
+            continue
+        m = re.match(r"^\s*-\s*(?:.+?:\s+)?(\S+\.md)\s*$", line)
         if m:
             referenced.append(m.group(1))
-    return referenced, referenced
+    return referenced
 
 
 def check_nav_files(referenced: list[str]) -> list[str]:
@@ -85,31 +95,33 @@ def check_architecture_badges() -> list[str]:
     if not ARCHITECTURE_DIR.exists():
         return [f"  * architecture dir {ARCHITECTURE_DIR} missing"]
     for page in sorted(ARCHITECTURE_DIR.glob("*.md")):
-        text = page.read_text()
+        if page.name == "index.md":
+            continue
+        text = page.read_text(encoding="utf-8")
         if not any(badge in text for badge in VALID_BADGES):
             problems.append(f"  * {page.relative_to(DOCS_ROOT)} has no status badge")
     return problems
 
 
-def check_crate_doc_coverage(crates: set[str]) -> list[str]:
-    """Return list of workspace crates with no documentation reference."""
-    # Build a set of crate-name tokens that appear in docs/architecture + conformance matrix.
-    doc_text = ""
-    for page in (DOCS_ROOT / "docs").rglob("*.md"):
-        doc_text += page.read_text()
+def check_repo_doc_coverage(repos: set[str]) -> list[str]:
+    """Return list of workspace repos with no documentation reference."""
+    if not repos:
+        return []
+    doc_text = "\n".join(
+        page.read_text(encoding="utf-8") for page in (DOCS_ROOT / "docs").rglob("*.md")
+    )
     problems: list[str] = []
-    for crate in sorted(crates):
-        # Crates are referenced by their directory name (e.g. honba-mon).
-        if crate not in doc_text:
+    for repo in sorted(repos):
+        if repo not in doc_text:
             problems.append(
-                f"  * workspace crate '{crate}' is not referenced in any docs page"
+                f"  * workspace repo '{repo}' is not referenced in any docs page"
             )
     return problems
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check honba-docs conformance with the implemented workspace."
+        description="Check tantra-docs conformance with the implemented workspace."
     )
     parser.add_argument(
         "--strict",
@@ -120,25 +132,29 @@ def main() -> int:
 
     problems: list[str] = []
 
-    crates = discover_workspace_crates()
-    referenced, _ = parse_mkdocs_nav()
+    repos = discover_workspace_repos()
+    referenced = parse_mkdocs_nav()
 
     problems.extend(check_nav_files(referenced))
     problems.extend(check_architecture_badges())
-    problems.extend(check_crate_doc_coverage(crates))
+    problems.extend(check_repo_doc_coverage(repos))
 
     if problems:
         print("Conformance drift detected:")
         for prob in problems:
             print(prob)
         if args.strict:
-            print(f"\n{len(problems)} issue(s). Fix or update docs/conformance_matrix.md.")
+            print(
+                f"\n{len(problems)} issue(s). Fix or update docs/conformance_matrix.md."
+            )
             return 1
         print(f"\n{len(problems)} issue(s) (non-strict).")
         return 0
 
-    print("Conformance OK: nav entries resolve, architecture badges present, "
-          f"{len(crates)} workspace crates referenced in docs.")
+    print(
+        "Conformance OK: nav entries resolve, architecture badges present, "
+        f"{len(repos)} workspace repos referenced in docs."
+    )
     return 0
 
 

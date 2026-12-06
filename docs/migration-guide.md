@@ -57,7 +57,7 @@ Execute automated and manual refactoring across all markdown files in `docs/`:
   - `honba-nou` → `tantra-agent` (`honba_nou` → `tantra_agent`)
   - `honba-tamashii` → `tantra-ffi` (`honba_tamashii` → `tantra_ffi`)
   - `honba-kao` → `tantra-ui` (`honba_kao` → `tantra_ui`)
-  - `honba-fe` → `tantra-fe` (`honba_fe` → `tantra_fe`)
+  - `honba-fe` → `tantra-ui-web` (`honba_fe` → `tantra_ui_web`)
   - `honba-data` → `tantra-data` (`honba_data` → `tantra_data`)
   - `honba-adapters` → `tantra-adapters` (`honba_adapters` → `tantra_adapters`)
   - `honba-strategies` → `tantra-strategies` (`honba_strategies` → `tantra_strategies`)

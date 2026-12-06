@@ -6,7 +6,7 @@
 **Status:** Draft — proposed architecture, not yet implemented
 **Version:** 1.0
 **Last updated:** 2026-10-28
-**Target Systems:** `tantra-ledger`, `tantra-runtime`, `tantra-market`, `tantra-ui`, `tantra-fe`, `tantra-data`, `tantra-docs`
+**Target Systems:** `tantra-ledger`, `tantra-runtime`, `tantra-market`, `tantra-ui`, `tantra-ui-web`, `tantra-data`, `tantra-docs`
 
 **Companion documents**
 
@@ -28,10 +28,10 @@ A frontend-only prototype already exists and anchors naming/UX, but it is discon
 
 | Piece | File | Status |
 | :--- | :--- | :--- |
-| Tradebook UI | `tantra-fe/apps/web/src/features/tradebook/TradebookView.tsx` | Renders `TradebookSessionRecord[]` from `accountStore.ts` — **hardcoded mock array** (`INITIAL_TRADEBOOK_RECORDS`), no API call. |
-| Session record shape | `tantra-fe/apps/web/src/core/store/accountStore.ts:74` (`TradebookSessionRecord`) | Flat `number`/`string` fields (no `Price`/`Money`), one record per *session* with an embedded `trades[]` array — not wire-compatible with `tantra_core` types. |
-| Backtest fill→round-trip pairing | `tantra-fe/apps/web/src/core/simulator/trade-pairing.ts` | Already implements FIFO fill pairing into round trips **client-side**, from `GET /backtests/{id}/journal`. This logic is the right algorithm but belongs server-side (§4) and duplicates work `tantra-ledger`'s lot matcher already does for live/paper accounts (§3.1). |
-| Journal fetch | `tantra-fe/apps/web/src/core/simulator/journal.ts` | Thin fetch wrapper around the generated client; good pattern to replicate for the new endpoints (§6). |
+| Tradebook UI | `tantra-ui-web/src/features/tradebook/TradebookView.tsx` | Renders `TradebookSessionRecord[]` from `accountStore.ts` — **hardcoded mock array** (`INITIAL_TRADEBOOK_RECORDS`), no API call. |
+| Session record shape | `tantra-ui-web/src/core/store/accountStore.ts:74` (`TradebookSessionRecord`) | Flat `number`/`string` fields (no `Price`/`Money`), one record per *session* with an embedded `trades[]` array — not wire-compatible with `tantra_core` types. |
+| Backtest fill→round-trip pairing | `tantra-ui-web/src/core/simulator/trade-pairing.ts` | Already implements FIFO fill pairing into round trips **client-side**, from `GET /backtests/{id}/journal`. This logic is the right algorithm but belongs server-side (§4) and duplicates work `tantra-ledger`'s lot matcher already does for live/paper accounts (§3.1). |
+| Journal fetch | `tantra-ui-web/src/core/simulator/journal.ts` | Thin fetch wrapper around the generated client; good pattern to replicate for the new endpoints (§6). |
 
 Backend-side, the real primitives the Tradebook must be built *on*, not duplicate:
 
@@ -52,7 +52,7 @@ In scope:
 - Chart-with-drawings storage, as a **replayable recipe**, not a raster image.
 - Daily/weekly/quarterly/yearly aggregation views over `TradeRecord`.
 - A documented replay contract from `TradeRecord` → `BacktestEngine::run_catalog`.
-- REST endpoints and the `tantra-fe` wiring to replace the mock data.
+- REST endpoints and the `tantra-ui-web` wiring to replace the mock data.
 
 Out of scope (explicitly deferred, call out if asked):
 - Automated "what went wrong" diagnosis (AI-generated post-mortem text) — this document only guarantees the *data* exists to do it; `tantra-agent` can consume it later.
@@ -210,7 +210,7 @@ For a discretionary (non-algo) trade, mode 2 has no strategy to replay — the T
 | `tantra-data` | Cold storage for `TradeRecord`/`JournalSession` beyond the hot window (e.g. >90 days), as Parquet under a `journal/` tree parallel to the existing `BAR_SCHEMA` convention in `tantra-data/src/tantra_data/store/parquet.py`. DuckDB queries power the quarterly/yearly rollups cheaply over Parquet without a running service. | `journal/` schema + loader, Python side. |
 | `tantra-runtime-api-rest` (or a new `tantra-ledger-journal-api`, consistent with the existing Axum headless server pattern) | New endpoints: `GET /journal/sessions?from=&to=` (daily/weekly/quarterly/yearly rollups — same range, different `group_by`, computed server-side, not duplicated client logic), `GET /journal/trades/{id}`, `PATCH /journal/trades/{id}/notes`, `GET /journal/trades/{id}/chart`, `PUT /journal/trades/{id}/drawings`, `POST /journal/trades/{id}/replay`. | REST handlers only; no new domain logic. |
 | `tantra-ui` | Fix `DrawingItem` to carry `Price`/`Decimal` at the persistence boundary (§4). Chart rendering reused as-is (`canvas/candles.rs`, `canvas/bars.rs`). | One type fix. |
-| `tantra-fe` | Replace `INITIAL_TRADEBOOK_RECORDS` mock in `accountStore.ts` with real fetches via the generated client, following the exact pattern `core/simulator/journal.ts` already established (narrow client seam, graceful degradation if the route is missing). Delete the client-side FIFO pairing in `trade-pairing.ts` for *live/paper* trades (keep it only for raw backtest fills, where `tantra-ledger` has no lot ledger to query) — the Tradebook calls the server for already-paired `TradeRecord`s. | Wiring only; delete duplicated pairing logic for the live path. |
+| `tantra-ui-web` | Replace `INITIAL_TRADEBOOK_RECORDS` mock in `accountStore.ts` with real fetches via the generated client, following the exact pattern `core/simulator/journal.ts` already established (narrow client seam, graceful degradation if the route is missing). Delete the client-side FIFO pairing in `trade-pairing.ts` for *live/paper* trades (keep it only for raw backtest fills, where `tantra-ledger` has no lot ledger to query) — the Tradebook calls the server for already-paired `TradeRecord`s. | Wiring only; delete duplicated pairing logic for the live path. |
 
 ---
 

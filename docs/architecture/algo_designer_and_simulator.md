@@ -1,12 +1,12 @@
 # Tantra Algo Designer & Simulator — Phase-Wise Implementation Plan
 
-> **[STATUS: IN-PROGRESS]** — `tantra-fe (Algo Designer)`. See [Platform Conformance Matrix](../conformance_matrix.md).
+> **[STATUS: IN-PROGRESS]** — `tantra-ui-web (Algo Designer)`. See [Platform Conformance Matrix](../conformance_matrix.md).
 
 **Document ID:** HBD-2026-DES-004
 **Status:** Approved for Implementation
 **Version:** 2.0 (phase-wise plan; supersedes the v1.0 architecture note of the same ID)
 **Last updated:** 2026-10-17
-**Target Systems:** `tantra-frontend`, `tantra` (Core Engine + Python control plane), `tantra-strategies`, `tantra-docs`
+**Target Systems:** `tantra-ui-web`, `tantra` (Core Engine + Python control plane), `tantra-strategies`, `tantra-docs`
 **Reference Benchmark:** QuantDinger Platform (`/#/ai-asset-analysis`, `/#/strategy-ide`, `/#/indicator-ide`, `/#/backtest-center`)
 
 **Governing decisions**
@@ -31,7 +31,7 @@
 
 The previous revision of this document (v1.0) described the **target architecture** of two consolidated workspaces — the **Tantra Algo Designer** and the **Tantra Simulator** — and listed a coarse four-phase roadmap. This revision keeps that architecture as the specification of record and **elaborates it into an executable, phase-wise implementation plan**:
 
-- It records the **baseline** (what already ships in `tantra-frontend` and `tantra`) so no phase re-plans finished work.
+- It records the **baseline** (what already ships in `tantra-ui-web` and `tantra`) so no phase re-plans finished work.
 - It corrects one architectural assumption against implementation reality (graph-first, bidirectional sync — see §4.3).
 - It decomposes the remaining work into **ten phases (P0–P9)**, each with objectives, work items pinned to real files/endpoints, dependencies, deliverables, acceptance criteria and verification commands.
 - It adds a **cross-repo workstream table**, a **risk register** and **quality gates** that a phase must clear before the next begins.
@@ -320,7 +320,7 @@ tantra-frontend/src/
 
 Every phase lists: **Goal**, **Work items** (checkboxed, with file paths and repos), **Dependencies**, **Deliverables**, **Acceptance criteria**, **Verification**.
 
-Repos are abbreviated: **FE** = `tantra-frontend`, **HB** = `tantra`, **STRAT** = `tantra-strategies`, **DOCS** = `tantra-docs`.
+Repos are abbreviated: **FE** = `tantra-ui-web`, **HB** = `tantra`, **STRAT** = `tantra-strategies`, **DOCS** = `tantra-docs`.
 
 ---
 
@@ -613,7 +613,7 @@ gantt
 
 | Repo | Responsibility in this plan | Key artefacts / contracts |
 | :--- | :--- | :--- |
-| `tantra-frontend` | All UI: workspace shell, editor, canvas, co-pilot, library, simulator, analytics; stores and tests | `apps/algodesigner/*`, `apps/simulator/*`, `core/designer/*`, `core/graph/*`; consumes the generated client |
+| `tantra-ui-web` | All UI: workspace shell, editor, canvas, co-pilot, library, simulator, analytics; stores and tests | `apps/algodesigner/*`, `apps/simulator/*`, `core/designer/*`, `core/graph/*`; consumes the generated client |
 | `tantra` | New/changed endpoints; regenerate client; verifier/run/sweeps semantics | **New:** `POST /strategies/recognize` (wraps `graph_recognize.recognize`), assistant invoke (wraps `designer_assistant.py`). **Existing:** `/strategies/verify`, `/backtests*`, `/sweeps*`, profile layout/module routes, `graph_source_lines`, `trust_badges` |
 | `tantra-strategies` | Catalogue metadata for the Library; optional baseline metrics | `registry.json` (category + tags + description + path); per-strategy `backtest_result.json` |
 | `tantra-docs` | This plan, nav entry, Simulator usage page, status sync | `docs/architecture/algo_designer_and_simulator.md`, `mkdocs.yml`, `architecture/index.md` |
@@ -882,7 +882,7 @@ A phase is complete only when its own acceptance criteria and the applicable gat
 
 ### 2026-10-17 — Phase 8 (FE) — deferred dist rebuild closed
 
-The in-flight simulator workbench (the replay engine / multi-chart / portfolio sandbox feature flagged above) landed as `tantra-frontend` `4180d6d` and the working tree went clean, so the deferred Phase 8 `dist/` rebuild is now done: `npm run build` (`tsc && vite build`) at `2fd749b` from the clean tree, with the full gate re-run on HEAD — `npm run typecheck` clean · `npm run lint` clean · `npm run test` **337/337**. `dist/` now matches HEAD; the simulator entry is ~76 kB (gzip ~22.7 kB), up from the P7 bundle as the analytics surface, the run-log SSE fold and the workbench join it.
+The in-flight simulator workbench (the replay engine / multi-chart / portfolio sandbox feature flagged above) landed as `tantra-ui-web` `4180d6d` and the working tree went clean, so the deferred Phase 8 `dist/` rebuild is now done: `npm run build` (`tsc && vite build`) at `2fd749b` from the clean tree, with the full gate re-run on HEAD — `npm run typecheck` clean · `npm run lint` clean · `npm run test` **337/337**. `dist/` now matches HEAD; the simulator entry is ~76 kB (gzip ~22.7 kB), up from the P7 bundle as the analytics surface, the run-log SSE fold and the workbench join it.
 
 **Still deferred (HB contract):** the typed `SweepReportResponse` (apply-optimal), a periodic return series (`sortino`/mark-to-market equity) and a journal `signal_price`/slippage field.
 
@@ -918,7 +918,7 @@ The in-flight simulator workbench (the replay engine / multi-chart / portfolio s
 
 ### 2026-10-17 — Phase 9 (HB + DOCS)
 
-**HB — final client regeneration + contract drift check.** `cargo test -p tantra-ffi-codegen` → **131/131 passed** (122 unit + 5 committed-artifact + 2 golden-vector + 2 renderer-golden tests). Regenerating via `make schema client` (the same target `tantra-frontend`'s `npm run codegen` calls) and `make check-codegen-ci` produced **zero diff** in either repo — not in `tantra`'s own schema/OpenAPI/pyi artifacts, nor in the frontend's generated `domain.ts`/`client.ts`. The P0–P8 contract between `tantra` and `tantra-frontend` is confirmed in sync; nothing to commit.
+**HB — final client regeneration + contract drift check.** `cargo test -p tantra-ffi-codegen` → **131/131 passed** (122 unit + 5 committed-artifact + 2 golden-vector + 2 renderer-golden tests). Regenerating via `make schema client` (the same target `tantra-ui-web`'s `npm run codegen` calls) and `make check-codegen-ci` produced **zero diff** in either repo — not in `tantra`'s own schema/OpenAPI/pyi artifacts, nor in the frontend's generated `domain.ts`/`client.ts`. The P0–P8 contract between `tantra` and `tantra-ui-web` is confirmed in sync; nothing to commit.
 
 **DOCS — publish, nav, usage page, plan sync.** This document was already in `mkdocs.yml`'s Architecture nav (P0); added `architecture/simulator_usage.md` — a user-facing walkthrough (loading a strategy, configuring a run, reading the ribbon/equity/journal/heatmap/badges/log, the sweeps hand-off, and the same honestly-labelled limitations this plan documents — Sortino `n/a`, blank slippage column, navigation-only sweeps, no pending-order markers) — and linked both the plan and the new page from `architecture/index.md`. `tantra-frontend/docs/AlgoDesigner-PLAN.md`'s own Phase 7/8 headers were synced to `[Completed]` (done by the FE agent in the entry above). `make build-mkdocs` (`mkdocs build --strict`) is clean after fixing one bad anchor (`#9-risks-and-mitigations` → the real slug `#9-risks-mitigations`) — no broken links/nav.
 

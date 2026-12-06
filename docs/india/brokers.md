@@ -2,8 +2,9 @@
 
 Tantra connects to Indian brokers through the adapters in the `tantra-adapters`
 package. Each adapter is a module of that single package implementing the same
-contract — the `Adapter` protocol (`connect`, `disconnect`, `get_quote`,
-`get_bars`, `place_order`, `cancel_order`, `get_positions`, `get_margin`) — but the
+contract — both the synchronous REST protocol (`connect`, `disconnect`, `get_quote`,
+`get_bars`, `place_order`, `cancel_order`, `get_positions`, `get_margin`) and the
+async `BrokerWheelAdapter` wrapper (`tantra.adapters.base.Adapter`) — while the
 underlying broker APIs differ in authentication, symbol format,
 data granularity, rate limits, and regulatory constraints.
 
@@ -11,31 +12,28 @@ This document summarises the practical differences. The package itself is
 documented in [Adapters Package](../api/adapters-package.md); configuration in
 [Adapter Configuration](adapter_configuration.md).
 
-*Last verified: 2026-11-12 (adapter status synced to source; broker API facts
-re-check against the brokers' own documentation before relying on any detail
-below).*
+*Last verified: 2026-12-06 (synced against `tantra-adapters` Wave 1 closure; re-check
+against the brokers' own developer portals before relying on live limits or pricing).*
 
 ## Adapter Status
 
-All seven brokers are **implemented** as modules of the single `tantra-adapters`
-package, with wire→canonical translation and entry-point registration. Contract
-certification (canned-payload tests against `MockTransport`) currently covers
-**Dhan** and **Zerodha** only; the other five are implemented but untested
-(gap 0001 in the adapter repo). All adapters are REST-only today: `get_bars`
-returns real OHLCV history for Zerodha but a single-quote stub for the other six
-(gap 0002), `cancel_order` does not yet parse broker responses (gap 0003), and
-there is no WebSocket streaming or headless login (gaps 0004/0005) — tokens must
-be pre-provisioned. Track the parity work in the repo's plan 0003.
+All seven brokers are **implemented, contract-certified, and entry-point registered**
+as modules of the single `tantra-adapters` package: real OHLCV `get_bars`,
+`cancel_order` response parsing, WebSocket tick streaming (`subscribe_ticks`),
+headless TOTP/session expiry helpers (`SESSION_POLICIES`), proactive per-API-key
+rate limiting (`RateLimiterRegistry`), and `InstrumentResolver` canonical `EXCH:SYMBOL`
+mapping are all shipped. Live Python order placement is **fail-closed** (`LiveOrdersDisabled`
+unless `allow_live=True` or `TANTRA_ALLOW_LIVE_PYTHON_ORDERS=1`).
 
 | Broker | Module | Implemented | Contract-certified |
 |--------|-----------------|-------------|--------------------|
-| Zerodha | `tantra_adapters.zerodha` | Yes (REST) | Yes |
-| Dhan | `tantra_adapters.dhan` | Yes (REST) | Yes |
-| Angel One | `tantra_adapters.angelone` | Yes (REST) | No (gap 0001) |
-| Upstox | `tantra_adapters.upstox` | Yes (REST) | No (gap 0001) |
-| Fyers | `tantra_adapters.fyers` | Yes (REST) | No (gap 0001) |
-| Kotak | `tantra_adapters.kotak` | Yes (REST) | No (gap 0001) |
-| IIFL | `tantra_adapters.iifl` | Yes (REST) | No (gap 0001) |
+| Zerodha | `tantra_adapters.zerodha` | Yes (REST + WS + OHLCV) | Yes (`tests/test_zerodha.py`) |
+| Dhan | `tantra_adapters.dhan` | Yes (REST + WS + OHLCV) | Yes (`tests/test_dhan.py`) |
+| Angel One | `tantra_adapters.angelone` | Yes (REST + WS + OHLCV) | Yes (`tests/test_angelone.py`) |
+| Upstox | `tantra_adapters.upstox` | Yes (REST + WS + OHLCV) | Yes (`tests/test_upstox.py`) |
+| Fyers | `tantra_adapters.fyers` | Yes (REST + WS + OHLCV) | Yes (`tests/test_fyers.py`) |
+| Kotak | `tantra_adapters.kotak` | Yes (REST + WS + OHLCV) | Yes (`tests/test_kotak.py`) |
+| IIFL | `tantra_adapters.iifl` | Yes (REST + WS + OHLCV) | Yes (`tests/test_iifl.py`) |
 
 ## The Primary Brokers
 
@@ -52,42 +50,30 @@ The brokers most commonly used by algorithmic traders in India:
 
 ## Dhan Adapter
 
-Dhan (`tantra_adapters.dhan`, `DhanAdapter`) is a REST adapter over the DhanHQ
-v2 API with headers `access-token` and `client-id`. It maps the canonical
+Dhan (`tantra_adapters.dhan`, `DhanAdapter`) is a REST/WS adapter over DhanHQ
+v2 with headers `access-token` and `client-id`. It maps canonical
 `NSE`/`BSE`/`NFO`/`MCX` exchanges to Dhan segments (`NSE_EQ`, `BSE_EQ`,
-`NSE_FNO`, `MCX_COMM`), order types to `LIMIT`/`MARKET`/`SL`/`SL_M`, and the
+`NSE_FNO`, `MCX_COMM`), order types to `LIMIT`/`MARKET`/`SL`/`SL_M`, and
 delivery/intraday products to `CNC`/`INTRADAY`. Positions come back as net
-quantity `buyQty - sellQty` (long positive), and margin from
-`GET /v2/funds`. Its wire translation is contract-certified
-(`tests/test_dhan.py` against `MockTransport` payloads).
-
-Current caveats (tracked in the adapter repo): `get_bars` surfaces a quote
-instead of candle history — the Dhan candles endpoint is keyed by security id,
-which needs an instrument-master mapping (gap 0002); `cancel_order` does not yet
-parse the cancel response (gap 0003).
+quantity `buyQty - sellQty` (long positive), margin from `GET /v2/funds`,
+and historical OHLCV bars from `/v2/charts/historical` / `/v2/charts/intraday`.
 
 ## Zerodha Adapter
 
-Zerodha (`tantra_adapters.zerodha`, `ZerodhaAdapter`) is a REST adapter over
-Kite Connect with `Authorization: token <api_key>:<access_token>` headers. It is
-the most complete module today:
+Zerodha (`tantra_adapters.zerodha`, `ZerodhaAdapter`) connects to Kite Connect
+with `Authorization: token <api_key>:<access_token>` headers:
 
 - **Order vocabulary.** Products map to `CNC` (delivery) and `MIS` (intraday);
   order types to `LIMIT`/`MARKET`/`SL`/`SL-M`; `DAY`/`IOC` validity.
-  Quantities and prices are serialized as exact decimal strings.
-- **Real candle history.** `get_bars` calls
-  `GET /instruments/historical/{symbol}/{interval}`, parses `data.candles` into
-  canonical `Bar`s (exact `Decimal` OHLC, integer volume) and honors `days`.
-  This is the only broker with real OHLCV today (gap 0002 tracks the others).
-- **Order submission.** `POST /orders/regular` with `variety=regular`; a missing
-  `data.order_id` in the response raises `ValueError` instead of fabricating
-  an order.
-- **Contract-certified.** `tests/test_zerodha.py` covers the wire translation
-  against canned payloads.
+  Quantities and prices are serialized as exact decimal strings with Base32
+  idempotency tags (`encode_order_tag`).
+- **Candle history.** `get_bars` calls `GET /instruments/historical/{token}/{interval}`
+  and parses `data.candles` into canonical `Bar`s (exact `Decimal` OHLC, volume,
+  IST-aware timestamps).
+- **Order submission.** `POST /orders/regular` with `variety=regular` and no
+  automatic retry on non-idempotent POSTs.
 
-Kite's WebSocket ticker is *not* implemented in this package — streaming is
-tracked as gap 0004, and the Rust-side binary decoder lives in
-`tantra-market` (see
+Kite's high-throughput Rust binary ticker lives in `tantra-market` (see
 [Adapter Interface](../architecture/adapter_interface.md)).
 
 ## The Static IP Requirement
@@ -101,43 +87,30 @@ in India.
 - **Angel One and Zerodha** do not, which means their write paths can
   be tested only after registering a static IP with the broker.[reference:24]
 
-For a research-first platform like Tantra, this means: **do backtesting
-and paper trading with any adapter, but only go live after registering a
-static IP with your broker**. The Sandbox adapter, which simulates
-execution locally over real market data, does not require a static IP.
+`UrllibTransport`, `PooledHttpTransport`, and `AdapterConfig` accept optional
+`proxy_url` and `source_address` parameters so requests can bind to your
+registered egress IP. **Do backtesting and paper trading with `PaperBroker`,
+and only enable live order placement after registering a static IP with your
+broker and verifying current SEBI circulars.**
 
 ## Authentication Differences
 
-Each broker handles auth differently, and this is the most common source
-of adapter bugs:
+Each broker handles auth differently:
 
-- **Zerodha Kite Connect (Python adapter):** OAuth flow with a daily access token
-  generated from a login redirect. The token expires every morning,
-  which is inconvenient for headless systems but is what Kite
-  requires.
-- **Dhan:** Token-based. The access token can be long-lived, which
-  makes Dhan the simplest adapter to run unattended.
-- **Angel One SmartAPI:** TOTP-based two-factor authentication. The
-  adapter generates TOTP codes from a shared secret.
+- **Zerodha Kite Connect:** OAuth flow with a daily access token expiring at
+  06:00 IST (`exchange_zerodha_request_token` SHA-256 checksum).
+- **Dhan:** Token-based (24h TTL tracked in `SESSION_POLICIES`).
+- **Angel One SmartAPI:** RFC 6238 TOTP + password two-factor authentication
+  (`totp_code`, `login_angelone`).
 - **Fyers:** OAuth v3 with token refresh.
-- **Upstox:** OAuth with a daily browser login and no headless
-  refresh — this is Upstox's main limitation for automated systems.
+- **Upstox:** OAuth with daily expiry at 03:30 IST.
 
-In every case, credentials are supplied to the adapter constructor through
-`BrokerCredentials` (`api_key`, `access_token`, `client_id`, `api_secret`) —
-sourced from your environment or secret store; see
-[Adapter Configuration](adapter_configuration.md).
-
-The `tantra-adapters` package has no headless login flow yet (gap 0005): there
-is no TOTP generation, OAuth handshake, or token refresh in the package, so
-today you obtain the access token outside Tantra and inject it. Automating
-that daily handshake is the Rust-side
-[headless auth](../architecture/adapter_interface.md#32-headless-authentication-tantra-exec-auth)
-design; the Python side is tracked as gap 0005.
-
-Because every adapter is synchronous REST over an injected transport, there is
-no async `connect()` coroutine returning a session object — `connect()` /
-`disconnect()` are plain methods, no-ops for stateless token auth.
+Credentials are supplied through `BrokerCredentials` (`SecretStr` fields) or
+`TANTRA_<BROKER>_<FIELD>` / `*_FILE` environment overrides; see
+[Adapter Configuration](adapter_configuration.md). Thread-safe single-flight
+token refresh (`build_refresh()` + `TokenSession`) coordinates concurrent workers,
+while the Rust-side session gateway lives in
+[headless auth](../architecture/adapter_interface.md#32-headless-authentication-tantra-exec-auth).
 
 ## Data Granularity
 
@@ -151,16 +124,13 @@ no async `connect()` coroutine returning a session object — `connect()` /
 
 [reference:25]
 
-For options strategies, none of these brokers provide sufficient
-historical option data for serious backtesting. You must supplement
-with NSE bhavcopy archives or a paid vendor.
+For options strategies, broker historical windows are often limited.
+Supplement with NSE bhavcopy archives or your `tantra-data` Parquet lakehouse.
 
 ## Order Update Notifications
 
-Brokers deliver order status updates through two mechanisms: **postback
-webhooks** and **WebSocket streams**. Postback is more reliable but
-requires a publicly reachable endpoint; WebSocket is faster but can drop
-messages.
+Brokers deliver order status updates through **postback webhooks** and
+**WebSocket streams**.
 
 | Broker | Postback | WebSocket |
 |---|---|---|
@@ -173,15 +143,14 @@ messages.
 
 [reference:26]
 
-The `tantra-adapters` package is REST-only today (gap 0004): it does not
-consume postbacks or WebSocket order streams. Order-state updates come from
-pull-style reads of the order book endpoints; wiring push notifications is part
-of the streaming work tracked in the adapter repo's plan 0003.
+Python `subscribe_ticks` uses `WebSocketTransport` with reconnect backoff,
+automatic resubscribe, and bounded `BackpressurePolicy` queues; pull-based
+`get_orders` / `reconcile_order` handle order-book reconciliation.
 
 ## Brokerage Defaults
 
-Tantra's cost model ships with per-broker brokerage defaults, current as
-of the last verification date:
+Tantra's cost model (`tantra-market-finance`) ships with per-broker brokerage
+defaults:
 
 | Broker | Equity delivery | Equity intraday | F&O |
 |---|---|---|---|
@@ -191,78 +160,27 @@ of the last verification date:
 | Fyers | ₹0 | ₹20 or 0.03% | ₹20 per order |
 | Upstox | ₹0 | ₹20 or 0.05% | ₹20 per order |
 
-These defaults are configurable. Verify against the broker's current
-pricing page before relying on them — brokerage schedules change.
-
-## Adapter Configuration
-
-Adapters are constructor-injected (transport + base URL + `BrokerCredentials`)
-and have an optional declarative TOML shape in `configs/`:
-
-    # configs/dhan.toml (copy to adapter.toml and fill)
-    broker = "dhan"
-    paper = false
-
-    [credentials]
-    api_key = ""
-    access_token = "${DHAN_ACCESS_TOKEN}"   # resolve from your secret store
-    client_id = "${DHAN_CLIENT_ID}"
-
-Credentials belong in the environment or a secret manager, never committed.
-The full config model (`AdapterConfig`/`BrokerCredentials`), the template
-status (3 of 7 present, loader pending — gap 0007), and the registry name
-resolution are described in
-[Adapter Configuration](adapter_configuration.md).
-
-## Paper vs Live
-
-The offline path is the deterministic **paper broker**
-(`tantra_adapters.paper.PaperBroker`): market orders fill at the simulated
-quote, limit orders on crossing, positions and bars are maintained with exact
-`Decimal` arithmetic, and sessions can be recorded to JSONL fixtures and
-replayed in CI. It needs no credentials and no network. Its fill model is
-simple (single price, no depth/slippage) — realistic fills are improvement
-gap 0006.
-
-Live mode is the same module classes with a real `UrllibTransport` and real
-credentials. Because the adapters are development/research-plane Python, live
-order placement additionally requires the broker-side prerequisites
-(static IP registration — see above). Engine-level paper simulation
-(backtesting against the simulator) is a `tantra-runtime` concern, not an
-adapter one.
+Verify against each broker's current pricing schedule before live deployment.
 
 ## Rate Limits
 
-All Indian broker APIs impose rate limits. The limits differ:
-
-- Zerodha: 3 requests/second for order placement, 10/second for market
-  data (varies by plan).
-- Dhan: 25 requests/second.
-- Angel One: 3 requests/second for historical data.
-
-Rate limiting is not yet implemented in the `tantra-adapters` package — the
-Python adapters are synchronous REST over an injected transport with no
-throttling layer. Keep per-broker budgets in mind when polling; the
-token-bucket rate limiter exists on the Rust production path
-(`tantra-exec`, see
-[Adapter Interface](../architecture/adapter_interface.md#33-token-bucket-rate-limiter-tantra-exec-ratelimit)),
-and an adapter-side throttle is a candidate improvement for the parity plan.
+All Indian broker APIs impose per-key rate limits (e.g., Zerodha 3 orders/s,
+Dhan 25 req/s, Angel One 3 historical req/s). `tantra_adapters.common.transport.RateLimiterRegistry`
+enforces **proactive** per-`(broker, api_key)` token-bucket pacing with
+separate `orders` and `data` queues, mirroring the Rust token-bucket limiter in
+[`tantra-exec`](../architecture/adapter_interface.md#33-token-bucket-rate-limiter-tantra-exec-ratelimit).
 
 ## Adding a New Broker
 
-New brokers are added as **modules of the single package** (not separate
-distributions): subclass `BaseRestAdapter` in
-`tantra_adapters/<broker>.py`, translate wire→canonical with exact
-`Decimal`s, add a `tests/test_<broker>.py` contract test against
-`MockTransport`, register under the `tantra.adapters` entry point **and**
-`BROKER_ADAPTERS`, and add `configs/<broker>.toml`.
-
-The full walkthrough with the checklist is in
-[Adding Adapters](../contributing/adding_adapters.md); the shipped modules
-(`dhan.py`, `zerodha.py`) are the templates.
+New brokers are added as **modules of the single package**: subclass
+`BaseRestAdapter` in `tantra_adapters/<broker>.py`, translate wire→canonical with
+exact `Decimal`s, add `tests/test_<broker>.py` against `MockTransport`, add a
+`*PortAdapter` in `wheel_adapter.py`, register under `[project.entry-points."tantra.adapters"]`
+and `BROKER_ADAPTERS`, and add `configs/<broker>.toml`. See
+[Adding Adapters](../contributing/adding_adapters.md).
 
 ## Source of Truth
 
-- Broker API documentation (linked from each broker's developer portal).
-- SEBI circular on static IP requirements for API trading.
-- Broker pricing pages for brokerage schedules.
+- Broker developer portals and API specifications.
+- Current SEBI retail algorithmic trading circulars and exchange notices.
+- Broker pricing schedules for brokerage and statutory charges.

@@ -1,93 +1,75 @@
 # Adapter Configuration
 
-How the broker adapters in `tantra-adapters` are configured: constructor
-injection, the pydantic `AdapterConfig`/`BrokerCredentials` models, the Zone 3
-`configs/*.toml` templates, paper mode, and credential handling. For the package
-overview see [Adapters Package](../api/adapters-package.md); for broker-by-broker
-differences see [Brokers](brokers.md); for the Rust-side production adapters see
-[Adapter Interface](../architecture/adapter_interface.md).
+How the broker adapters in `tantra-adapters` are configured: constructor injection, the pydantic `AdapterConfig`/`BrokerCredentials` models (`SecretStr`), `configs/*.toml` templates and `AdapterConfig.from_toml`/`load`, paper mode, egress binding, and credential handling. For the package overview see [Adapters Package](../api/adapters-package.md); for broker differences see [Brokers](brokers.md); for the Rust production adapters see [Adapter Interface](../architecture/adapter_interface.md).
 
-> Synced against `tantra-adapters` source on 2026-11-12.
+> Synced against `tantra-adapters` source on 2026-12-06.
 
-## What is implemented
+## What Is Implemented
 
-All seven brokers live in **one package** (`tantra-adapters`, import name
-`tantra_adapters`) — there are no separate per-broker distributions:
+All seven brokers live in **one package** (`tantra-adapters`, import name `tantra_adapters`) and are contract-certified against `MockTransport` as well as wrapped as async `BrokerWheelAdapter`s for `tantra.adapters`:
 
 | Broker | Module | Implemented | Contract-certified |
 |---|---|---|---|
-| Dhan | `tantra_adapters.dhan` | Yes (REST) | Yes (`tests/test_dhan.py`) |
-| Zerodha (Kite) | `tantra_adapters.zerodha` | Yes (REST, incl. real candle history) | Yes (`tests/test_zerodha.py`) |
-| Angel One | `tantra_adapters.angelone` | Yes (REST) | No (gap 0001) |
-| Upstox | `tantra_adapters.upstox` | Yes (REST) | No (gap 0001) |
-| Fyers | `tantra_adapters.fyers` | Yes (REST) | No (gap 0001) |
-| Kotak | `tantra_adapters.kotak` | Yes (REST) | No (gap 0001) |
-| IIFL | `tantra_adapters.iifl` | Yes (REST) | No (gap 0001) |
+| Dhan | `tantra_adapters.dhan` | Yes (REST + WS + historical bars) | Yes (`tests/test_dhan.py`) |
+| Zerodha (Kite) | `tantra_adapters.zerodha` | Yes (REST + WS + historical bars) | Yes (`tests/test_zerodha.py`) |
+| Angel One | `tantra_adapters.angelone` | Yes (REST + WS + historical bars) | Yes (`tests/test_angelone.py`) |
+| Upstox | `tantra_adapters.upstox` | Yes (REST + WS + historical bars) | Yes (`tests/test_upstox.py`) |
+| Fyers | `tantra_adapters.fyers` | Yes (REST + WS + historical bars) | Yes (`tests/test_fyers.py`) |
+| Kotak | `tantra_adapters.kotak` | Yes (REST + WS + historical bars) | Yes (`tests/test_kotak.py`) |
+| IIFL | `tantra_adapters.iifl` | Yes (REST + WS + historical bars) | Yes (`tests/test_iifl.py`) |
 
-"Certified" here means canned-payload contract tests against `MockTransport` exist
-for the wire→canonical translation (exact `Decimal` fields, enum mappings, error
-paths). The adapters are development/research-plane Python (see
-[Brokers](brokers.md#the-static-ip-requirement)); the Rust production path is
-`tantra-market`/`tantra-exec`.
+## Constructor Injection
 
-## Constructor injection
-
-Adapters take everything explicitly — no implicit environment reads:
+Adapters take transports, egress bindings, and credentials explicitly — no implicit environment reads inside `__init__`:
 
 ```python
 from tantra_adapters.common import BrokerCredentials, MockTransport, UrllibTransport
 from tantra_adapters.dhan import DhanAdapter
 
 dhan = DhanAdapter(
-    transport=UrllibTransport(timeout=15.0),   # default; MockTransport in tests
-    base_url=None,                             # optional override of the default
+    transport=UrllibTransport(timeout=15.0, proxy_url=None, source_address=None),
+    base_url=None,
     credentials=BrokerCredentials(
-        access_token="...",                    # from your secret store
+        access_token="...",   # converted to SecretStr
         client_id="...",
     ),
 )
 ```
 
-Each adapter uses the credential fields it needs in its `_headers()`:
-Dhan sends `access-token` + `client-id`; Zerodha composes
-`Authorization: token <api_key>:<access_token>`; Angel One adds
-`X-ClientCode`/`X-ApiKey`; the Bearer-token brokers (Upstox, Kotak, IIFL) use
-`access_token` alone; Fyers sends the raw token as `Authorization`.
+Live Python order placement (`place_order`, `modify_order`, `cancel_order`) is **fail-closed**: it raises `LiveOrdersDisabled` unless `allow_live=True` is passed or `TANTRA_ALLOW_LIVE_PYTHON_ORDERS=1` is set in the environment.
 
-## The pydantic config models
-
-`tantra_adapters.common.config` defines the declarative shape:
+## Pydantic Config Models (`tantra_adapters.common.config`)
 
 ```python
 class BrokerCredentials(BaseModel):
-    api_key: str = ""          # broker API key / app key
-    access_token: str = ""     # OAuth access token (Zerodha/Upstox/Fyers/...)
-    client_id: str = ""        # broker client / user id
-    api_secret: str = ""       # API secret (Angel One / IIFL / Kotak)
+    api_key: str = ""
+    access_token: SecretStr = SecretStr("")
+    client_id: str = ""
+    api_secret: SecretStr = SecretStr("")
+    totp_seed: SecretStr = SecretStr("")
+    password: SecretStr = SecretStr("")
 
 class AdapterConfig(BaseModel):
-    broker: str                # registry name: "dhan", "zerodha", "paper", ...
+    broker: str
     base_url: str | None = None
     paper: bool = False
+    proxy_url: str | None = None
+    source_address: str | None = None
     credentials: BrokerCredentials = BrokerCredentials()
 ```
 
-## Zone 3 TOML templates
+Secret fields use `pydantic.SecretStr` (`validate_assignment=True`) so `repr()`, `str()`, logs, and error messages never disclose raw secrets.
 
-`configs/` ships templates matching that shape:
+## Zone 3 TOML Templates & Loader
 
-| Template | Broker | Paper | Status |
-|---|---|---|---|
-| `configs/paper.toml` | `paper` | `true` | present |
-| `configs/dhan.toml` | `dhan` | `false` | present |
-| `configs/zerodha.toml` | `zerodha` | `false` | present |
-| `angelone/upstox/fyers/kotak/iifl.toml` | — | — | missing (gap 0007) |
+All 8 templates ship under `tantra-adapters/configs/`: `paper.toml`, `dhan.toml`, `zerodha.toml`, `angelone.toml`, `upstox.toml`, `fyers.toml`, `kotak.toml`, and `iifl.toml` (parse-verified by `tests/test_config.py`).
 
 ```toml
-# configs/zerodha.toml (copy to adapter.toml and fill)
+# configs/zerodha.toml (copy to adapter.toml, chmod 600, fill from secret store)
 broker = "zerodha"
 paper = false
 # base_url = "https://api.kite.trade"
+# source_address = "203.0.113.10"
 
 [credentials]
 api_key = "YOUR_API_KEY"
@@ -95,58 +77,24 @@ access_token = "YOUR_ACCESS_TOKEN"
 client_id = ""
 ```
 
-To use one, copy the template to `adapter.toml`, fill credentials, and construct
-`AdapterConfig` from it. Two pieces are still pending (gap 0007, plan 0003):
-an `AdapterConfig.from_toml(path)` loader, and a test asserting every template in
-`configs/` parses — until then the templates are reference documents, and
-credential assembly is code-side.
+Load via:
 
-## Paper mode
+- `AdapterConfig.from_toml(path)` — parses TOML and refuses group/world-readable files (`mode & 0o077 != 0`) that contain non-placeholder secrets.
+- `AdapterConfig.load(path)` — loads TOML and overlays `TANTRA_<BROKER>_<FIELD>` environment variables (`TANTRA_<BROKER>_<FIELD>_FILE` takes precedence over plain env vars).
 
-There are two paper paths:
+## Paper Mode
 
-1. **Deterministic paper broker** — `tantra_adapters.paper.PaperBroker` fills
-   orders from a quote map with exact `Decimal` arithmetic (market fills at the
-   quote, limit fills on crossing). No credentials, no network. Combined with
-   `RecordingAdapter`/`ReplayingAdapter` it produces replayable JSONL fixtures, so
-   CI is fully deterministic. See
-   [Adapters Package](../api/adapters-package.md#paper-broker-fixture-replay-tantra_adapterspaper).
-2. **Broker REST in paper mode** — the `paper` field of `AdapterConfig` /
-   `configs/paper.toml` declares the intent; the wiring that routes a loaded config
-   into a `PaperBroker` is part of pending gap 0007.
+- **Registry-routed paper mode**: `create_adapter("zerodha", config=cfg)` or `create_adapter("dhan", paper=True)` routes through `PaperBroker` whenever `paper=True` on the call or `AdapterConfig`.
+- **Deterministic `PaperBroker`**: `tantra_adapters.paper.PaperBroker` fills orders with exact `Decimal` arithmetic and supports optional depth (`order_book`), `slippage`, `latency_ms`, and seeded rejections (`reject_rate`/`reject_seed`).
 
-The fill model is deliberately simple (single price, no depth/slippage); its
-realism upgrade is tracked as improvement gap 0006.
+## Registry Resolution
 
-## Credentials & secrets
-
-- Credentials come from your environment or a secrets manager and are injected
-  into `BrokerCredentials` — the repo never reads them implicitly and the
-  committed templates carry `YOUR_*` placeholders only.
-- `BrokerCredentials` fields are plain strings held on the adapter instance and
-  used only in request headers; do not log adapter `repr()`s.
-- Token lifetimes are broker-specific (Zerodha's access token is daily;
-  Dhan's can be long-lived) — see [Brokers](brokers.md#authentication-differences).
-- There is no TOTP/headless login flow yet (gap 0005): tokens must be obtained
-  outside Tantra today.
-
-## Registry resolution
-
-`AdapterConfig.broker` names resolve through
-`tantra_adapters.registry.load_adapters()` — the `tantra.adapters` entry-point
-group with a built-in `BROKER_ADAPTERS` fallback (kept in sync by
-`tests/test_registry.py`). Naming an unknown broker is a `KeyError` at dict access,
-not a silent fallback to paper.
+All seven brokers register under the `tantra.adapters` entry-point group in `pyproject.toml` and via `tantra_adapters.registry.register_builtin_adapters()` / `create_adapter()`. Naming an unknown broker raises `AdapterNotFound` rather than silently falling back to paper mode.
 
 ## Verification
 
 ```bash
 cd tantra-adapters
-make test    # pytest -q — offline, MockTransport only, no live credentials
-make lint    # ruff check .
-make check   # lint + format-check + tests
+make test    # pytest -q tests (offline, MockTransport + contract suite)
+make check   # ruff + mypy --strict + pytest
 ```
-
-The suite never contacts a live broker; recorded-fixture replay
-(`tests/test_replay.py`) and canned `MockTransport` payloads cover the wire
-translations that exist today (gaps 0001–0003 track the rest).

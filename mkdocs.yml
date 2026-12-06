@@ -3,6 +3,20 @@ site_url: https://docs.tantra-labs.io
 repo_url: https://github.com/tantra-labs/tantra-docs
 repo_name: tantra-labs/tantra-docs
 
+exclude_docs: |
+  plans/
+  gaps/
+
+validation:
+  nav:
+    omitted_files: info
+    not_found: warn
+    absolute_links: info
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
 theme:
   name: material
   palette:
@@ -29,6 +43,7 @@ markdown_extensions:
   - attr_list
   - footnotes
   - tables
+  - mdx_truly_sane_lists
   - toc:
       permalink: true
   - pymdownx.highlight:
@@ -44,6 +59,29 @@ markdown_extensions:
 
 plugins:
   - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - ../tantra-ffi/python
+            - stubs
+          options:
+            docstring_style: google
+            show_source: false
+            separate_signature: true
+            show_signature_annotations: true
+            members_order: source
+  - redirects:
+      redirect_maps:
+        api/python.md: api/python/index.md
+        architecture/adapters.md: architecture/adapter_interface.md
+        operations.md: operations/index.md
+        paper-trading.md: paper-trading/index.md
+
+extra:
+  version:
+    provider: mike
+    default: latest
 
 nav:
   - Home: index.md
@@ -61,16 +99,29 @@ nav:
       - AI & Automation: user-guide/ai.md
       - Experimental-Analysis Workbench: user-guide/experimental-analysis.md
       - Paper Trading (guide): paper-trading/index.md
+  - Operations:
+      - operations/index.md
+      - Service Installation & Upgrades: operations/installation-service.md
+      - Configuration Reference: operations/configuration.md
+      - Security, Auth & TLS Proxy: operations/security-auth.md
+      - Persistence, Backups & Audit WAL: operations/persistence-backup.md
+      - Observability & Readiness: operations/observability.md
+      - SEBI & Broker Compliance: operations/sebi-compliance.md
   - Architecture:
       - architecture/index.md
       - Overview: architecture/overview.md
       - Architecture Layers & Topology: architecture/architecture_layers.md
+      - Design ADRs:
+          - design/index.md
+          - System Design & Bounded Contexts: design/architecture.md
+          - "ADR 0005: Agent Orchestration over ACP": design/0005-agent-orchestration-over-acp.md
+          - "ADR 0006: Runtime API Surface": design/0006-runtime-api-surface.md
+          - "ADR 0008: Shared In-Process Risk Gate": design/0008-shared-in-process-risk-gate.md
       - Ledger Performance (Trade Journal): architecture/ledger_performance.md
       - Ledger Allocation (Portfolio Optimization): architecture/ledger_allocation.md
       - Runtime Job Scheduler: architecture/runtime_jobs.md
       - Runtime Overview (tantra-runtime): architecture/runtime_overview.md
       - Runtime Chat Agent: architecture/runtime_chat.md
-      - System Design & Bounded Contexts: design/architecture.md
       - DDD Conflicts & Resolutions: architecture/ddd_conflicts_resolutions.md
       - Crate Hierarchy: architecture/crate_hierarchy.md
       - Message Flow: architecture/message_flow.md
@@ -86,9 +137,7 @@ nav:
       - Contracts from Rust: architecture/contracts_from_rust.md
       - Algo Designer & Simulator: architecture/algo_designer_and_simulator.md
       - Using the Simulator: architecture/simulator_usage.md
-      - tantra-ui Simulator Port: architecture/kao_simulator_port.md
       - tantra-ui Strategy Studio: architecture/strategy_studio.md
-      - Risk Migration Plan: architecture/migration_plan_kokoro_risk_to_mon.md
       - Tradebook (Journal & Replay): architecture/tradebook.md
   - Indian Markets:
       - india/index.md
@@ -185,12 +234,16 @@ nav:
       - Dependency Rules: contributing/dependency_rules.md
   - API Reference:
       - Python Ecosystem: api/python/index.md
+      - Wheel API Reference (`tantra`): api/python/reference.md
       - Python SDK (Client): api/python-sdk.md
-      - Adapters Package (tantra-adapters): api/adapters-package.md
-      - Adapters (Typed Registry, planned): api/adapters.md
+      - Adapters Package (`tantra-adapters`): api/adapters-package.md
+      - Adapters (`tantra.adapters`): api/adapters.md
       - REST API: api/rest.md
       - API Specification: api/api-reference.md
-  - Governance & Migration:
+      - OpenAPI Explorer: api/openapi.md
+  - Governance & Archive:
       - Platform Conformance Matrix: conformance_matrix.md
       - Roadmap: roadmap/roadmap.md
       - Migration Guide: migration-guide.md
+      - Historical Simulator Port: architecture/kao_simulator_port.md
+      - Historical Risk Migration Plan: architecture/migration_plan_kokoro_risk_to_mon.md

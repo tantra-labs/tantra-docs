@@ -7,7 +7,7 @@ on:
 
 jobs:
   docs:
-    name: Docs gate (mkdocs build --strict)
+    name: Docs gate (drift, naming, conformance & strict build)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,5 +18,45 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt -r requirements-dev.txt
+      - name: Check generated reference, synced ADRs & Python stub snapshots
+        run: |
+          python scripts/gen_api_reference.py --check
+          python scripts/sync_design_docs.py --check
+          python scripts/sync_stubs.py --check
+      - name: Check legacy naming & bogus crate names
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          docs = pathlib.Path("docs")
+          allowed_honba = {"migration-guide.md"}
+          errors = []
+          for p in sorted(docs.rglob("*.md")):
+              rel = p.relative_to(docs).as_posix()
+              if rel.startswith(("plans/", "gaps/")):
+                  continue
+              text = p.read_text(encoding="utf-8")
+              if not (rel in allowed_honba or rel.startswith("roadmap/")):
+                  if re.search(r"honba", text, re.IGNORECASE):
+                      errors.append(f"legacy 'honba' reference in docs/{rel}")
+              if "tantra-fe" in text:
+                  errors.append(f"legacy 'tantra-fe' reference in docs/{rel}")
+              if "tantra-marketssages" in text:
+                  errors.append(f"bogus crate 'tantra-marketssages' in docs/{rel}")
+          if errors:
+              for e in errors:
+                  print(e, file=sys.stderr)
+              sys.exit(1)
+          print("Naming check OK")
+          PY
+      - name: Conformance check
+        run: python scripts/verify_conformance.py --strict
       - name: Strict build
         run: mkdocs build --strict
+      - name: Upload PR preview artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: site/
+          retention-days: 7
+          if-no-files-found: error

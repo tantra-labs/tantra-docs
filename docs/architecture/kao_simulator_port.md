@@ -7,7 +7,7 @@
 **Version:** 1.0
 **Last updated:** 2026-10-20
 **Target Systems:** `tantra-ui` (Leptos CSR frontend), `tantra-ui-client`, `tantra-ui-api-wasm`, `tantra-runtime` (backend, reference only — no backend work in scope)
-**Source of Record:** the audited React implementation in `tantra-fe/apps/web/src` (`core/simulator/`, `features/simulator/`)
+**Source of Record:** the audited React implementation in `tantra-ui-web/src` (`core/simulator/`, `features/simulator/`)
 **Governing decisions:** supersedes nothing; sibling to HBD-2026-DES-004 (the React simulator plan, P0–P9 complete). Honors ADR 0017 (backtest run lifecycle), ADR 0021 (run events SSE), ADR 0011/0032 (Decimal/minor-unit money), ADR 0029 (strategy graph).
 
 **Companion documents:** `algo_designer_and_simulator.md` (HBD-2026-DES-004), `tantra-ui/plan.md` (§ Phase 4.3 “Simulator”), `tantra-ui/docs/widget-integration.md` (openalgo-charts bridge), `tantra-labs/top-level-design.md`.
@@ -16,7 +16,7 @@
 
 ## 1. Purpose
 
-Port the **Simulator** page/feature of `tantra-fe` (React + zustand + `openalgo-charts`) into `tantra-ui` (Leptos 0.7 CSR), reusing tantra-ui's own infrastructure instead of re-implementing what already exists there. The result is a `/simulator` page that can:
+Port the **Simulator** page/feature of `tantra-ui-web` (React + zustand + `openalgo-charts`) into `tantra-ui` (Leptos 0.7 CSR), reusing tantra-ui's own infrastructure instead of re-implementing what already exists there. The result is a `/simulator` page that can:
 
 1. Select a strategy (query param → localStorage handoff → server catalog → built-in template).
 2. Configure control parameters (symbol, dates, timeframe, capital, commission, slippage, fill model), validated against the same Rust-side rules as `BacktestRequest::resolve`.
@@ -25,7 +25,7 @@ Port the **Simulator** page/feature of `tantra-fe` (React + zustand + `openalgo-
 5. Fetch `GET /backtests/{id}/journal` (enveloped `TradesResponse`), pair fills into round trips client-side, and present: metrics ribbon with provenance, equity + drawdown curve, monthly P&L heatmap, trade journal table with CSV export, validation badges, run log.
 6. Optional later phase: a client-side animated replay engine (bar-by-bar tick simulation) as in React Track B.
 
-## 2. Audit of the source (tantra-fe) — what is being ported
+## 2. Audit of the source (tantra-ui-web) — what is being ported
 
 The React feature has **two tracks layered on top of each other**; the port treats them differently:
 
@@ -50,7 +50,7 @@ Key contract facts verified against `tantra-runtime/crates/tantra-runtime-api` (
 
 ### 2.3 Warts found in the audit — decisions for the port
 
-| # | Wart in tantra-fe | Decision |
+| # | Wart in tantra-ui-web | Decision |
 |---|---|---|
 | W1 | Hard-coded Sharpe fallback `\|\| '2.14'` in the overview KPI card | **Do not port.** Violates the feature's own R5 honesty rule. Show `n/a` when the wire is silent. |
 | W2 | `strategyToRun = compiled.id === 'sma_cross' ? 'sma_crossover' : compiled.id` spelling hack | Do not port. Use the id from `POST /strategies` verbatim; if such an alias turns out to exist, fix it in tantra-runtime, not the client. |
@@ -64,7 +64,7 @@ Key contract facts verified against `tantra-runtime/crates/tantra-runtime-api` (
 
 ### 2.4 Honesty invariants to preserve verbatim (non-negotiable)
 
-1. **Never invent a metric.** Every displayed metric carries provenance: `reported` (wire), `derived` (computed from wire + journal), or `n/a` (shown, never fabricated). Sortino is `n/a` by design in tantra-fe because the payload carries no periodic return series — same in the port.
+1. **Never invent a metric.** Every displayed metric carries provenance: `reported` (wire), `derived` (computed from wire + journal), or `n/a` (shown, never fabricated). Sortino is `n/a` by design in tantra-ui-web because the payload carries no periodic return series — same in the port.
 2. **Never synthesize a candle.** Resampling folds bars that exist into buckets; an empty bucket is not emitted.
 3. **Markers land on bar timestamps.** Snap markers to bar times within `markerTolerance(barSpec)`.
 4. **Slippage column stays blank.** The journal is fills with no signal price; it is not guessed.
@@ -102,7 +102,7 @@ The `sim/` modules are **pure** (no gloo, no DOM, no leptos): they are direct po
 
 ### 3.2 State translation table (React → Leptos)
 
-| React concept | tantra-fe implementation | tantra-ui implementation |
+| React concept | tantra-ui-web implementation | tantra-ui implementation |
 |---|---|---|
 | zustand store singleton | `createSimulatorStore()` module singleton | `SimulatorStore` struct of `RwSignal`/`Memo` fields, `provide_context` on the page, `use_simulator()` accessor (idiom: `stores/trading_mode.rs`) |
 | store actions | `state.setControls{...}` methods | store impl methods taking `&self` and touching the inner `RwSignal`s |
@@ -202,7 +202,7 @@ Each phase is individually shippable and ends with `cargo check -p tantra-ui-app
 **Work items**
 
 1. `chart_data.rs`: `unix_nanos_to_seconds(&str) -> Option<i64>` (string parse), `to_chart_bars(&[WireBar]) -> Vec<Bar>` (dedup by time, later wins, ascending), `parse_bar_spec` from P1, `bucket_start` (IST day/week/month buckets — constants `IST_OFFSET = 5.5h`, session 09:15–15:30 IST), `resample_bars(bars, spec)` (**never emit empty buckets**, fold OHLCV into first-bar-name buckets preserving fe's rule: bucket key = first source bar's timestamp — copy the rationale comment), `marker_tolerance_sec(spec)`, `snap_to_bars`.
-2. `preview.rs` (in `sim/`): the deterministic hash-driven preview generator (`preview_bars(PreviewBarsRequest)`) — weekend-skip + IST-session + `MAX_PREVIEW_BARS = 4000` cap, labelled `source: 'preview'`. It is the offline dev fallback and the only reason the page works before data exists. Port its **hash constants exactly** so visuals match tantra-fe during review.
+2. `preview.rs` (in `sim/`): the deterministic hash-driven preview generator (`preview_bars(PreviewBarsRequest)`) — weekend-skip + IST-session + `MAX_PREVIEW_BARS = 4000` cap, labelled `source: 'preview'`. It is the offline dev fallback and the only reason the page works before data exists. Port its **hash constants exactly** so visuals match tantra-ui-web during review.
 3. Store wiring part 1: `sim/persistence.rs` with `LayoutStorage` trait → `LocalStorage` impl (best-effort, try/catch) and the `tantra.simulator.selection` key.
 4. Unit tests from `chart-data.test.ts` and `bars.test.ts` (golden cases incl. bucket boundary).
 

@@ -103,13 +103,13 @@ All channels share the caller's `channel_capacity`. Accessors: `market_data_send
 * **Graceful shutdown**: `shutdown_gracefully(timeout)` sends `Shutdown` down the chain (MarketData → Strategy → Sizing → Risk → Execution), flushes the market-data buffer first, lets `ExecutionActor` drain its queue, and joins all handles under the timeout.
 
 ### 3.3 `PythonStrategyActor` (ADR 0032 Phase 8.4)
-* **Role**: Runs a sync `PythonStrategyEngine` for Python strategies **on a dedicated named OS thread** (`"honba-py-{algo_id}"`), bridged into the pipeline by an mpsc task; every engine call is wrapped in `std::panic::catch_unwind`.
+* **Role**: Runs a sync `PythonStrategyEngine` for Python strategies **on a dedicated named OS thread** (`"tantra-py-{algo_id}"`, legacy `"<legacy>-py-{algo_id}"`), bridged into the pipeline by an mpsc task; every engine call is wrapped in `std::panic::catch_unwind`.
 * **Timeout & halt**: each on-tick/on-bar gets a fresh `CancellationToken` and a bounded wait (default **50 ms**). A timeout or worker crash ⇒ status `Degraded`, an error metric, and a protective `RiskMsg::HaltAlgo { algo_id, reason }` — a wedged Python callback cannot block the Rust pipeline. `PythonExecutionError::{Timeout, WorkerCrashed, GilContention, ChannelDisconnected, StrategyError}`.
 
 ## 4. Observability
 
 ### 4.1 Metrics (`MetricsCollector`, Prometheus; Axum `/metrics` router)
-Phase-8 families: `actor_mailbox_queue_depth`, `actor_processing_latency_seconds`, `actor_backpressure_drops_total`, `actor_errors_total`. Legacy-prefixed families are retained alongside them: `honba_otr_ratio`, `honba_risk_evaluation_duration_seconds`, `honba_order_dispatch_duration_seconds`, `honba_notional_turnover_inr_total`, `honba_daily_pnl_inr`, `honba_risk_refusals_total`, `honba_order_operations_total`. All internal values are `Decimal`; f64 conversion happens only at the Prometheus boundary.
+Phase-8 families: `actor_mailbox_queue_depth`, `actor_processing_latency_seconds`, `actor_backpressure_drops_total`, `actor_errors_total`. Legacy-prefixed compatibility series from the pre-modularization runtime are retained alongside them (covering OTR ratio, risk evaluation latency, order dispatch latency, notional turnover, daily P&L, risk refusals, and order operations). All internal values are `Decimal`; f64 conversion happens only at the Prometheus boundary.
 
 ### 4.2 Tracing
 Lifecycle spans as `tracing::info_span!` with W3C `traceparent` fields carried in `TraceContext` (no `opentelemetry` dependency): `actor.process_message`, `market_data.coalesce`, `risk.evaluate_order`, `execution.dispatch_wire`, and the order lifecycle `OrderGenerated → RiskEvaluated → BrokerSubmitted → BrokerAcked → Filled/Cancelled`. Helpers: `inject_trace_context` / `extract_trace_context` / `derive_or_create_trace_context`.

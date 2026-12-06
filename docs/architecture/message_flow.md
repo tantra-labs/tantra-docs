@@ -1,5 +1,7 @@
 # Message Flow
 
+> **[STATUS: IMPLEMENTED]** — Event loop, message envelope, cache, and order lifecycle implemented across `tantra-core`, `tantra-market`, `tantra-exec`, and `tantra-runtime`.
+
 This document traces a single market tick from a broker WebSocket to a
 strategy decision and back out as an order. Understanding this flow is
 necessary for debugging any behaviour that crosses layer boundaries.
@@ -138,7 +140,7 @@ it reads from the cache, not from the event stream.
     }
 
 The cache is updated by the engine as events flow through. This design
-comes from WonderTrader, and its purpose is to let strategy code be
+comes from NautilusTrader / WonderTrader, and its purpose is to let strategy code be
 written as if all the data it needs is always available, without the
 strategy having to manually maintain state.
 

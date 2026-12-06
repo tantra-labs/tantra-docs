@@ -1,198 +1,78 @@
 # Crate Hierarchy
 
-The workspace contains twelve Rust crates with strict dependency rules. The
-layout mirrors StockSharp's separation of messages, entities, algorithms,
-and strategies, adapted to Rust's crate system.
+> **[STATUS: IMPLEMENTED]** — Tiered workspace crate topology (`L0`–`L6`) and boundary crates verified against workspace manifests.
 
-## The Twelve Crates
+The Tantra ecosystem partitions Rust crates and Python packages across seven
+strict tiers (`L0`–`L6`) following Domain-Driven Design (DDD). Every crate's
+`Cargo.toml` obeys a strict directed acyclic graph (`L6 → L5 → L4 → L3 → L2 → L1 → L0`).
 
-    tantra-marketssages              [Layer 1, foundation]
+## Tier Topology (`L0`–`L6`)
+
+```text
+L0  tantra-core                          (Shared kernel: zero internal deps, Zero-I/O)
       │
-      ├── tantra-core        [Layer 1, domain]
-      │     │
-      │     ├── tantra-strategies      [Layer 1, engine]
-      │     │     │
-      │     │     ├── tantra-strategies
-      │     │     │     │
-      │     │     │     └── tantra-strategies
-      │     │     │
-      │     │     └── (used by testing)
-      │     │
-      │     ├── tantra-strategies
-      │     ├── tantra-strategies
-      │     ├── tantra-data
-      │     ├── tantra-data
-      │     │
-      │     └── tantra-market
+      ├── L1  tantra-risk                (Pre-trade regulatory gate, Zero-I/O)
+      ├── L1  tantra-ledger              (OMS, FIFO portfolio, journal, allocation, perf, Zero-I/O)
+      │
+      ├── L2  tantra-market              (indicators, signals, finance, normalizer, feed, store)
+      ├── L2  tantra-exec                (core, auth, slicer, router, audit, broker ACLs)
+      │
+      ├── L3  tantra-agent               (llm, prompt, replay, tools, mcp, trader-loop, genetic)
+      ├── L3  tantra-runtime             (config, strategy, backtest, enhancer, actors, jobs, api-rest)
+      │
+      ├── L4  tantra-ffi                 (codegen + PyO3/Arrow wheel `tantra`)
+      ├── L5  tantra-ui / tantra-ui-web  (Leptos WASM, TUI, CLI, Next.js web workbench)
+      └── L6  tantra-{data,adapters,strategies,examples,docs}
+```
 
 ## Allowed Dependencies
 
-This table is machine-enforced. Any dependency not listed here fails CI.
+| Tier | Repository | Boundary Crates | May Depend On |
+|---|---|---|---|
+| `L0` | `tantra-core` | `tantra-core` | *(none)* |
+| `L1` | `tantra-risk` | `tantra-risk` | `tantra-core` |
+| `L1` | `tantra-ledger` | `tantra-ledger` (`oms`, `portfolio`, `journal`, `allocation`, `performance`) | `tantra-core` |
+| `L2` | `tantra-market` | `tantra-market-{finance,indicators,signals,normalizer,feed,store,dhan,zerodha}` | `tantra-core` |
+| `L2` | `tantra-exec` | `tantra-exec-{core,auth,slicer,router,audit,zerodha,upstox,angelone}` | `tantra-core`, `tantra-risk` |
+| `L3` | `tantra-agent` | `tantra-agent-{llm,prompt,replay,tools,mcp,chat,chat-tools,trader-loop,genetic,analytics,report}` | `tantra-core`, `tantra-risk` (`chat-tools` also `tantra-ledger`) |
+| `L3` | `tantra-runtime` | `tantra-runtime-{config,strategy,backtest,enhancer,actors,persistence,jobs,api,api-rest}` | `tantra-core`, `tantra-risk`, `tantra-ledger`, `tantra-market-*`, `tantra-exec-*` |
+| `L4` | `tantra-ffi` | `tantra-ffi-codegen`, `tantra-ffi-py` | `L0`–`L3` |
+| `L5` | `tantra-ui` | `tantra-ui-{core,app,charts,api-wasm,tui,cli}` | `tantra-core`, `tantra-market-indicators` / API ports |
+| `L5` | `tantra-ui-web` | Next.js App (`src/`) | OpenAPI v2 JSON/WS |
 
-| Crate | May depend on |
-|---|---|
-| `tantra-marketssages` | *(nothing)* |
-| `tantra-core` | `tantra-marketssages` |
-| `tantra-strategies` | `tantra-marketssages`, `tantra-core` |
-| `tantra-strategies` | `tantra-strategies` |
-| `tantra-strategies` | `tantra-marketssages`, `tantra-core` |
-| `tantra-strategies` | `tantra-strategies`, `tantra-strategies` |
-| `tantra-strategies` | `tantra-marketssages`, `tantra-core` |
-| `tantra-data` | `tantra-marketssages`, `tantra-core` |
-| `tantra-data` | `tantra-marketssages`, `tantra-core` |
-| `tantra-market` | `tantra-core` |
+## Key Foundation Repositories
 
-Note that `tantra-market` depends **only** on `tantra-core`. It does not
-depend on `tantra-strategies`, which means the market module can be tested
-in complete isolation from the engine. This is deliberate: NSE calendar
-logic should have zero coupling to event dispatch.
+### `tantra-core` (`L0`)
 
-## The Foundation Crates
+Defines the canonical domain kernel shared by every layer:
 
-### `tantra-marketssages`
+```text
+src/
+├── types.rs            — Price, Quantity, Money, Exchange, Currency
+├── instrument.rs       — InstrumentId, InstrumentKind, equity/F&O specs
+├── order.rs            — OrderRequest, OrderAck, FillReport, OrderSide, TimeInForce
+├── decision.rs         — Closed AI Decision grammar (#[serde(deny_unknown_fields)])
+├── ports.rs            — Hexagonal port traits (BrokerExecutor, HttpTransport, etc.)
+└── wire.rs             — OpenAPI 3.1 schemars contracts & ResponseEnvelope
+```
 
-Defines the vocabulary of the engine. Every message that flows through the
-system is defined here.
+**Rule:** `tantra-core` has zero I/O, zero wall-clock access, and zero floats (`f32`/`f64`).
 
-    src/
-    ├── market_data/
-    │   ├── tick.rs         — Tick, QuoteTick, TradeTick
-    │   ├── bar.rs          — Bar, BarType, BarSpecification
-    │   ├── order_book.rs   — OrderBookDelta, OrderBookDeltas
-    │   ├── quote.rs        — QuoteTick
-    │   └── custom.rs       — user-defined data
-    ├── orders/
-    │   ├── order.rs        — Order, OrderSide, OrderType
-    │   ├── fill.rs         — OrderFilled
-    │   ├── cancel.rs       — OrderCanceled
-    │   └── status.rs       — OrderStatusReport
-    ├── subscriptions/
-    ├── events/
-    └── serialization/      — Arrow schemas, Parquet encoding
+### `tantra-risk` & `tantra-ledger` (`L1`)
 
-**Rule:** `tantra-marketssages` has no business logic. It defines types and their
-serde/Arrow representations. Nothing else.
+* **`tantra-risk`**: Synchronous sub-15 µs SEBI pre-trade gate (OTR breakers, price bands, freeze limits, algo IDs, kill-switch).
+* **`tantra-ledger`**: Pure OMS state machine, FIFO tax-lot accounting, Indian statutory tax calculator, double-entry general ledger, and portfolio allocation/performance.
 
-### `tantra-core`
+**Rule:** `L1` crates depend strictly on `tantra-core` (`L0`) — never on `tokio` or `L2`+ crates.
 
-Trading domain models. `Instrument`, `Position`, `Portfolio`, `Order`,
-`Trade`. These are entities with identity — you can look them up by ID.
+### `tantra-market` & `tantra-exec` (`L2`)
 
-    src/
-    ├── instrument/
-    │   ├── instrument.rs   — Instrument, InstrumentId
-    │   ├── equity.rs       — Equity, EquitySpec
-    │   ├── index.rs        — Index, IndexSpec
-    │   ├── etf.rs
-    │   ├── mutual_fund.rs
-    │   ├── option.rs
-    │   └── future.rs
-    ├── portfolio/
-    ├── order/
-    ├── trade/
-    └── identifiers/        — Symbol, ISIN, Exchange (Nse, Bse)
+* **`tantra-market`**: Separates pure Zero-I/O compute (`finance`, `indicators`, `signals`, `normalizer`) from async feeds (`feed`, broker WebSockets) and Parquet lakehouse storage (`store`).
+* **`tantra-exec`**: Smart Order Router (`ResilientRouter`), token-bucket rate limiter, freeze slicer, headless TOTP auth, and hash-chained fsynced audit WAL.
 
-**Rule:** `tantra-core` never imports from `tantra-strategies`. An `Instrument`
-does not know how to be traded; it only knows what it is.
+### `tantra-runtime` & `tantra-agent` (`L3`)
 
-## The Engine Crate
+* **`tantra-runtime`**: Orchestrates the supervised Tokio actor pipeline, deterministic backtester, GA/WFO enhancer, cron scheduler, persistence, and `/api/v2` Axum REST/WS server.
+* **`tantra-agent`**: MCP gateway, prompt replayer, genetic strategy synthesizer, and chat assistant tools — strictly isolated from `tantra-runtime` and `tantra-exec`.
 
-### `tantra-strategies`
-
-The event kernel, connector traits, subscription manager, cache, and risk
-engine. This is where the determinism guarantee lives.
-
-    src/
-    ├── engine/
-    │   ├── kernel.rs       — event loop
-    │   ├── clock.rs        — Clock abstraction (live vs sim)
-    │   ├── dispatcher.rs   — event routing
-    │   └── lifecycle.rs
-    ├── connector/
-    │   ├── data_client.rs       — DataClient trait
-    │   ├── execution_client.rs  — ExecutionClient trait
-    │   ├── instrument_provider.rs
-    │   └── message_adapter.rs   — AsyncMessageAdapter base
-    ├── subscription/
-    ├── cache/
-    │   ├── cache.rs
-    │   └── context.rs      — context-aware caching
-    ├── data/
-    │   └── catalog.rs      — Parquet catalog wrapper
-    └── risk/
-        └── position_merger.rs
-
-**Rule:** `tantra-strategies` defines the interfaces that adapters implement. It
-never mentions a specific broker.
-
-## The Market Module
-
-### `tantra-market`
-
-Market contracts, market packs, calendars, settlement, and costs.
-
-    src/
-    ├── calendar.rs         — Trading calendar abstractions
-    ├── costs.rs            — Cost calculation models
-    ├── universes.rs        — Universe definitions & rebalance logic
-    ├── rules.rs            — Exchange trading rules
-    └── india/              — India-specific implementations (NSE/BSE, STT, etc.)
-
-This is the crate where market-specific contracts and logic live, and it
-is intentionally isolated. A test of the NSE calendar does not spin up an
-engine; it calls `is_trading_day(date)`.
-
-## The Strategy Stack
-
-### `tantra-strategies`
-
-The `Strategy` trait and the machinery around it — position management,
-P&L calculation, order generation.
-
-### `tantra-strategies`
-
-Pure functions over bar streams. Each indicator is independent and testable
-without the engine.
-
-### `tantra-strategies`
-
-The three-tier backtesting pipeline, latency models, cost models, and
-concurrent runners.
-
-### `tantra-strategies`
-
-Monte Carlo, walk-forward, cointegration, regime detection, tearsheets.
-These operate on backtest results, not on the engine.
-
-## Why This Hierarchy
-
-Every dependency edge was chosen to answer one question: **if this crate
-changed, what else would have to change?**
-
-- `tantra-marketssages` changes only when the vocabulary of the engine changes.
-  This is rare.
-- `tantra-core` changes when the domain model changes. Less rare.
-- `tantra-market` changes whenever market rules change. This happens often,
-  and the isolation means it does not ripple into the engine.
-- `tantra-strategies` changes when the event model changes. Very rare.
-- The strategy and testing crates change constantly during research.
-
-The hierarchy means that the crates that change most often are at the
-leaves, and the crates that change least often are at the root. This is
-the opposite of typical trading platforms, where adding a new broker
-requires a change to the core.
-
-## Enforcing the Hierarchy
-
-`scripts/dependency_graph.py` reads every crate's `Cargo.toml`, extracts
-the `tantra-*` dependencies, and verifies they match the allowed table.
-It runs in CI on every pull request.
-
-To check locally:
-
-    python3 scripts/dependency_graph.py
-    # → Dependency hierarchy OK.
-
-If you need a dependency that violates the table, the correct response is
-usually to move the code that needs it into a lower crate, not to add the
-edge. If that's not possible, discuss it in an issue before opening a PR.
+See [Dependency Rules](../contributing/dependency_rules.md) and [Architectural Layers & Bounded Context Topology](architecture_layers.md) for enforcement details.

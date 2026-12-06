@@ -5,7 +5,7 @@ backtest. It assumes no prior experience with the codebase.
 
 ## What You Will Need
 
-- A machine with Rust 1.75+ and Python 3.10+ (see
+- A machine with Rust 1.85+ and Python 3.11+ (see
   [Installation](installation.md) for the toolchain setup).
 - Roughly 30 minutes for the install and first backtest.
 - No broker credentials. Backtesting runs entirely offline against a
@@ -31,6 +31,9 @@ Once the first backtest runs, the natural next reads are:
 - **[User Guide → Overview](../user-guide/index.md)** — the four headless
   work surfaces (CLI, REST API, Python SDK, AI/MCP) that are the stable
   daily driver while the web UI matures.
+- **[Operations & Deployment Guide](../operations/index.md)** — running
+  `tantra serve` as a hardened service (`systemd`/Docker), fail-closed auth,
+  backups, observability, and the SEBI compliance checklist.
 - **[Architecture → Overview](../architecture/overview.md)** — why
   the codebase is organized the way it is.
 - **[India → Cost Model](../india/cost_model.md)** — the cost

@@ -5,7 +5,7 @@ Each ```python fence is written to examples/tutorials/<slug>/NN.py and the
 fence in the .md is replaced with a pymdownx.snippets include, so docs and
 runnable code stay in sync.
 
-Layout assumed (all under honba-docs/):
+Layout assumed (all under tantra-docs/):
     docs/tutorials/*.md              <- source
     examples/tutorials/<slug>/*.py   <- extracted
 """
@@ -24,12 +24,14 @@ SNIPPET_PREFIX = "examples/tutorials"
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
+
 FENCE_RE = re.compile(
     r"^(?P<open>```(?:python|py|python3)(?:\s+[^\n]*)?)\n"
     r"(?P<code>.*?)"
     r"^(?P<close>```)\s*$",
     flags=re.DOTALL | re.MULTILINE,
 )
+
 
 def process(md: Path) -> int:
     text = md.read_text(encoding="utf-8")
@@ -52,7 +54,7 @@ def process(md: Path) -> int:
     new_text = []
     cursor = 0
     for i, m in enumerate(matches, 1):
-        new_text.append(text[cursor:m.start()])
+        new_text.append(text[cursor : m.start()])
         snippet = f'--8<-- "{SNIPPET_PREFIX}/{slug}/{i:02d}.py"'
         new_text.append(f"```python\n{snippet}\n```")
         cursor = m.end()
@@ -61,6 +63,7 @@ def process(md: Path) -> int:
     md.write_text("".join(new_text), encoding="utf-8")
     print(f"rewrote {md.relative_to(DOCS_ROOT)}")
     return len(matches)
+
 
 def main() -> int:
     if not TUTORIALS_DIR.exists():

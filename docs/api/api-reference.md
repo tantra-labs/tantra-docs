@@ -6,7 +6,7 @@
 - Base path: `/api/v2` (every path below is relative to it; there is no other prefix)
 - Every response is a `ResponseEnvelope` `{api_version, schema_version, data, error, meta}`; errors carry an `ErrorCode` whose HTTP status is fixed (validation 422, auth 401/403, not found 404, conflict 409, rate 429, unavailable 503).
 - **Scope** is the bearer-token scope required when auth is enabled (`public` = no token).
-- Machine-readable document: `GET /api/v2/openapi.json`; interactive UI: `/docs`.
+- Machine-readable document: [`openapi.v2.json`](openapi.v2.json) (live endpoint `GET /api/v2/openapi.json`); interactive UI: `/docs` or [OpenAPI Explorer](openapi.md).
 
 ## alerts
 
@@ -92,6 +92,22 @@ Market data endpoints (instruments, quotes, bars, depth)
 | `GET` | `/options/chain` | read | Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain | `symbol`, `expiry`?, `as_of`? | — | `ResponseEnvelope_for_OptionsChainResponse` |
 | `GET` | `/quotes` | read | Get latest quotes | — | — | JSON |
 
+## market-reference
+
+Market reference data (symbol profile, economic calendar)
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/universes` | read | List point-in-time index/constituent universes from the lakehouse | `as_of`?, `exchange`?, `q`? | — | `ResponseEnvelope_for_UniversesResponse` |
+| `GET` | `/universes/{id}` | read | Fetch point-in-time constituents for an index universe | `as_of`? | — | `ResponseEnvelope_for_UniverseDetailResponse` |
+
+## mcp
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `POST` | `/mcp` | any token | MCP Streamable-HTTP JSON-RPC (initialize returns Mcp-Session-Id; later calls send it) | — | JSON (≤ 1024 KiB) | JSON |
+| `DELETE` | `/mcp` | any token | Close an MCP session (Mcp-Session-Id header) | — | — | JSON |
+
 ## meta
 
 Meta endpoints (schema, health, capabilities)
@@ -111,6 +127,7 @@ Meta endpoints (schema, health, capabilities)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
+| `POST` | `/orders/basket` | trade | POST /orders/basket | — | JSON (≤ 256 KiB) | JSON |
 | `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | JSON |
 | `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | JSON (≤ 1024 KiB) | JSON |
 
@@ -120,11 +137,23 @@ Portfolio endpoints (holdings, accounts, trades)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/portfolio` | read | Get portfolio | — | — | JSON |
+| `GET` | `/portfolio` | read | Get portfolio | — | — | `PortfolioSummaryResponse` |
 | `GET` | `/portfolio/accounts` | read | List portfolio accounts | — | — | JSON |
 | `GET` | `/portfolio/holdings` | read | Current holdings | — | — | JSON |
 | `GET` | `/portfolio/positions` | read | Current open positions | — | — | JSON |
 | `GET` | `/portfolio/trades` | read | Portfolio trade history | — | — | JSON |
+
+## portfolios
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/portfolios` | read | GET /portfolios | — | — | JSON |
+| `GET` | `/portfolios/{id}` | read | GET /portfolios/{id} | — | — | JSON |
+| `PUT` | `/portfolios/{id}` | any token | PUT /portfolios/{id} | — | JSON (≤ 2048 KiB) | JSON |
+| `DELETE` | `/portfolios/{id}` | any token | DELETE /portfolios/{id} | — | — | JSON |
+| `GET` | `/portfolios/{id}/document` | read | GET /portfolios/{id}/document | — | — | JSON |
+| `POST` | `/portfolios/{id}/impact` | read | POST /portfolios/{id}/impact | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/portfolios/{id}/risk` | read | GET /portfolios/{id}/risk | — | — | JSON |
 
 ## profile
 
@@ -155,6 +184,15 @@ Ledger, tax, fees, audit, concentration, WAC and equity-curve reports
 | `GET` | `/reports/snapshots` | read | Portfolio snapshots | — | — | JSON |
 | `GET` | `/reports/tax` | read | Tax report | — | — | JSON |
 | `GET` | `/reports/wac` | read | Weighted average cost report | — | — | JSON |
+
+## research
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/research/dossiers` | read | GET /research/dossiers | — | — | JSON |
+| `POST` | `/research/dossiers` | any token | POST /research/dossiers | — | JSON (≤ 2048 KiB) | JSON |
+| `GET` | `/research/dossiers/{id}` | read | GET /research/dossiers/{id} | — | — | JSON |
+| `POST` | `/research/dossiers/{id}/verify` | any token | POST /research/dossiers/{id}/verify | — | JSON (≤ 1 KiB) | JSON |
 
 ## runs
 

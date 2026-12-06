@@ -12,7 +12,7 @@
 ## 1. Context & Architectural Root Cause Analysis
 
 ### 1.1 The Domain-Driven Design (DDD) Bounded Context Realignment
-Under the foundational architecture redesign of the **Tantra (本場)** platform, subsystem responsibilities are strictly demarcated across clear domain boundaries:
+Under the foundational architecture redesign of the **Tantra (व्यापार)** platform, subsystem responsibilities are strictly demarcated across clear domain boundaries:
 
 * **Kernel (`tantra-core`)**: Shared Kernel value objects (`Price`, `Quantity`, `Money`, `InstrumentId`), wire contracts, and safe closed AI grammar (`Decision`). Zero dependencies, zero I/O.
 * **Heart (`tantra-ledger`)**: Institutional Order Management System (`oms`), FIFO tax-lot tracking (`portfolio`), and immutable double-entry general ledger.
@@ -43,16 +43,16 @@ The following table details every broken manifest reference and code usage that 
 | **`tantra-exec`** | `tantra-exec/Cargo.toml` | `tantra-ledger-types` | Replace with `tantra-core = { path = "../tantra-core" }`. |
 | **`tantra-risk`** | `src/engine.rs:274-285` | `Decision::Buy`, `Decision::Sell` | Update pattern match to `Decision::PlaceOrder { symbol, side, qty, price_limit, algo_id, .. }`. |
 | **`tantra-risk`** | `src/engine.rs:310` | `order.validate()` | Use `order.order_type.validate()` or implement structural validation in `tantra-core::OrderRequest`. |
-| **`tantra-runtime`** | `tantra-runtime/Cargo.toml:84-92` | `tantra-ledger-risk`, `tantra-risk`, `tantra-ports`, `tantra-marketssages`, `tantra-core` | Prune legacy paths. Add `tantra-risk = { path = "../tantra-risk" }` and `tantra-core = { path = "../tantra-core" }`. |
+| **`tantra-runtime`** | `tantra-runtime/Cargo.toml:84-92` | `tantra-ledger-risk`, `tantra-risk`, `tantra-ports`, `tantra-messages`, `tantra-core` | Prune legacy paths. Add `tantra-risk = { path = "../tantra-risk" }` and `tantra-core = { path = "../tantra-core" }`. |
 | **`tantra-runtime`** | `crates/tantra-runtime-config/src/lib.rs` | `tantra_risk::{OrderRateLimit, RiskLimits}` | Replace with `tantra_risk::{OrderRateLimit, RiskLimits}`. |
 | **`tantra-runtime`** | `crates/tantra-runtime-cli/src/serve.rs` | `tantra_risk::RiskLimits` | Migrate to `tantra_risk::RiskLimits`. |
 | **`tantra-runtime`** | `crates/tantra-runtime-actors/src/risk.rs` | `RiskActor` | Connect `RiskActor` synchronously to `tantra_risk::RiskEngine`. |
 | **`tantra-runtime`** | `crates/tantra-runtime-engine/` | `tantra_risk::{RiskStage, RiskCheck, ...}` | Deprecate `tantra-runtime-engine` in favor of `tantra-runtime-actors` per Master Plan §0.1. |
 | **`tantra-runtime`** | `crates/tantra-runtime-api-rest/src/orders.rs` | `tantra_risk::{RiskStage, RiskRefusal}` | Migrate pre-trade order refusal to `tantra_risk::RiskRefusal`. |
-| **`tantra-ffi`**| `tantra-ffi/Cargo.toml:52-59` | `tantra-ledger-risk`, `tantra-ports`, `tantra-marketssages` | Prune legacy paths. Add `tantra-risk = { path = "../tantra-risk" }` and `tantra-core`. |
+| **`tantra-ffi`**| `tantra-ffi/Cargo.toml:52-59` | `tantra-ledger-risk`, `tantra-ports`, `tantra-messages` | Prune legacy paths. Add `tantra-risk = { path = "../tantra-risk" }` and `tantra-core`. |
 | **`tantra-ffi`**| `crates/tantra-ffi-py/src/pyclasses/risk.rs` | `tantra_risk::{OrderRateLimit, RiskDecision}` | Wrap `tantra_risk::RiskEngine`, `RiskLimits`, `RiskRefusal` via PyO3. |
 | **`tantra-ffi`**| `python/tantra/risk.py` | Legacy `_POSITION_EPS = 1e-9` and float checks | Replace with decimal validation invoking native `tantra._tantra.RiskEngine`. |
-| **`tantra-agent`** | `tantra-agent/Cargo.toml:55-61` | `tantra-ledger-risk`, `tantra-marketssages`, `tantra-core` | Prune legacy paths. Add `tantra-risk = { path = "../tantra-risk" }` and `tantra-core`. |
+| **`tantra-agent`** | `tantra-agent/Cargo.toml:55-61` | `tantra-ledger-risk`, `tantra-messages`, `tantra-core` | Prune legacy paths. Add `tantra-risk = { path = "../tantra-risk" }` and `tantra-core`. |
 | **`tantra-agent`** | `crates/tantra-agent-strategy/src/runner.rs` | `tantra_risk::{RiskCheck, RiskStage}` | Evaluate `tantra_core::Decision` against `tantra_risk::RiskEngine`. |
 | **`tantra-agent`** | `crates/tantra-agent-trader-loop/src/lib.rs` | `tantra_risk::RiskLimits` | Replace with `tantra_risk::RiskLimits`. |
 
@@ -213,7 +213,7 @@ flowchart TD
 * **Goal**: Connect AI strategy loops directly to `tantra-risk`.
 * **Tasks**:
   1. In `tantra-agent/Cargo.toml`:
-     - Remove `tantra-ledger-risk`, `tantra-marketssages`, `tantra-core`.
+     - Remove `tantra-ledger-risk`, `tantra-messages`, `tantra-core`.
      - Add `tantra-risk = { path = "../tantra-risk" }` and `tantra-core = { path = "../tantra-core" }`.
   2. In `crates/tantra-agent-strategy/src/runner.rs`:
      - Update `StrategyRunner` to validate generated `Decision`s against `tantra_risk::RiskEngine`.

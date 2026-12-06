@@ -1,0 +1,26 @@
+# wheel surface (ex 0006): Decimal-canonical indicators registry (mirrors tantra_examples/_kernel/indicators public API)
+# stand-in closure for tantra-examples gap 0006
+
+"""On-balance volume."""
+# mirror: kernel-verbatim port (gap 0006)
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+from tantra import _tantra
+from tantra.indicators._base import Indicator, indicator
+from tantra.types import to_decimal
+
+
+@indicator("obv", "volume", inputs=("close", "volume"), warmup=lambda s: 1)
+class Obv(Indicator):
+    """On-balance volume: running sum of +volume on up-closes, -volume on down-closes, 0 if unchanged (first bar = 0)."""
+
+    def __init__(self) -> None:
+        self._rust = _tantra.RustObv()
+        self.value = Decimal(0)
+
+    def update(self, close: Decimal, volume: Decimal) -> Decimal:
+        self.value = self._rust.update(to_decimal(close), to_decimal(volume))
+        return self.value
