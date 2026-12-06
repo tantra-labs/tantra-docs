@@ -44,7 +44,7 @@ check:
 	$(PYTHON) scripts/sync_design_docs.py --check
 	$(PYTHON) scripts/sync_stubs.py --check
 	$(PYTHON) scripts/verify_conformance.py --strict
-	mkdocs build --strict
+	$(PYTHON) -m mkdocs build --strict
 
 clean:
 	./scripts/clean.sh
