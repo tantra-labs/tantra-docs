@@ -2,6 +2,8 @@
 
 `tantra serve` boots the pure-Rust HTTP/WebSocket runtime (`tantra-runtime-api-rest`) built into the `tantra` binary (`tantra-ui/target/prod/tantra`). It loads market bar files once at startup and runs until `SIGINT` or `SIGTERM`, draining active bar pumps and connections cleanly before exiting.
 
+The web studio (`tantra-ui-web`) ships as a standalone Next.js server (`output: "standalone"`) with a multi-stage [`Dockerfile`](https://github.com/tantra-labs/tantra-ui-web/blob/main/Dockerfile) that proxies browser REST, WebSocket, chat, and ACP traffic to `tantra serve` through its server-side BFF routes.
+
 ## 1. Binary & Directory Layout
 
 Build the canonical `prod` binary in the superproject (never bare `cargo build --release`):
@@ -73,7 +75,7 @@ journalctl -u tantra-serve -f
 
 ## 3. Container / Compose Pattern
 
-When running in a container, keep the runtime bound behind a TLS-terminating reverse proxy and mount explicit volumes for immutable bars, mutable state, and secrets:
+When running in containers, pair `tantra-runtime` with the standalone `tantra-ui-web` BFF container behind a TLS-terminating reverse proxy and mount explicit volumes for immutable bars, mutable state, and secrets:
 
 ```yaml
 services:
@@ -98,9 +100,36 @@ services:
       - ./tokens.toml:/run/secrets/tokens.toml:ro
     ports:
       - "127.0.0.1:8000:8000"
+
+  tantra-ui-web:
+    build:
+      context: ./tantra-ui-web
+      dockerfile: Dockerfile
+    depends_on:
+      - tantra-runtime
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      TANTRA_RUNTIME_URL: http://tantra-runtime:8000
+      TANTRA_REQUIRE_AUTH: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
 ```
 
-Note that binding `0.0.0.0:8000` inside the container requires `--tokens-file` (or JWT auth); otherwise startup fails closed (see [Security & Auth](security-auth.md)).
+Key deployment rules for `tantra-ui-web`:
+
+- **Do not bake `NEXT_PUBLIC_TANTRA_RUNTIME_URL` into production images.** `tantra-ui-web` resolves `TANTRA_RUNTIME_URL` at request time (`getRuntimeUrl()`), allowing one image to be promoted across staging and production. In `NODE_ENV=production`, omitting `TANTRA_RUNTIME_URL` fails fast with HTTP `500` (`runtime_not_configured`) instead of falling back to `localhost`.
+- **Copy static & WASM assets explicitly when launching standalone outside Docker.** Because `outputFileTracingIncludes` pre-creates `.next/standalone/public/wasm/`, merge `public/.` rather than nesting a `public/public` directory:
+  ```bash
+  npm run build
+  cp -r public/. .next/standalone/public/
+  mkdir -p .next/standalone/.next
+  cp -r .next/static/. .next/standalone/.next/static/
+  TANTRA_RUNTIME_URL=http://127.0.0.1:8000 TANTRA_REQUIRE_AUTH=1 NODE_ENV=production \
+    node .next/standalone/server.js
+  ```
+- **Non-loopback runtime binding:** binding `0.0.0.0:8000` inside `tantra-runtime` requires `--tokens-file` (or JWT auth); otherwise startup fails closed (see [Security & Auth](security-auth.md)).
 
 ## 4. Zero-Risk Upgrade & Rollback Procedure
 
@@ -116,6 +145,7 @@ Note that binding `0.0.0.0:8000` inside the container requires `--tokens-file` (
    ```bash
    curl -fsS http://127.0.0.1:8000/api/v2/health
    curl -fsS http://127.0.0.1:8000/api/v2/capabilities | head -c 400
+   curl -fsS http://127.0.0.1:3000/api/health
    ```
 5. **Rollback if health or contract checks fail**:
    ```bash

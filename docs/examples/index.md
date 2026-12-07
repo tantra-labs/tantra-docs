@@ -127,6 +127,9 @@ rebalance". The catalog entry is `portfolio/rebalancing/equal_weight`.
 | 06 | `universes/06_alpha30_equal_weight_demo.py` | Inline `Alpha30EqualWeightRebalance` |
 | 07 | `universes/07_alpha30_backtest.py` | Catalog `equal_weight` on `nifty200_alpha_30`, next-open fills, T+N settlement |
 | 08 | `universes/08_alpha30_union_ewr_backtest.py` | Hand-rolled equal-weight rebalancer |
+| 09 | `universes/09_alpha30_cross_sectional.py` | Momentum-minus-volatility cross-sectional factor scores & monthly top-decile rebalance |
+| 10 | `universes/10_alpha30_lot_sip_backtest.py` | `Alpha30LotSipExample` (`EqualWeightLotSip`) — dynamic whole-share lot SIP |
+| 11 | `universes/11_midcap_momentum_rotation.py` | Point-in-time `NIFTY_MIDCAP_150` `resolve_universe` + DuckDB momentum rotation |
 
 There is one Alpha 30 source, `tantra_examples/universe_lists.py`. The default
 list is what the core's `resolve_universe("nifty200_alpha_30")` returns (the
@@ -142,13 +145,14 @@ python universes/04_alpha30_generic_rebalancer.py
 python universes/06_alpha30_equal_weight_demo.py
 python universes/07_alpha30_backtest.py --test-start 2026-06-01 --out-dir /tmp/alpha30
 python universes/08_alpha30_union_ewr_backtest.py --start 2026-01-01 --end 2026-09-23
+python universes/11_midcap_momentum_rotation.py --rebalance-dates 2024-11-29,2025-02-28 --top 2
 ```
 
 ## Reference strategies — `strategies/`
 
-Scripts 01 to 07 run on synthetic data via `tantra.strategies.testing.replay`
-(bars from `tantra_examples.synthetic`, report from `replay_report`); 08 to 11
-are pipeline recipes.
+Scripts 01–07 and 12–17 run on synthetic data or SDK hooks via
+`tantra.strategies.testing.replay` (bars from `tantra_examples.synthetic`,
+report from `replay_report`); 08 to 11 are pipeline recipes.
 
 | # | File | Strategy class | Indicators / parts |
 |---|---|---|---|
@@ -163,6 +167,12 @@ are pipeline recipes.
 | 09 | `strategies/09_multibagger_momentum.py` | — | Pipeline recipe: multibagger screener, quality filter, fixed SIP, backtest |
 | 10 | `strategies/10_dogs_of_nifty.py` | — | Pipeline recipe: high dividend yielders at the 52-week low (a yield-plus-52-week-low screen, not the classic Dogs of the Dow); `--benchmark` and `--end-date` are passed to the pipeline |
 | 11 | `strategies/11_contrarian_value.py` | — | Pipeline recipe: deep value at the 52-week low with P/E and P/B screens |
+| 12 | `strategies/12_buy_and_hold_lifecycle.py` | `BuyAndHold` | Canonical lifecycle hooks (`on_start`, `on_bar`, `on_stop`) |
+| 13 | `strategies/13_bracket_order_mis.py` | `BracketOrderMis` | Take-profit / stop-loss bracket orders + MIS intraday margin with 15:20 IST square-off |
+| 14 | `strategies/14_partial_fill_handling.py` | `PartialFillStrategy` | `on_order_event`, partial fill accounting, order modification |
+| 15 | `strategies/15_multi_symbol_portfolio.py` | `MultiSymbolPortfolio` | Multi-symbol portfolio across 5 NIFTY scrips with per-symbol sizing & risk caps |
+| 16 | `strategies/16_dynamic_position_sizing.py` | `DynamicPositionSizing` | Fixed lot vs fixed fractional vs ATR volatility targeting |
+| 17 | `strategies/17_sector_rotation.py` | `SectorRotationStrategy` | SDK `universe` + `classification` hooks driving `on_rebalance` sector rotation in pure `Decimal` |
 
 ```bash
 python strategies/01_first_strategy.py
@@ -174,6 +184,7 @@ python strategies/06_equal_weight_rebalance.py --rebalance-days 10
 python strategies/07_declarative_long_short.py --stop-pct 0.02
 python strategies/08_pipeline_intro.py
 python strategies/09_multibagger_momentum.py --asof 2025-03-01 --top 10
+python strategies/17_sector_rotation.py --asof 2025-03-01 --top-sectors 1
 ```
 
 Scripts 09 to 11 read the Parquet catalog and `fundamentals.duckdb`; see
@@ -254,6 +265,12 @@ earlier `--asof` dates return few or no fundamental candidates.
 | 04 | `screening/04_intelligent_investor_screener.py` | Graham value and margin of safety; explicit thresholds override `--mode` |
 | 05 | `screening/05_net_net_screener.py` | Graham net-net (NCAV); defaults to price <= 0.67 x NCAV per share, so often empty |
 | 06 | `screening/06_run_chain.py` | Run a screen, filter, size, execute chain from a TOML file |
+| 07 | `screening/07_mutual_fund_screener.py` | Mutual funds with equity portfolio lookthrough & overlap exclusion |
+| 08 | `screening/08_swing_ap_setup_screener.py` | Swing trading A+ breakout / pullback setup scan |
+| 09 | `screening/09_sector_relative_value.py` | Sector-relative PE, PB, or ROCE vs peer medians (`screener_v2`) |
+| 10 | `screening/10_ma_cross_by_index.py` | Point-in-time index-scoped golden/death SMA50/200 crossover |
+| 11 | `screening/11_qvm_buckets.py` | Pure-Decimal Quality/Value/Momentum bucket scoring & transitions |
+| 12 | `screening/12_catalog_browse.py` | Canonical TOML screen preset browser & runner (`tantra_data.domain.screen_catalog`) |
 
 Defaults that decide what a screen returns:
 
@@ -324,7 +341,8 @@ instalment dated on a day with no published NAV buys the next published NAV, nev
 a past one, and an instalment with no NAV within a week is skipped. `03`'s
 `cagr_3y` and `cagr_5y` cover the trailing 3 and 5 years, not the whole history,
 and `scipy` is declared in the `mutual-funds` extra for the `04` optimiser.
-`AmfiNavLoader.load_category` is still a stub that returns `{}` (see
+`AmfiNavLoader.load_category` fails closed with `AmfiCategoryUnavailableError`
+until `tantra-data` supplies scheme-to-category mapping (root gap `0012`; see
 [Known Issues](known_issues.md)).
 
 ```bash
@@ -426,10 +444,10 @@ to market on every bar, so the equity curve includes unrealised P&L.
 | 02 | `production/02_live_trading_dhan.py` | Inline `SmaLive` — Dhan connect, orders, position sync (dry-run echo; live code commented out) |
 | 03 | `production/03_multi_account.py` | Inline `SmaMulti` — isolated capital, aggregated P&L |
 | 04 | `production/04_monitoring.py` | No strategy — health checks |
-| 05 | `production/05_deployment.py` | No strategy — deployment config (systemd + Dockerfile template) |
+| 05 | `production/05_deployment.py` | No strategy — deployment config (`systemd` unit validating manifests via `tantra_strategies.manifest.validate` and running `tantra --config ... serve` + Compose/Dockerfile templates) |
 | 06 | `production/06_multi_broker_dispatch.py` | Same SMA strategy dispatched across Zerodha, Angel One (paper), Upstox (scaffold) — adapter-agnostic parity |
 
-None of these is a deployable trader; see [Known Issues](known_issues.md).
+See [Known Issues](known_issues.md) for open caveats in `01`, `02`, and `04`.
 
 ## Stage 8 — Docs, Index, Suite Sweep
 
@@ -443,12 +461,9 @@ Stage 8 is documentation and the master index:
 - **Concept docs ported to `docs/reference/`**: `options_microstructure.md`,
   `roadmap-chaining.md`, `refactor-plan.md` (+ existing `dsr_pbo.md`,
   `multibagger_screening_research.md`, `wfo_efficiency.md`)
-- **Full test suite parity**: 137 test modules (103 unit, 5 integration,
-  2 snapshot goldens); `test_pitfalls_sections.py` enforces `Pitfalls::`
-  docstring sections across all 94 topic scripts + 15 flat scripts;
-  `test_polyrepo_decoupling.py` verifies zero legacy workspace identifiers
-- All verification gates green: `pytest -q` (922 passed, 70 skipped),
-  `ruff check`, `ruff format --check`, `mypy tantra_examples` (234 files)
+- **Full test suite parity**: `test_pitfalls_sections.py` enforces `Pitfalls::`
+  docstring sections across numbered topic scripts + flat scripts;
+  `test_polyrepo_decoupling.py` verifies zero legacy identifiers
 
 For the strategy catalog itself, see the `tantra-strategies` repository; the
 [BANKNIFTY Options Backtest](../tutorials/banknifty-options-backtest.md),

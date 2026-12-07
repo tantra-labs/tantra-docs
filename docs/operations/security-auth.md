@@ -1,6 +1,6 @@
 # Security, Auth, CORS & TLS Reverse Proxy
 
-Tantra's runtime enforces **fail-closed** security defaults at socket bind time, authentication middleware, CORS configuration, and Python live-order dispatch.
+Tantra's runtime enforces **fail-closed** security defaults at socket bind time, authentication middleware, CORS configuration, the `tantra-ui-web` BFF proxy, and Python live-order dispatch.
 
 ## 1. Fail-Closed Non-Loopback Bind
 
@@ -40,7 +40,19 @@ CORS headers are **not sent** unless `--cors-origin <origin>` is explicitly pass
 - Wildcard `*` and malformed origins are rejected at startup.
 - Authenticated origins explicitly allow the `Authorization` header for bearer tokens.
 
-## 4. TLS Termination & Reverse Proxy (Nginx / Caddy)
+## 4. Web BFF (`tantra-ui-web`), CSP & Error-Boundary Hardening
+
+`tantra-ui-web` isolates browser traffic from internal runtime topology via its Next.js App Router BFF handlers (`/api/runtime/*`, `/api/chat`, `/api/acp`, `/api/acp/permission`, `/api/stream/research`):
+
+- **Local Fail-Closed Auth Gate (`TANTRA_REQUIRE_AUTH=1`)**: When enabled, all five BFF entrypoints reject requests lacking an `Authorization` header with HTTP `401` before attempting an upstream connection.
+- **Authorization & Header Allow-List**: Upstream HTTP requests forward only allow-listed headers (`authorization`, `content-type`, `accept`, `idempotency-key`), and WebSocket BFF routes (`/api/chat`, `/api/acp`, `/api/stream/research`) pass `Authorization` in the server-side WebSocket handshake—never in query parameters. `/api/acp/permission` binds pending tool approvals to an owner hash derived from the caller's `Authorization` header and rejects cross-caller resolution with `403`.
+- **Bounded Bodies, Timeouts & Cancel Cleanup**: BFF routes cap incoming request bodies at `4 MiB` (`4096` bytes for `/api/acp/permission`) via streaming byte reads (`413` on overflow), enforce `30s` HTTP / `90s` idle / `300s` overall timeouts (`15s` ACP handshake), and close upstream WebSockets immediately on client abort or `ReadableStream.cancel()`.
+- **No Internal Topology Leaks**: Configuration (`500 runtime_not_configured`), connectivity (`502 runtime_unreachable`), and timeout (`504 runtime_timeout`) responses return generic JSON error envelopes and never echo internal hostnames or port numbers to browser clients.
+- **Security Headers & CSP (`next.config.ts`)**: All routes serve:
+  - `Content-Security-Policy`: `default-src 'self'`, `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'` (required for WASM indicators), `connect-src 'self' ws: wss:` (plus `localhost`/`127.0.0.1` only in non-production), `object-src 'none'`, `frame-ancestors 'none'`.
+  - `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(self), geolocation=()`.
+
+## 5. TLS Termination & Reverse Proxy (Nginx / Caddy)
 
 `tantra serve` does not terminate TLS in-process. In multi-host or internet-facing deployments, terminate TLS 1.3 at a reverse proxy on the same host and proxy to `127.0.0.1:8000` with WebSocket upgrade headers for `/api/v2/stream` and `/ws/chat` plus buffering disabled for SSE (`/api/v2/backtests/{id}/events`):
 
@@ -70,7 +82,7 @@ server {
 }
 ```
 
-## 5. Secrets & Credential Hygiene
+## 6. Secrets & Credential Hygiene
 
 - Store broker credentials in `chmod 0600` TOML files or `*_FILE` environment secret mounts; `AdapterConfig.from_toml` refuses group/world-readable files holding non-placeholder secrets.
 - Never place bearer tokens in query parameters (`?token=...`); authenticate WebSockets via `Authorization: Bearer ...` headers or BFF proxy injection.

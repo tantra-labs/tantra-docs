@@ -1,8 +1,10 @@
 # Observability, Health Checks & Streaming Diagnostics
 
-This guide covers liveness/capability endpoints, structured logging, SSE stream resume semantics, and the planned Prometheus/OpenTelemetry observability roadmap.
+This guide covers liveness/capability endpoints for both `tantra serve` and `tantra-ui-web`, structured logging, BFF proxy trace headers, SSE stream resume semantics, and the planned Prometheus/OpenTelemetry observability roadmap.
 
 ## 1. Health & Capability Probes
+
+### Runtime (`tantra serve`)
 
 The following endpoints are public (exempt from `--tokens-file` bearer auth) and safe for load-balancer or `systemd` health checks:
 
@@ -18,7 +20,18 @@ curl -fsS http://127.0.0.1:8000/api/v2/capabilities
 curl -fsS http://127.0.0.1:8000/api/v2/openapi.json
 ```
 
-> **Readiness vs Liveness Note.** Today `/api/v2/health` reports process HTTP availability (`status: ok`). Full dependency-aware `/ready` (checking market-feed staleness, broker session validity, risk-gate halt state, and database connectivity) and dedicated Prometheus `/metrics` exposure are tracked under root deployment plan `0022` (Phase D3) and `tantra-runtime` gap `0022`.
+### Web Tier (`tantra-ui-web`)
+
+`tantra-ui-web` exposes a lightweight Node.js liveness probe (used by the container `HEALTHCHECK` in `Dockerfile`):
+
+```bash
+curl -fsS http://127.0.0.1:3000/api/health
+# -> {"status":"ok","service":"tantra-ui-web"}
+```
+
+When proxying `/api/runtime/*` calls to `tantra serve`, the BFF propagates `X-Request-Id`, `Retry-After`, `Cache-Control`, `ETag`, and `Content-Type` headers from the upstream runtime response.
+
+> **Readiness vs Liveness Note.** Today `/api/v2/health` and `/api/health` report process HTTP availability (`status: ok`). Full dependency-aware `/ready` (checking market-feed staleness, broker session validity, risk-gate halt state, and database connectivity) and dedicated Prometheus `/metrics` exposure are tracked under root deployment plan `0022` (Phase D3) and `tantra-runtime` gap `0022`.
 
 ## 2. Structured Logging
 
@@ -43,7 +56,7 @@ Startup logs explicitly print:
 ## 3. Resumable Event Streams (SSE & WebSockets)
 
 - **Backtest SSE (`/api/v2/backtests/{id}/events`)**: Backed by the run's line-indexed `events.ndjson`. On reconnect, pass `?resume_from_seq=<N>` so clients resume without gaps or duplicate events.
-- **Unified WebSocket (`/api/v2/stream`)**: Emits `{"type": "lagged", ...}` frames if a slow consumer falls behind the bounded broadcast channel (`BackpressurePolicy`). Clients should also issue periodic `{"op": "ping"}` heartbeats and handle `{"type": "pong"}`.
+- **Unified WebSocket (`/api/v2/stream`)**: Emits `{"type": "lagged", ...}` frames if a slow consumer falls behind the bounded broadcast channel (`BackpressurePolicy`). Clients (and the `/api/stream/research` BFF) issue periodic `{"op": "ping"}` heartbeats and handle `{"type": "pong"}`.
 
 ## 4. Planned Telemetry Expansion (Plan `0022` D3)
 

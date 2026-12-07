@@ -1,6 +1,6 @@
 # Configuration Reference
 
-`tantra serve` is configured through explicit CLI flags and canonical `TANTRA_*` environment variables. Legacy non-`TANTRA_*` environment prefixes are deprecated and must not be introduced in new deployments.
+`tantra serve` and `tantra-ui-web` are configured through explicit CLI flags and canonical `TANTRA_*` environment variables. Legacy non-`TANTRA_*` environment prefixes have been removed and must not be introduced in new deployments.
 
 ## 1. `tantra serve` CLI Flags
 
@@ -26,12 +26,24 @@ tantra serve <DATA_DIR> [OPTIONS]
 | `TANTRA_HOME` | `tantra` CLI / jobs | Root directory for CLI state (`jobs.json`, local caches). Defaults to `~/.tantra`. |
 | `TANTRA_JOBS_PATH` | `tantra-runtime-api-rest` | Override path for persisted scheduled job definitions. |
 | `TANTRA_DATABASE_URL` | `tantra-runtime-api-rest` | SQLx connection string (`sqlite:///path/to/tantra.db` or `postgres://...`) for dossier, portfolio, and chat session persistence. |
-| `TANTRA_DATA_DIR` | `tantra-runtime-backtest` | Default data/calendar root when not passed explicitly. |
+| `TANTRA_DATA_DIR` | `tantra-runtime-backtest` / `tantra-examples` | Default data/calendar root when not passed explicitly. |
+| `TANTRA_STRATEGIES_DIR` | `tantra-examples` / `tantra-strategies` | Override directory when resolving packaged strategies outside `../tantra-strategies`. |
 | `TANTRA_LOG_LEVEL` | `tantra` CLI | Tracing filter level (`error`, `warn`, `info`, `debug`, `trace`). |
 | `TANTRA_ALLOW_INSECURE_BIND` | `tantra serve` | Set to `1` / `true` only for isolated test harnesses needing an unauthenticated non-loopback socket. |
 | `TANTRA_ALLOW_LIVE_PYTHON_ORDERS` | `tantra-adapters` | Set to `1` to unlock live order submission from Python REST adapters (otherwise fail-closed `LiveOrdersDisabled`). |
+| `TANTRA_EXAMPLES_ALLOW_LIVE_ORDERS` | `tantra-examples` | Set to `1` in `basic/04` and `basic/05` before dispatching against any non-`fake` broker adapter. |
 
-## 3. AI, MCP & Library Sidecar Variables
+## 3. Web Tier (`tantra-ui-web`) Environment Variables
+
+| Variable | Scope | Purpose |
+|---|---|---|
+| `TANTRA_RUNTIME_URL` | Server-only (runtime) | Required in `NODE_ENV=production`. Absolute `http://` or `https://` base URL of `tantra serve`, evaluated per request by the BFF proxy (`/api/runtime/*`) and converted to `ws://`/`wss://` for `/api/chat`, `/api/acp`, and `/api/stream/research`. Defaults to `http://localhost:8000` only outside production. |
+| `TANTRA_REQUIRE_AUTH` | Server-only (runtime) | Set to `1` / `true` / `yes` to fail closed locally (`401 unauthorized`) in the BFF whenever a request lacks an `Authorization` header, before contacting `tantra serve`. |
+| `NEXT_PUBLIC_BASE_PATH` | Build & client | Optional URL base-path prefix (e.g. `/studio`) when hosting `tantra-ui-web` under a subpath proxy; used when fetching static WASM assets. |
+| `NEXT_DIST_DIR` | Build-time only | Override Next.js build output directory (default `.next`) when running isolated builds without disturbing a running dev server. |
+| `NEXT_PUBLIC_TANTRA_RUNTIME_URL` | Dev-only fallback (deprecated) | Ignored in `NODE_ENV=production` and never injected into browser production CSP. Use server-side `TANTRA_RUNTIME_URL` and the `/api/runtime/*` BFF instead. |
+
+## 4. AI, MCP & Library Sidecar Variables
 
 | Variable | Component | Purpose |
 |---|---|---|
@@ -45,7 +57,7 @@ tantra serve <DATA_DIR> [OPTIONS]
 | `TANTRA_LIBRARY_DATA_ROOT` | Library MCP | Auxiliary data directory for library tools. |
 | `TANTRA_REGIME_INSTRUMENT` | Chat market context | Default benchmark instrument for market-regime summaries. |
 
-## 4. Python Broker Adapter Environment Overrides
+## 5. Python Broker Adapter Environment Overrides
 
 In `tantra-adapters`, `AdapterConfig.load(path)` reads a TOML file (`configs/<broker>.toml`) and overlays environment variables using the pattern:
 
