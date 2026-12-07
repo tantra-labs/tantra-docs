@@ -9,6 +9,7 @@ Layout assumed (all under tantra-docs/):
     docs/tutorials/*.md              <- source
     examples/tutorials/<slug>/*.py   <- extracted
 """
+
 from __future__ import annotations
 
 import re

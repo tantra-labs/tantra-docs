@@ -113,9 +113,7 @@ def check_repo_doc_coverage(repos: set[str]) -> list[str]:
     problems: list[str] = []
     for repo in sorted(repos):
         if repo not in doc_text:
-            problems.append(
-                f"  * workspace repo '{repo}' is not referenced in any docs page"
-            )
+            problems.append(f"  * workspace repo '{repo}' is not referenced in any docs page")
     return problems
 
 
@@ -144,9 +142,7 @@ def main() -> int:
         for prob in problems:
             print(prob)
         if args.strict:
-            print(
-                f"\n{len(problems)} issue(s). Fix or update docs/conformance_matrix.md."
-            )
+            print(f"\n{len(problems)} issue(s). Fix or update docs/conformance_matrix.md.")
             return 1
         print(f"\n{len(problems)} issue(s) (non-strict).")
         return 0
