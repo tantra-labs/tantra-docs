@@ -1,29 +1,9 @@
-# `tantra-docs` Agent Guidelines & Architecture Invariants
+# tantra-docs (L6)
+MkDocs Material + mdBook knowledge base: regulations, cost models (STT, GST, stamp duty), SEBI algo circulars, tutorials. Code snippets must match tested code in `tantra-examples`/`tantra-strategies`. Check `.agents/HANDOFF.md` before editing.
 
-**Subsystem**: Documentation (MkDocs & mdBook)
-**Language**: Markdown
-**Primary Responsibility**: Comprehensive user manuals, tutorials, architectural specifications, and API documentation.
+## Required skills & rules
+- Skills: `simplify`, `code-review` (reviewer pass after non-trivial implementation).
+- Rules (auto-load on matching files): gap-tracking (and handoff-hygiene for `.agents/HANDOFF.md`).
 
----
-
-## 1. Role & Architectural Hints
-* `tantra-docs` is the official knowledge base:
-  1. Built using MkDocs Material and mdBook.
-  2. Single source of truth for Indian equity regulations, cost models (STT, GST, stamp duty), SEBI algo circulars, and strategy tutorials.
-  3. Code snippets in docs must correspond to tested code in `tantra-examples` or `tantra-strategies`.
-
----
-
-## 2. Maintenance & Quality
-* **Strict Markdown Linting**: Ensure tables, math fences, and links are valid.
-* **Strict Build Verification**: `mkdocs build --strict` must pass without broken links or unresolved anchors.
-* **Check .agents/HANDOFF.md**: Always verify handoff notes before editing docs.
-
----
-
-## 3. Development & CI Workflow
-* **Build Docs**:
-  ```bash
-  mkdocs build --strict
-  mdbook build book
-  ```
+## Verify
+`mkdocs build --strict` (no broken links or anchors); `mdbook build book`.
