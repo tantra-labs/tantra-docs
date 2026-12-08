@@ -1,0 +1,6422 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.tantra-labs.io/dev/api/api-reference/">
+      
+      
+        <link rel="prev" href="../rest/">
+      
+      
+        <link rel="next" href="../openapi/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.26">
+    
+    
+      
+        <title>API Specification - Tantra Labs Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.6543a935.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tantra-rest-api-v2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tantra Labs Documentation" class="md-header__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tantra Labs Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API Specification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tantra Labs Documentation" class="md-nav__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Tantra Labs Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/loading-data/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Loading Data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/mcp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            User Guide
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The `tantra` CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/rest-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API Workflows
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI & Automation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/experimental-analysis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experimental-Analysis Workbench
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Paper Trading (guide)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../operations/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Operations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/installation-service/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Installation & Upgrades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/security-auth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security, Auth & TLS Proxy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/persistence-backup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Persistence, Backups & Audit WAL
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Observability & Readiness
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/sebi-compliance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SEBI & Broker Compliance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture_layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Layers & Topology
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../design/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Design ADRs
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Design ADRs
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/architecture/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    System Design & Bounded Contexts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0005-agent-orchestration-over-acp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0005: Agent Orchestration over ACP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0006-runtime-api-surface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0006: Runtime API Surface
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0008-shared-in-process-risk-gate/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0008: Shared In-Process Risk Gate
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ledger_performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Performance (Trade Journal)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ledger_allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Allocation (Portfolio Optimization)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/runtime_jobs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Job Scheduler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/runtime_overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Overview (tantra-runtime)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/runtime_chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Chat Agent
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ddd_conflicts_resolutions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DDD Conflicts & Resolutions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/crate_hierarchy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crate Hierarchy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/message_flow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Message Flow
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/domain_driven_design/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Domain-Driven Design (DDD)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/python_first/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python-First Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/strategy_tester_and_enhancer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Tester & Enhancer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ai_engine/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI Engine & Quant Researcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/event_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Actor Runtime & Event Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adapter_interface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Interface & Feeds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/money/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Money, Currency & Indian Costs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/order_reject_cancel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Order Reject & Cancel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/wasm_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WASM Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/contracts_from_rust/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contracts from Rust
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/algo_designer_and_simulator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Algo Designer & Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/simulator_usage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Using the Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/strategy_studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tantra-ui Strategy Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/tradebook/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tradebook (Journal & Replay)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../india/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Indian Markets
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Indian Markets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/brokers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Brokers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/adapter_configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/options/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Options
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/mutual_funds/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mutual Funds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/universes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Universes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/cost_model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/market_calendar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market Calendar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../strategies/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Strategies
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Strategies
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/writing_strategies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Writing Strategies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/strategy_styles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Styles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/portfolio_construction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Portfolio Construction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/position_management/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Position Management
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/step_manifests_and_chaining/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Step Manifests and Chaining
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../strategies/elephant-edge/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Elephant Edge (EE+)
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            Elephant Edge (EE+)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/level-map/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Level Map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/signals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Signals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/stops-positioning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stops & Positioning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/strategy-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Loop & Hedges
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference & Worked Example
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../backtesting/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Backtesting
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Backtesting
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/three_tier_pipeline/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Three-Tier Pipeline
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/statistical_validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Statistical Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/cost_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/latency_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Latency Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/avoiding_backtest_biases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Avoiding Backtest Biases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/pitfalls_in_examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pitfalls in Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../paper-trading/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Paper Trading
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Paper Trading
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/rest-ws/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST & WebSocket
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/web/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Web & TUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    AI & Quant Research
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            AI & Quant Research
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/research_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/rl_training/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    RL Training
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/mcp_gateway/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Gateway
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/result_protocol/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Result Protocol
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/verifiable-research-dossiers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Verifiable Research Dossiers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_7" id="__nav_10_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Research Use Cases
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_7">
+            <span class="md-nav__icon md-icon"></span>
+            Research Use Cases
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc1-lump-sum/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC1: Lump Sum
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc2-options-suitability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC2: Options Suitability
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc3-sip-swing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC3: SIP Swing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/personas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Personas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_9" id="__nav_10_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    MCP Clients
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            MCP Clients
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/claude_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/cursor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cursor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/vs_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VS Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/gemini/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gemini CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/toolsets/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Quantitative Toolset
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
+            <span class="md-nav__icon md-icon"></span>
+            Quantitative Toolset
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/market/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/technicals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Technicals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/scanner/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scanner
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/analytics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analytics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Allocation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/risk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Risk
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/regimes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Regimes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/volatility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Volatility
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/ledger/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/calc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Calc
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/research/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/forecast/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forecast
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/derivatives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Derivatives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/nl_verification/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NL Verification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/omniroute_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Free-Tier LLM Backend (OmniRoute)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/fincept-vs-quantcept/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fincept vs. Quantcept
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorials/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-nifty50-strategy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First NIFTY50 Strategy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/banknifty-options-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BankNIFTY Options Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/sip-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SIP Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/alpha30-factor-model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Alpha30 Factor Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/autoresearch-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Autoresearch Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Examples
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/known_issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known Issues
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../contributing/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Contributing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/development_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Development Setup
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/adding_adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Adapters
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/adding_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/dependency_rules/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dependency Rules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../python/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            API Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel API Reference (`tantra`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK (Client)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters Package (`tantra-adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters (`tantra.adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    API Specification
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    API Specification
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      alerts
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#approvals" class="md-nav__link">
+    <span class="md-ellipsis">
+      approvals
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#block-deals" class="md-nav__link">
+    <span class="md-ellipsis">
+      block-deals
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      calendar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      chat
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#experimental-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      experimental-analysis
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      instruments
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library" class="md-nav__link">
+    <span class="md-ellipsis">
+      library
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#market" class="md-nav__link">
+    <span class="md-ellipsis">
+      market
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#market-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      market-reference
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      mcp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      meta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openapijson" class="md-nav__link">
+    <span class="md-ellipsis">
+      openapi.json
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      orders
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portfolio" class="md-nav__link">
+    <span class="md-ellipsis">
+      portfolio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portfolios" class="md-nav__link">
+    <span class="md-ellipsis">
+      portfolios
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      profile
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      reports
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research" class="md-nav__link">
+    <span class="md-ellipsis">
+      research
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      runs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screener" class="md-nav__link">
+    <span class="md-ellipsis">
+      screener
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      strategies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategy-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      strategy-loop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      stream
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      trade-journal
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trading" class="md-nav__link">
+    <span class="md-ellipsis">
+      trading
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ws" class="md-nav__link">
+    <span class="md-ellipsis">
+      ws
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openapi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenAPI Explorer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Governance & Archive
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            Governance & Archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conformance_matrix/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform Conformance Matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/roadmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migration Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/kao_simulator_port/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historical Simulator Port
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/migration_plan_kokoro_risk_to_mon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historical Risk Migration Plan
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      alerts
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#approvals" class="md-nav__link">
+    <span class="md-ellipsis">
+      approvals
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#block-deals" class="md-nav__link">
+    <span class="md-ellipsis">
+      block-deals
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      calendar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      chat
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#experimental-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      experimental-analysis
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      instruments
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library" class="md-nav__link">
+    <span class="md-ellipsis">
+      library
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#market" class="md-nav__link">
+    <span class="md-ellipsis">
+      market
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#market-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      market-reference
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      mcp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      meta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openapijson" class="md-nav__link">
+    <span class="md-ellipsis">
+      openapi.json
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      orders
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portfolio" class="md-nav__link">
+    <span class="md-ellipsis">
+      portfolio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portfolios" class="md-nav__link">
+    <span class="md-ellipsis">
+      portfolios
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      profile
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      reports
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research" class="md-nav__link">
+    <span class="md-ellipsis">
+      research
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      runs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screener" class="md-nav__link">
+    <span class="md-ellipsis">
+      screener
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      strategies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategy-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      strategy-loop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      stream
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      trade-journal
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trading" class="md-nav__link">
+    <span class="md-ellipsis">
+      trading
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ws" class="md-nav__link">
+    <span class="md-ellipsis">
+      ws
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="tantra-rest-api-v2">Tantra REST API v2<a class="headerlink" href="#tantra-rest-api-v2" title="Permanent link">&para;</a></h1>
+<!-- Generated by tantra-docs/scripts/gen_api_reference.py from `tantra-runtime/crates/tantra-runtime-api-rest/schema/openapi.v2.json`. DO NOT EDIT: rerun the script. -->
+
+<ul>
+<li>API version: <code>2.0.0</code></li>
+<li>Base path: <code>/api/v2</code> (every path below is relative to it; there is no other prefix)</li>
+<li>Every response is a <code>ResponseEnvelope</code> <code>{api_version, schema_version, data, error, meta}</code>; errors carry an <code>ErrorCode</code> whose HTTP status is fixed (validation 422, auth 401/403, not found 404, conflict 409, rate 429, unavailable 503).</li>
+<li><strong>Scope</strong> is the bearer-token scope required when auth is enabled (<code>public</code> = no token).</li>
+<li>Machine-readable document: <a href="../openapi.v2.json"><code>openapi.v2.json</code></a> (live endpoint <code>GET /api/v2/openapi.json</code>); interactive UI: <code>/docs</code> or <a href="../openapi/">OpenAPI Explorer</a>.</li>
+</ul>
+<h2 id="alerts">alerts<a class="headerlink" href="#alerts" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts</code></td>
+<td>any token</td>
+<td>GET /alerts</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts</code></td>
+<td>any token</td>
+<td>POST /alerts</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/alerts/{id}</code></td>
+<td>any token</td>
+<td>DELETE /alerts/{id}</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="approvals">approvals<a class="headerlink" href="#approvals" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/approvals</code></td>
+<td>admin</td>
+<td>GET /approvals</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/approvals/{id}/approve</code></td>
+<td>admin</td>
+<td>POST /approvals/{id}/approve</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/approvals/{id}/reject</code></td>
+<td>admin</td>
+<td>POST /approvals/{id}/reject</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="block-deals">block-deals<a class="headerlink" href="#block-deals" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/block-deals</code></td>
+<td>read</td>
+<td>GET /block-deals</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="calendar">calendar<a class="headerlink" href="#calendar" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/calendar</code></td>
+<td>read</td>
+<td>GET /calendar</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chat">chat<a class="headerlink" href="#chat" title="Permanent link">&para;</a></h2>
+<p>Caller- and workspace-scoped conversational chat threads</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/chat/threads</code></td>
+<td>any token</td>
+<td>List persisted chat threads for the authenticated caller</td>
+<td><code>workspace</code>?, <code>archived</code>?, <code>limit</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_ChatThreadsListDto</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/chat/threads</code></td>
+<td>any token</td>
+<td>Create a new caller- and workspace-scoped chat thread</td>
+<td>—</td>
+<td><code>CreateChatThreadRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_ChatThreadDto</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/chat/threads/{id}</code></td>
+<td>any token</td>
+<td>Fetch a single chat thread and its persisted messages</td>
+<td><code>workspace</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_ChatThreadDetailDto</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/chat/threads/{id}</code></td>
+<td>any token</td>
+<td>Update title, archived flag, or model on a chat thread</td>
+<td><code>workspace</code>?</td>
+<td><code>PatchChatThreadRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_ChatThreadDto</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/chat/threads/{id}</code></td>
+<td>any token</td>
+<td>Permanently delete a chat thread and its messages</td>
+<td><code>workspace</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_DeleteChatThreadResponse</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="experimental-analysis">experimental-analysis<a class="headerlink" href="#experimental-analysis" title="Permanent link">&para;</a></h2>
+<p>Multi-asset statistical &amp; event study workbench</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/studies/experimental-analysis/catalog</code></td>
+<td>read</td>
+<td>Multi-asset study catalog and schedule metadata</td>
+<td><code>asset_class</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_ExperimentalCatalogResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/experimental-analysis/correlation</code></td>
+<td>read</td>
+<td>Evaluate cross-asset Pearson/Spearman correlation matrix &amp; rolling pair spread</td>
+<td>—</td>
+<td><code>ExperimentalCorrelationRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExperimentalCorrelationResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/experimental-analysis/events</code></td>
+<td>read</td>
+<td>Evaluate [-20d, +20d] CAR event reaction study for buybacks, earnings, macro &amp; F&amp;O rebalance</td>
+<td>—</td>
+<td><code>ExperimentalEventStudyRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExperimentalEventStudyResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/experimental-analysis/forecast</code></td>
+<td>read</td>
+<td>Evaluate Markov + volatility regime analog quantile forecast</td>
+<td>—</td>
+<td><code>ExperimentalForecastRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExperimentalForecastResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/experimental-analysis/intraday</code></td>
+<td>read</td>
+<td>Evaluate intraday movement, gaps, 5-day moves, cycle progress &amp; 15m ORB flip</td>
+<td>—</td>
+<td><code>ExperimentalIntradayRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExperimentalIntradayResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/experimental-analysis/options-overlay</code></td>
+<td>read</td>
+<td>Evaluate multi-leg F&amp;O options overlay &amp; live bid-ask strike lab</td>
+<td>—</td>
+<td><code>ExperimentalOptionsOverlayRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExperimentalOptionsOverlayResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/experimental-analysis/outlier-news</code></td>
+<td>read</td>
+<td>Retrieve dated archival news, macro releases &amp; filings for outlier windows</td>
+<td>—</td>
+<td><code>ExperimentalOutlierNewsRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExperimentalOutlierNewsResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/experimental-analysis/returns</code></td>
+<td>read</td>
+<td>Evaluate period returns, streaks, Markov, distribution, and outlier study</td>
+<td>—</td>
+<td><code>ExperimentalReturnsRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExperimentalReturnsResponse</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="instruments">instruments<a class="headerlink" href="#instruments" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/instruments/{id}/profile</code></td>
+<td>read</td>
+<td>GET /instruments/{id}/profile</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="library">library<a class="headerlink" href="#library" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/indicators/compute</code></td>
+<td>read</td>
+<td>Compute a library indicator over bars</td>
+<td>—</td>
+<td><code>IndicatorComputeRequest</code> (≤ 4096 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/studies/library/entries</code></td>
+<td>read</td>
+<td>Search the indicator/study library</td>
+<td><code>query</code>?, <code>kind</code>?, <code>family</code>?, <code>limit</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/studies/library/entries/{id}</code></td>
+<td>read</td>
+<td>Describe one library entry (markdown or json)</td>
+<td><code>format</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/signal-study</code></td>
+<td>read</td>
+<td>Run a signal event study</td>
+<td>—</td>
+<td><code>SignalStudyRequest</code> (≤ 4096 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="market">market<a class="headerlink" href="#market" title="Permanent link">&para;</a></h2>
+<p>Market data endpoints (instruments, quotes, bars, depth)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/bars</code></td>
+<td>trade</td>
+<td>Ingest tick/bar data</td>
+<td>—</td>
+<td>JSON (≤ 16384 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/bars/{id}</code></td>
+<td>read</td>
+<td>Historical bars for an instrument</td>
+<td><code>from</code>?, <code>to</code>?, <code>timeframe</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/depth/{id}</code></td>
+<td>read</td>
+<td>Order book depth for an instrument</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/instruments</code></td>
+<td>read</td>
+<td>List or fuzzy-search instruments</td>
+<td><code>exchange</code>?, <code>symbol</code>?, <code>q</code>?, <code>limit</code>?</td>
+<td>—</td>
+<td>array of <code>InstrumentId</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/instruments/{id}</code></td>
+<td>read</td>
+<td>Fetch a single instrument reference</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/options/chain</code></td>
+<td>read</td>
+<td>Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain</td>
+<td><code>symbol</code>, <code>expiry</code>?, <code>as_of</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_OptionsChainResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/quotes</code></td>
+<td>read</td>
+<td>Get latest quotes</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="market-reference">market-reference<a class="headerlink" href="#market-reference" title="Permanent link">&para;</a></h2>
+<p>Market reference data (symbol profile, economic calendar)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/universes</code></td>
+<td>read</td>
+<td>List point-in-time index/constituent universes from the lakehouse</td>
+<td><code>as_of</code>?, <code>exchange</code>?, <code>q</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_UniversesResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/universes/{id}</code></td>
+<td>read</td>
+<td>Fetch point-in-time constituents for an index universe</td>
+<td><code>as_of</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_UniverseDetailResponse</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="mcp">mcp<a class="headerlink" href="#mcp" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/mcp</code></td>
+<td>any token</td>
+<td>MCP Streamable-HTTP JSON-RPC (initialize returns Mcp-Session-Id; later calls send it)</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/mcp</code></td>
+<td>any token</td>
+<td>Close an MCP session (Mcp-Session-Id header)</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="meta">meta<a class="headerlink" href="#meta" title="Permanent link">&para;</a></h2>
+<p>Meta endpoints (schema, health, capabilities)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/capabilities</code></td>
+<td>public</td>
+<td>Platform capabilities and endpoint manifest</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/health</code></td>
+<td>public</td>
+<td>Service health and runtime diagnostics</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="openapijson">openapi.json<a class="headerlink" href="#openapijson" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/openapi.json</code></td>
+<td>public</td>
+<td>GET /openapi.json</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="orders">orders<a class="headerlink" href="#orders" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/orders/basket</code></td>
+<td>trade</td>
+<td>POST /orders/basket</td>
+<td>—</td>
+<td>JSON (≤ 256 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/orders/{id}</code></td>
+<td>trade</td>
+<td>GET /orders/{id}</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/orders/{id}/cancel</code></td>
+<td>trade</td>
+<td>POST /orders/{id}/cancel</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="portfolio">portfolio<a class="headerlink" href="#portfolio" title="Permanent link">&para;</a></h2>
+<p>Portfolio endpoints (holdings, accounts, trades)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolio</code></td>
+<td>read</td>
+<td>Get portfolio</td>
+<td>—</td>
+<td>—</td>
+<td><code>PortfolioSummaryResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolio/accounts</code></td>
+<td>read</td>
+<td>List portfolio accounts</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolio/holdings</code></td>
+<td>read</td>
+<td>Current holdings</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolio/positions</code></td>
+<td>read</td>
+<td>Current open positions</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolio/trades</code></td>
+<td>read</td>
+<td>Portfolio trade history</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="portfolios">portfolios<a class="headerlink" href="#portfolios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolios</code></td>
+<td>read</td>
+<td>GET /portfolios</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolios/{id}</code></td>
+<td>read</td>
+<td>GET /portfolios/{id}</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/portfolios/{id}</code></td>
+<td>any token</td>
+<td>PUT /portfolios/{id}</td>
+<td>—</td>
+<td>JSON (≤ 2048 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/portfolios/{id}</code></td>
+<td>any token</td>
+<td>DELETE /portfolios/{id}</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolios/{id}/document</code></td>
+<td>read</td>
+<td>GET /portfolios/{id}/document</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/portfolios/{id}/impact</code></td>
+<td>read</td>
+<td>POST /portfolios/{id}/impact</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolios/{id}/risk</code></td>
+<td>read</td>
+<td>GET /portfolios/{id}/risk</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="profile">profile<a class="headerlink" href="#profile" title="Permanent link">&para;</a></h2>
+<p>User profile (layouts, modules, watchlists)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/profile</code></td>
+<td>any token</td>
+<td>Get the user profile</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/profile</code></td>
+<td>any token</td>
+<td>Replace the user profile</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/profile/layouts</code></td>
+<td>any token</td>
+<td>List named workbench layouts</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/profile/layouts/{name}</code></td>
+<td>any token</td>
+<td>Create or replace a named layout</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/profile/layouts/{name}</code></td>
+<td>any token</td>
+<td>Delete a named layout</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/profile/modules</code></td>
+<td>any token</td>
+<td>List profile modules</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/profile/modules/{id}</code></td>
+<td>any token</td>
+<td>Create or replace a profile module</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/profile/modules/{id}</code></td>
+<td>any token</td>
+<td>Delete a profile module</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reports">reports<a class="headerlink" href="#reports" title="Permanent link">&para;</a></h2>
+<p>Ledger, tax, fees, audit, concentration, WAC and equity-curve reports</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/audit</code></td>
+<td>read</td>
+<td>Order and execution audit trail</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/concentration</code></td>
+<td>read</td>
+<td>Portfolio concentration report</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/equity-curve</code></td>
+<td>read</td>
+<td>Equity curve report</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/fees</code></td>
+<td>read</td>
+<td>Fees report</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/ledger</code></td>
+<td>read</td>
+<td>General ledger report</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/snapshots</code></td>
+<td>read</td>
+<td>Portfolio snapshots</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/tax</code></td>
+<td>read</td>
+<td>Tax report</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reports/wac</code></td>
+<td>read</td>
+<td>Weighted average cost report</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="research">research<a class="headerlink" href="#research" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/research/dossiers</code></td>
+<td>read</td>
+<td>GET /research/dossiers</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/research/dossiers</code></td>
+<td>any token</td>
+<td>POST /research/dossiers</td>
+<td>—</td>
+<td>JSON (≤ 2048 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/research/dossiers/{id}</code></td>
+<td>read</td>
+<td>GET /research/dossiers/{id}</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/research/dossiers/{id}/verify</code></td>
+<td>any token</td>
+<td>POST /research/dossiers/{id}/verify</td>
+<td>—</td>
+<td>JSON (≤ 1 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="runs">runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h2>
+<p>Backtest and parameter sweep runs, journals</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/backtests</code></td>
+<td>research</td>
+<td>List backtest runs</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/backtests</code></td>
+<td>research</td>
+<td>Start a backtest run</td>
+<td>—</td>
+<td>JSON (≤ 4096 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/backtests/{id}</code></td>
+<td>research</td>
+<td>Backtest run detail</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/backtests/{id}/events</code></td>
+<td>research</td>
+<td>Backtest run events</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/backtests/{id}/journal</code></td>
+<td>research</td>
+<td>Backtest run journal</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/sweeps</code></td>
+<td>research</td>
+<td>List sweep runs</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/sweeps</code></td>
+<td>research</td>
+<td>Start a parameter sweep run</td>
+<td>—</td>
+<td>JSON (≤ 4096 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/sweeps/{id}</code></td>
+<td>research</td>
+<td>Sweep run detail</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/sweeps/{id}/journal</code></td>
+<td>research</td>
+<td>Sweep run journal</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="screener">screener<a class="headerlink" href="#screener" title="Permanent link">&para;</a></h2>
+<p>AST-filtered stock screening</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/screener/scans</code></td>
+<td>read</td>
+<td>GET /screener/scans</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="strategies">strategies<a class="headerlink" href="#strategies" title="Permanent link">&para;</a></h2>
+<p>Strategy authoring (catalog, compile, verify)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/strategies</code></td>
+<td>research</td>
+<td>List compiled strategies</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/strategies</code></td>
+<td>research</td>
+<td>Compile a strategy manifest</td>
+<td>—</td>
+<td>JSON (≤ 4096 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/strategies/verify</code></td>
+<td>research</td>
+<td>Verify a strategy manifest</td>
+<td>—</td>
+<td>JSON (≤ 4096 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="strategy-loop">strategy-loop<a class="headerlink" href="#strategy-loop" title="Permanent link">&para;</a></h2>
+<p>Composable strategy loop evaluation, bounded parameter sweeps, 6-layer OverlayScene, and F&amp;O expiry hedges</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/strategy-loop/evaluate</code></td>
+<td>read</td>
+<td>Evaluate strategy loop pipeline, stop-hunt comparison, expiry hedge, and 6-layer OverlayScene</td>
+<td>—</td>
+<td><code>StrategyLoopRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_StrategyLoopResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/strategy-loop/recommend-hedge</code></td>
+<td>read</td>
+<td>Synthesize expiry-aware F&amp;O/commodity hedge structures from live option chain and outer-buffer tails</td>
+<td>—</td>
+<td><code>ExpiryHedgeRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_ExpiryHedgeResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/studies/strategy-loop/sweep</code></td>
+<td>read</td>
+<td>Run bounded IS/OOS parameter sweep with Walk-Forward Efficiency and Deflated Sharpe Ratio</td>
+<td>—</td>
+<td><code>StrategySweepRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_StrategySweepResponse</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stream">stream<a class="headerlink" href="#stream" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/stream</code></td>
+<td>read</td>
+<td>GET /stream</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trade-journal">trade-journal<a class="headerlink" href="#trade-journal" title="Permanent link">&para;</a></h2>
+<p>Trade-performance journal (annotations, metrics, calendar, comparison)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/trade-journal/accounts</code></td>
+<td>read</td>
+<td>List journal accounts</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/trade-journal/accounts</code></td>
+<td>trade</td>
+<td>Create a journal account</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/trade-journal/calendar</code></td>
+<td>read</td>
+<td>Daily P&amp;L heatmap for a month</td>
+<td><code>month</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/trade-journal/compare</code></td>
+<td>read</td>
+<td>Compare two performances</td>
+<td><code>accountA</code>?, <code>accountB</code>?, <code>account</code>?, <code>mode</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/trade-journal/notes</code></td>
+<td>read</td>
+<td>List day-keyed journal notes</td>
+<td><code>account</code>?, <code>limit</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/trade-journal/notes</code></td>
+<td>trade</td>
+<td>Create or replace a journal note</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/trade-journal/overview</code></td>
+<td>read</td>
+<td>Performance metrics and edge score</td>
+<td><code>from</code>?, <code>to</code>?, <code>compare</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/trade-journal/trades</code></td>
+<td>read</td>
+<td>List closed trades with annotations</td>
+<td><code>from</code>?, <code>to</code>?, <code>limit</code>?, <code>cursor</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/trade-journal/trades/{id}</code></td>
+<td>trade</td>
+<td>Set a trade's annotation</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trading">trading<a class="headerlink" href="#trading" title="Permanent link">&para;</a></h2>
+<p>Trading endpoints (orders, positions)</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/orders</code></td>
+<td>trade</td>
+<td>List orders</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/orders</code></td>
+<td>trade</td>
+<td>Place a new order</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/orders/{id}/fills</code></td>
+<td>read</td>
+<td>Fills for one order</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/positions/close</code></td>
+<td>trade</td>
+<td>Close all open positions</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/trading-state</code></td>
+<td>admin</td>
+<td>Read the operator trading state</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/trading-state</code></td>
+<td>admin</td>
+<td>Transition the operator trading state</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ws">ws<a class="headerlink" href="#ws" title="Permanent link">&para;</a></h2>
+<p>WebSocket streaming endpoints</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/acp</code></td>
+<td>any token</td>
+<td>ACP agent WebSocket (newline-delimited JSON-RPC, one message per text frame)</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/ws/chat</code></td>
+<td>any token</td>
+<td>WebSocket chat stream</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ad660dcc.min.js"></script>
+      
+    
+  </body>
+</html>

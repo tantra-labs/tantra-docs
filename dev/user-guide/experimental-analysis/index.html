@@ -1,0 +1,5752 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.tantra-labs.io/dev/user-guide/experimental-analysis/">
+      
+      
+        <link rel="prev" href="../ai/">
+      
+      
+        <link rel="next" href="../../paper-trading/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.26">
+    
+    
+      
+        <title>Experimental-Analysis Workbench - Tantra Labs Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.6543a935.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#experimental-analysis-workbench-novice-traders-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tantra Labs Documentation" class="md-header__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tantra Labs Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Experimental-Analysis Workbench
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tantra Labs Documentation" class="md-nav__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Tantra Labs Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/loading-data/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Loading Data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/mcp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            User Guide
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The `tantra` CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rest-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API Workflows
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI & Automation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Experimental-Analysis Workbench
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Experimental-Analysis Workbench
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-how-to-use-statistics-probability-to-take-a-trade" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. How to Use Statistics &amp; Probability to Take a Trade
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-left-sidebar-setting-up-your-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Left Sidebar: Setting Up Your Test
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Left Sidebar: Setting Up Your Test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feed-lakehouse-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      Feed &amp; Lakehouse Card
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#study-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      Study Family
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asset-class-universe-instrument-analysis-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      Asset Class Universe, Instrument &amp; Analysis Period
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculation-type-oc-h-l-cc" class="md-nav__link">
+    <span class="md-ellipsis">
+      Calculation Type (OC, H-L, CC)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fo-spread-friction-making-backtests-honest" class="md-nav__link">
+    <span class="md-ellipsis">
+      F&amp;O Spread &amp; Friction (Making Backtests Honest)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-section-by-section-interpretation-of-tab-1-returns-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Section-by-Section Interpretation of Tab 1 (Returns Analysis)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Section-by-Section Interpretation of Tab 1 (Returns Analysis)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sub-cycle-carrying-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Sub-Cycle Carrying Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-the-9-summary-kpis-33-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 The 9 Summary KPIs (3×3 Grid)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-return-trajectory-chart-lollipop-bars-moving-average" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Return Trajectory Chart (Lollipop / Bars + Moving Average)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-streak-analysis-consecutive-winning-losing-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Streak Analysis (Consecutive Winning &amp; Losing Runs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-markov-chain-transition-analysis-what-usually-follows-current-streak" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Markov Chain Transition Analysis (What Usually Follows Current Streak?)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-return-percentiles-p99-down-to-p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Return Percentiles (P99 down to P1)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-return-distribution-16-bucket-granular-10-bps-spot-reference-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Return Distribution (16-Bucket &amp; Granular 10-bps) + Spot Reference Card
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-probability-based-levels-easy-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8 Probability-Based Levels (Easy Reference)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-green-vs-red-periods-comparison-magnitude-empirical-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.9 Green vs Red Periods Comparison &amp; Magnitude Empirical PDF
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-conditional-forward-accordions-after-large-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.10 Conditional Forward Accordions (After Large Move)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-period-returns-ledger-daily-ohlc-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.11 Period Returns Ledger &amp; Daily OHLC Analysis
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-section-by-section-interpretation-of-tabs-213" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Section-by-Section Interpretation of Tabs 2–13
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Section-by-Section Interpretation of Tabs 2–13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tab-2-outliers-global-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 2 — Outliers &amp; Global Events
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-3-intraday-movement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 3 — Intraday Movement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-4-gap-up-gap-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 4 — Gap Up / Gap Down
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-5-5-day-move-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 5 — 5-Day Move Analysis
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-6-cycle-progress-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 6 — Cycle Progress (0–100%)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-7-cross-asset-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 7 — Cross-Asset Correlation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-8-options-overlay-spreads" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 8 — Options Overlay &amp; Spreads
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-9-expiry-strike-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 9 — Expiry Strike Lab
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-10-15m-orb-flip-backtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 10 — 15m ORB Flip Backtest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-11-forecasting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 11 — Forecasting
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-12-fo-index-rebalance-event-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 12 — F&amp;O / Index Rebalance &amp; Event Modes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-13-ai-study-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 13 — AI Study Assistant
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-contrarian-strategy-playbook-using-stats-to-fade-extremes" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Contrarian Strategy Playbook (Using Stats to Fade Extremes)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Contrarian Strategy Playbook (Using Stats to Fade Extremes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade-setup-1-fading-an-exhausted-streak-tab-1-tab-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trade Setup 1: Fading an Exhausted Streak (Tab 1 + Tab 11)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-setup-2-fading-a-shock-outlier-tab-1-tab-2-tab-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trade Setup 2: Fading a Shock Outlier (Tab 1 + Tab 2 + Tab 5)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-setup-3-fading-an-overnight-gap-tab-3-tab-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trade Setup 3: Fading an Overnight Gap (Tab 3 + Tab 4)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#always-run-the-friction-check-before-clicking-trade" class="md-nav__link">
+    <span class="md-ellipsis">
+      Always Run the Friction Check Before Clicking Trade
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-iron-condor-condor-wings-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Iron Condor &amp; Condor Wings Guide
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Iron Condor & Condor Wings Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-workbench-places-short-strikes-wings" class="md-nav__link">
+    <span class="md-ellipsis">
+      How the Workbench Places Short Strikes &amp; Wings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-rest-of-the-workbench-to-size-your-condor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Using the Rest of the Workbench to Size Your Condor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#narrow-wings-vs-wide-wings-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      Narrow Wings vs. Wide Wings at a Glance
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-quick-recap-5-beginner-mistakes-to-avoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Quick Recap: 5 Beginner Mistakes to Avoid
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Paper Trading (guide)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../operations/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Operations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/installation-service/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Installation & Upgrades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/security-auth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security, Auth & TLS Proxy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/persistence-backup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Persistence, Backups & Audit WAL
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Observability & Readiness
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/sebi-compliance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SEBI & Broker Compliance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture_layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Layers & Topology
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../design/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Design ADRs
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Design ADRs
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/architecture/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    System Design & Bounded Contexts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0005-agent-orchestration-over-acp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0005: Agent Orchestration over ACP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0006-runtime-api-surface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0006: Runtime API Surface
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0008-shared-in-process-risk-gate/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0008: Shared In-Process Risk Gate
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ledger_performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Performance (Trade Journal)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ledger_allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Allocation (Portfolio Optimization)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/runtime_jobs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Job Scheduler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/runtime_overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Overview (tantra-runtime)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/runtime_chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Chat Agent
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ddd_conflicts_resolutions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DDD Conflicts & Resolutions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/crate_hierarchy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crate Hierarchy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/message_flow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Message Flow
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/domain_driven_design/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Domain-Driven Design (DDD)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/python_first/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python-First Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/strategy_tester_and_enhancer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Tester & Enhancer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ai_engine/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI Engine & Quant Researcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/event_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Actor Runtime & Event Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/adapter_interface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Interface & Feeds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/money/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Money, Currency & Indian Costs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/order_reject_cancel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Order Reject & Cancel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/wasm_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WASM Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/contracts_from_rust/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contracts from Rust
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/algo_designer_and_simulator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Algo Designer & Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/simulator_usage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Using the Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/strategy_studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tantra-ui Strategy Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/tradebook/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tradebook (Journal & Replay)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../india/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Indian Markets
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Indian Markets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/brokers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Brokers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/adapter_configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/options/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Options
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/mutual_funds/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mutual Funds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/universes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Universes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/cost_model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/market_calendar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market Calendar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../strategies/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Strategies
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Strategies
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/writing_strategies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Writing Strategies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/strategy_styles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Styles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/portfolio_construction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Portfolio Construction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/position_management/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Position Management
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/step_manifests_and_chaining/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Step Manifests and Chaining
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../strategies/elephant-edge/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Elephant Edge (EE+)
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            Elephant Edge (EE+)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/level-map/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Level Map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/signals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Signals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/stops-positioning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stops & Positioning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/strategy-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Loop & Hedges
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference & Worked Example
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../backtesting/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Backtesting
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Backtesting
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/three_tier_pipeline/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Three-Tier Pipeline
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/statistical_validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Statistical Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/cost_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/latency_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Latency Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/avoiding_backtest_biases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Avoiding Backtest Biases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/pitfalls_in_examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pitfalls in Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../paper-trading/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Paper Trading
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Paper Trading
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/rest-ws/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST & WebSocket
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/web/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Web & TUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    AI & Quant Research
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            AI & Quant Research
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/research_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/rl_training/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    RL Training
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/mcp_gateway/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Gateway
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/result_protocol/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Result Protocol
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/verifiable-research-dossiers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Verifiable Research Dossiers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_7" id="__nav_10_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Research Use Cases
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_7">
+            <span class="md-nav__icon md-icon"></span>
+            Research Use Cases
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc1-lump-sum/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC1: Lump Sum
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc2-options-suitability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC2: Options Suitability
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc3-sip-swing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC3: SIP Swing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/personas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Personas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_9" id="__nav_10_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    MCP Clients
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            MCP Clients
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/claude_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/cursor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cursor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/vs_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VS Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/gemini/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gemini CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/toolsets/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Quantitative Toolset
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
+            <span class="md-nav__icon md-icon"></span>
+            Quantitative Toolset
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/market/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/technicals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Technicals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/scanner/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scanner
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/analytics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analytics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Allocation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/risk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Risk
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/regimes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Regimes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/volatility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Volatility
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/ledger/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/calc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Calc
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/research/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/forecast/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forecast
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/derivatives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Derivatives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/nl_verification/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NL Verification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/omniroute_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Free-Tier LLM Backend (OmniRoute)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/fincept-vs-quantcept/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fincept vs. Quantcept
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorials/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-nifty50-strategy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First NIFTY50 Strategy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/banknifty-options-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BankNIFTY Options Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/sip-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SIP Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/alpha30-factor-model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Alpha30 Factor Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/autoresearch-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Autoresearch Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Examples
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/known_issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known Issues
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../contributing/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Contributing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/development_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Development Setup
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/adding_adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Adapters
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/adding_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/dependency_rules/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dependency Rules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/python/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            API Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/python/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel API Reference (`tantra`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/python-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK (Client)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/adapters-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters Package (`tantra-adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters (`tantra.adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/api-reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API Specification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/openapi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenAPI Explorer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Governance & Archive
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            Governance & Archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conformance_matrix/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform Conformance Matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/roadmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migration Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/kao_simulator_port/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historical Simulator Port
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/migration_plan_kokoro_risk_to_mon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historical Risk Migration Plan
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-how-to-use-statistics-probability-to-take-a-trade" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. How to Use Statistics &amp; Probability to Take a Trade
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-left-sidebar-setting-up-your-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Left Sidebar: Setting Up Your Test
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Left Sidebar: Setting Up Your Test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feed-lakehouse-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      Feed &amp; Lakehouse Card
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#study-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      Study Family
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asset-class-universe-instrument-analysis-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      Asset Class Universe, Instrument &amp; Analysis Period
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculation-type-oc-h-l-cc" class="md-nav__link">
+    <span class="md-ellipsis">
+      Calculation Type (OC, H-L, CC)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fo-spread-friction-making-backtests-honest" class="md-nav__link">
+    <span class="md-ellipsis">
+      F&amp;O Spread &amp; Friction (Making Backtests Honest)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-section-by-section-interpretation-of-tab-1-returns-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Section-by-Section Interpretation of Tab 1 (Returns Analysis)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Section-by-Section Interpretation of Tab 1 (Returns Analysis)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sub-cycle-carrying-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Sub-Cycle Carrying Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-the-9-summary-kpis-33-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 The 9 Summary KPIs (3×3 Grid)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-return-trajectory-chart-lollipop-bars-moving-average" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Return Trajectory Chart (Lollipop / Bars + Moving Average)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-streak-analysis-consecutive-winning-losing-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Streak Analysis (Consecutive Winning &amp; Losing Runs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-markov-chain-transition-analysis-what-usually-follows-current-streak" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Markov Chain Transition Analysis (What Usually Follows Current Streak?)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-return-percentiles-p99-down-to-p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Return Percentiles (P99 down to P1)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-return-distribution-16-bucket-granular-10-bps-spot-reference-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Return Distribution (16-Bucket &amp; Granular 10-bps) + Spot Reference Card
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-probability-based-levels-easy-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8 Probability-Based Levels (Easy Reference)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-green-vs-red-periods-comparison-magnitude-empirical-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.9 Green vs Red Periods Comparison &amp; Magnitude Empirical PDF
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-conditional-forward-accordions-after-large-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.10 Conditional Forward Accordions (After Large Move)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-period-returns-ledger-daily-ohlc-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.11 Period Returns Ledger &amp; Daily OHLC Analysis
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-section-by-section-interpretation-of-tabs-213" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Section-by-Section Interpretation of Tabs 2–13
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Section-by-Section Interpretation of Tabs 2–13">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tab-2-outliers-global-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 2 — Outliers &amp; Global Events
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-3-intraday-movement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 3 — Intraday Movement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-4-gap-up-gap-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 4 — Gap Up / Gap Down
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-5-5-day-move-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 5 — 5-Day Move Analysis
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-6-cycle-progress-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 6 — Cycle Progress (0–100%)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-7-cross-asset-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 7 — Cross-Asset Correlation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-8-options-overlay-spreads" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 8 — Options Overlay &amp; Spreads
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-9-expiry-strike-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 9 — Expiry Strike Lab
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-10-15m-orb-flip-backtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 10 — 15m ORB Flip Backtest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-11-forecasting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 11 — Forecasting
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-12-fo-index-rebalance-event-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 12 — F&amp;O / Index Rebalance &amp; Event Modes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tab-13-ai-study-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tab 13 — AI Study Assistant
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-contrarian-strategy-playbook-using-stats-to-fade-extremes" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Contrarian Strategy Playbook (Using Stats to Fade Extremes)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Contrarian Strategy Playbook (Using Stats to Fade Extremes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade-setup-1-fading-an-exhausted-streak-tab-1-tab-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trade Setup 1: Fading an Exhausted Streak (Tab 1 + Tab 11)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-setup-2-fading-a-shock-outlier-tab-1-tab-2-tab-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trade Setup 2: Fading a Shock Outlier (Tab 1 + Tab 2 + Tab 5)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade-setup-3-fading-an-overnight-gap-tab-3-tab-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Trade Setup 3: Fading an Overnight Gap (Tab 3 + Tab 4)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#always-run-the-friction-check-before-clicking-trade" class="md-nav__link">
+    <span class="md-ellipsis">
+      Always Run the Friction Check Before Clicking Trade
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-iron-condor-condor-wings-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Iron Condor &amp; Condor Wings Guide
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Iron Condor & Condor Wings Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-workbench-places-short-strikes-wings" class="md-nav__link">
+    <span class="md-ellipsis">
+      How the Workbench Places Short Strikes &amp; Wings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-rest-of-the-workbench-to-size-your-condor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Using the Rest of the Workbench to Size Your Condor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#narrow-wings-vs-wide-wings-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      Narrow Wings vs. Wide Wings at a Glance
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-quick-recap-5-beginner-mistakes-to-avoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Quick Recap: 5 Beginner Mistakes to Avoid
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="experimental-analysis-workbench-novice-traders-guide">Experimental-Analysis Workbench (Novice Trader's Guide)<a class="headerlink" href="#experimental-analysis-workbench-novice-traders-guide" title="Permanent link">&para;</a></h1>
+<p>Trading without statistics is guessing. The <strong>Experimental-Analysis</strong> page lets you look at what a stock, ETF, index, currency, or commodity <strong>actually did in the past</strong>—measured with exact numbers—so you can base every trade on <strong>odds, payoff size, and risk limits</strong> instead of gut feeling.</p>
+<p>Every number is computed directly from real historical market bars (Lakehouse v3) and live broker feeds when connected. Whenever 5-minute intraday data, live option quotes, or archived events are missing for a symbol, the page tells you honestly instead of making up fake data.</p>
+<hr />
+<h2 id="1-how-to-use-statistics-probability-to-take-a-trade">1. How to Use Statistics &amp; Probability to Take a Trade<a class="headerlink" href="#1-how-to-use-statistics-probability-to-take-a-trade" title="Permanent link">&para;</a></h2>
+<p>Before looking at individual buttons, keep this <strong>5-step trading checklist</strong> in mind. Everything on this page helps you answer these five questions before you click Buy or Sell:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Question to Answer</th>
+<th style="text-align: left;">Key Stat / Probability on This Page</th>
+<th style="text-align: left;">Trade Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Odds (Win Rate)</strong></td>
+<td style="text-align: left;">How often does this trade work?</td>
+<td style="text-align: left;"><code>Positive / Negative Periods %</code>, <code>Markov Next-Streak %</code>, <code>Fill Rate %</code></td>
+<td style="text-align: left;">Never take a trade blindly—know whether the historical odds are <code>35%</code>, <code>50%</code>, or <code>70%</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Size of Wins vs. Losses</strong></td>
+<td style="text-align: left;">When I'm right vs. wrong, how much do I make or lose?</td>
+<td style="text-align: left;"><code>Average Return</code>, <code>Profit Factor</code>, <code>Green vs Red Mean/Median</code></td>
+<td style="text-align: left;">A <code>40%</code> win rate still makes money if average wins are <code>2×</code> bigger than average losses (<code>Profit Factor &gt; 1.3</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Where to Put Entries, Targets &amp; Stops</strong></td>
+<td style="text-align: left;">Where does price <em>rarely</em> go vs. <em>usually</em> go?</td>
+<td style="text-align: left;"><code>Probability-Based Levels</code>, <code>Return Percentiles (P95/P5)</code>, <code>H-L Range</code></td>
+<td style="text-align: left;">Place <strong>stops</strong> outside normal noise (<code>75%–90%</code>), <strong>targets</strong> near <code>P50–P75</code>, and <strong>option strikes</strong> where odds are on your side (<code>80%–90%</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. When to Enter</strong></td>
+<td style="text-align: left;">Is today stretched, calm, or before a big news event?</td>
+<td style="text-align: left;"><code>Streak Analysis</code>, <code>Tab 2 Outliers</code>, <code>Tab 3 Peak HOD/LOD</code>, <code>Tab 12 Events</code></td>
+<td style="text-align: left;">Don't chase a <code>5+</code> green streak; wait past <code>09:15–09:30</code> whipsaws; don't sell tight options right before Earnings/RBI news.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Do Profits Survive Fees?</strong></td>
+<td style="text-align: left;">After brokerage, STT, GST, and spread, is anything left?</td>
+<td style="text-align: left;"><code>Net After Spread &amp; Costs</code> + <code>Statutory Costs</code> (<code>Gross → Net</code>)</td>
+<td style="text-align: left;">Only trade setups whose <strong>Net</strong> Profit Factor stays well above <code>1.0</code> after costs.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">A Simple Example: Turning Probability into a Real Trade</p>
+<p>Suppose NIFTY is at <strong><code>24,000</code></strong> and <strong>Tab 1 (<code>Probability-Based Levels</code>)</strong> says:</p>
+<ul>
+<li><strong><code>90% ABOVE</code> = <code>23,550</code></strong> → In 9 out of 10 past weeks, NIFTY finished <strong>above</strong> <code>23,550</code>.</li>
+<li><strong><code>50% ABOVE</code> = <code>24,100</code></strong> → Half of past weeks finished above <code>24,100</code>.</li>
+<li><strong><code>10% ABOVE</code> = <code>24,550</code></strong> → Only 1 out of 10 past weeks climbed above <code>24,550</code>.</li>
+</ul>
+<p>Now you immediately know:
+- <strong>Buying shares/futures</strong>: <code>23,550</code> is a data-backed floor for a stop-loss, and <code>24,100–24,550</code> is a realistic target zone (don't expect <code>+5%</code> in one week when only 10% of weeks cross <code>24,550</code>).
+- <strong>Selling options</strong>: Selling a <code>23,550 Put</code> or <code>24,550 Call</code> has an ~90% historical win rate <em>per leg</em>—and adding protective wings turns it into a capped-risk <strong>Iron Condor</strong>.</p>
+</div>
+<hr />
+<h2 id="2-left-sidebar-setting-up-your-test">2. Left Sidebar: Setting Up Your Test<a class="headerlink" href="#2-left-sidebar-setting-up-your-test" title="Permanent link">&para;</a></h2>
+<p>Every control on the left rail changes what gets calculated across all 13 tabs. Always check the top strip (<strong>Instrument · Range · Periods · Source</strong>) first so you know what sample you are looking at.</p>
+<h3 id="feed-lakehouse-card">Feed &amp; Lakehouse Card<a class="headerlink" href="#feed-lakehouse-card" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Connected / Historical / Offline</strong>: Shows whether live broker quotes are streaming (<code>Connected</code>) or you are studying archived Lakehouse bars (<code>Historical</code>).</li>
+<li><strong>Indexed Symbols &amp; F&amp;O Contracts</strong>: How many symbols and F&amp;O contracts are loaded right now.</li>
+</ul>
+<h3 id="study-family">Study Family<a class="headerlink" href="#study-family" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>Period &amp; Expiry Returns</code></strong> <em>(default)</em>: Unlocks all <strong>13 study tabs</strong> below.</li>
+<li><strong><code>Buyback / Corporate Event Study</code></strong>: Replaces the main view with an event timeline showing how a stock moves <strong>20 days before and 20 days after</strong> buybacks/corporate actions.</li>
+<li><strong><code>Earnings / Macro Reaction Study</code></strong>: Shows how a stock reacts <strong>20 days before and after</strong> earnings releases or RBI/Fed macro dates (<code>All</code>, <code>IN</code>, or <code>US</code>).</li>
+</ul>
+<h3 id="asset-class-universe-instrument-analysis-period">Asset Class Universe, Instrument &amp; Analysis Period<a class="headerlink" href="#asset-class-universe-instrument-analysis-period" title="Permanent link">&para;</a></h3>
+<p>Pick your market (<strong>Indices</strong>, <strong>F&amp;O Stocks</strong>, <strong>ETFs</strong>, <strong>Equities</strong>, <strong>Forex</strong>, <strong>Commodities</strong>) and how historical bars are sliced into "periods":</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Market</th>
+<th style="text-align: left;">Default Period</th>
+<th style="text-align: left;">Why It Matters for Trading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Indices</strong></td>
+<td style="text-align: left;"><code>Weekly Expiry</code></td>
+<td style="text-align: left;">Matches weekly NIFTY/SENSEX/BANKNIFTY option expiries so stats line up with real option trades.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F&amp;O Stocks</strong></td>
+<td style="text-align: left;"><code>Monthly Expiry</code></td>
+<td style="text-align: left;">Matches monthly stock F&amp;O expiries.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ETFs / Equities</strong></td>
+<td style="text-align: left;"><code>Calendar Monthly</code></td>
+<td style="text-align: left;">Groups by calendar month (or switch to <code>Calendar Weekly</code> / <code>Daily</code> for swing trading).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Forex / Commodities</strong></td>
+<td style="text-align: left;"><code>Front-Month / MCX Expiry Cycle</code></td>
+<td style="text-align: left;">Follows contract roll dates automatically.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Sep 3, 2025 Expiry Day Switch</p>
+<p>Indian index weekly expiries changed weekdays on <strong>September 3, 2025</strong> (for example NIFTY moved from Thursday to Tuesday, SENSEX to Thursday). The workbench automatically aligns pre-cutover and post-cutover dates so historical averages aren't corrupted.</p>
+</div>
+<h3 id="calculation-type-oc-h-l-cc">Calculation Type (<code>OC</code>, <code>H-L</code>, <code>CC</code>)<a class="headerlink" href="#calculation-type-oc-h-l-cc" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>OC</code> (Open to Close)</strong> <em>(default)</em>: Measures return from the <strong>start</strong> of each cycle to the <strong>end</strong> of that cycle (ignores overnight/weekend gaps). Best for asking: <em>"If I enter at cycle open and exit at expiry close, what happens?"</em></li>
+<li><strong><code>CC</code> (Close to Close)</strong>: Measures return from <strong>last cycle's close</strong> to <strong>this cycle's close</strong> (includes gaps). Best for holding continuous ETFs, delivery trades, or rolling futures.</li>
+<li><strong><code>H-L</code> (High to Low)</strong>: Measures total swing size (<code>(High - Low) ÷ Open × 100</code>). Because <code>High</code> is always <code>≥ Low</code>, <strong><code>H-L</code> is ALWAYS positive (<code>0%</code> or higher)</strong>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Do Not Misread <code>H-L</code></p>
+<p>Switching to <code>H-L</code> turns every single bar green! That does <strong>not</strong> mean the asset goes up 100% of the time. Use <code>H-L</code> purely to measure <strong>how wide price swings</strong> (for stop-loss distance and option wing width)—switch back to <code>OC</code> or <code>CC</code> to judge up/down direction.</p>
+</div>
+<h3 id="fo-spread-friction-making-backtests-honest">F&amp;O Spread &amp; Friction (Making Backtests Honest)<a class="headerlink" href="#fo-spread-friction-making-backtests-honest" title="Permanent link">&para;</a></h3>
+<p>Real trading costs money on every order. Always test your idea with friction turned on:
+- <strong><code>Gross Spot</code></strong>: Raw price moves with <strong>zero</strong> fees or slippage.
+- <strong><code>Include Roll Basis</code></strong>: Models futures roll premium/discount (<code>Roll Basis (bps)</code> — <code>100 bps = 1%</code>).
+- <strong><code>Net After Spread &amp; Costs</code></strong>: Subtracts bid-ask spread (<code>Spread (bps)</code>) plus, if <strong>Statutory Costs (STT/Exch/GST)</strong> is checked, actual Indian STT, stamp duty, exchange fees, SEBI turnover charges, and 18% GST.
+- <strong>Reconciliation Card</strong>: When friction is enabled, this card compares <strong>Gross → Net Avg</strong>, <strong>Gross → Net Sharpe</strong>, <strong>Gross → Net Profit Factor</strong>, and <strong>Cumulative Net Delta</strong> so you can immediately see if fees kill the strategy.</p>
+<hr />
+<h2 id="3-section-by-section-interpretation-of-tab-1-returns-analysis">3. Section-by-Section Interpretation of Tab 1 (<code>Returns Analysis</code>)<a class="headerlink" href="#3-section-by-section-interpretation-of-tab-1-returns-analysis" title="Permanent link">&para;</a></h2>
+<p>Tab 1 has <strong>11 sections</strong> from top to bottom. Here is how to read each one and use it in a trade:</p>
+<h3 id="31-sub-cycle-carrying-mode">3.1 Sub-Cycle Carrying Mode<a class="headerlink" href="#31-sub-cycle-carrying-mode" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>Current Period</code></strong>: Looks at one cycle at a time (e.g., Monday open to Friday close).</li>
+<li><strong><code>Period +1 Carry</code></strong>: Looks at holding across <strong>two cycles combined</strong> (this cycle's open through <em>next</em> cycle's close). Compare both: if returns double cleanly with better Sharpe, holding slightly longer pays off; if gains shrink or drawdowns jump, exit at the end of one cycle.</li>
+</ul>
+<h3 id="32-the-9-summary-kpis-33-grid">3.2 The 9 Summary KPIs (3×3 Grid)<a class="headerlink" href="#32-the-9-summary-kpis-33-grid" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Average Return</strong>: Mean move per period. If positive and meaningfully larger than your costs (<code>Spread + STT</code>), the asset has a natural upward drift.</li>
+<li><strong>Max Gain / Max Loss</strong>: The biggest winning and losing periods in your sample. Ask yourself: <em>"If Max Loss happens tomorrow on my position size, can my account survive it?"</em></li>
+<li><strong>Return Std Dev</strong>: How widely returns bounce around the average. Roughly ~68% of normal periods stay within <code>Average ± 1 × Std Dev</code>, and ~95% within <code>Average ± 2 × Std Dev</code>.</li>
+<li><strong>Positive Periods / Negative Periods</strong>: Your historical win rate vs. loss rate (<code>Neutral 0%</code> periods are excluded from directional win/loss share).</li>
+<li><strong>Sharpe Ratio</strong>: Average return divided by total volatility (<code>&gt; 1.0</code> per cycle is strong; <code>0.3–0.8</code> is normal for equities; <code>&lt; 0</code> means losing money). Always compare Sharpe under the <em>same</em> schedule (<code>Weekly</code> vs <code>Weekly</code>, not <code>Weekly</code> vs <code>Monthly</code>).</li>
+<li><strong>Sortino Ratio</strong>: Like Sharpe, except it only penalizes <strong>losing</strong> periods (ignores big upside surges). When <strong>Sortino &gt; Sharpe</strong>, big surprises tend to be upside wins; when <strong>Sortino &lt; Sharpe</strong>, downside crashes hurt more.</li>
+<li><strong>Profit Factor</strong>: Total gains divided by total losses. <code>&lt; 1.0</code> = loses money overall; <code>1.0–1.2</code> = fragile after fees; <code>1.3–1.8+</code> after costs = solid statistical edge.</li>
+</ul>
+<h3 id="33-return-trajectory-chart-lollipop-bars-moving-average">3.3 Return Trajectory Chart (Lollipop / Bars + Moving Average)<a class="headerlink" href="#33-return-trajectory-chart-lollipop-bars-moving-average" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>How to read it</strong>: Each green stem going up is a winning cycle; each red stem going down is a losing cycle. Taller stems and bigger circles = larger moves.</li>
+<li><strong>Moving Average (<code>MA Window</code>)</strong>: Toggle <strong>Show Moving Average</strong> (<code>5–50</code> periods) to see whether average performance has been drifting up (momentum regime) or oscillating back and forth across <code>0%</code> (mean-reverting / range regime).</li>
+<li><strong>Vertical Sep 3, 2025 Marker</strong>: Shows where SEBI's expiry-day regime cutover happened on Indian derivatives.</li>
+</ul>
+<h3 id="34-streak-analysis-consecutive-winning-losing-runs">3.4 Streak Analysis (Consecutive Winning &amp; Losing Runs)<a class="headerlink" href="#34-streak-analysis-consecutive-winning-losing-runs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Current Streak Banner</strong>: Shows whether the asset is currently in a <code>Positive</code> or <code>Negative</code> run, how many periods in a row it has lasted, and the total compounded <code>%</code> move so far.</li>
+<li><strong>Diverging Streak Lengths Timeline &amp; Distribution of Streak Lengths</strong>: Shows how long past streaks normally lasted before snapping.</li>
+<li><strong>Positive / Negative Streak Statistics (<code>Most Common</code>, <code>Median</code>, <code>Std Dev</code>) &amp; Streak Details Table</strong>:<ul>
+<li><strong>How to trade it</strong>: Compare <strong>Current Streak</strong> against <strong>Median</strong>. If the median green streak is <code>2</code> periods and the current green streak is <code>5</code> periods, buying <em>right now</em> is chasing an overextended rubber band—either tighten trailing stops or check Section 3.5 for a <strong>Contrarian</strong> pullback signal.</li>
+</ul>
+</li>
+</ul>
+<h3 id="35-markov-chain-transition-analysis-what-usually-follows-current-streak">3.5 Markov Chain Transition Analysis (What Usually Follows Current Streak?)<a class="headerlink" href="#35-markov-chain-transition-analysis-what-usually-follows-current-streak" title="Permanent link">&para;</a></h3>
+<p>Markov analysis doesn't guess from theory—it literally counts every streak in history and asks: <em>"Once a run reaches this length, what happened next?"</em></p>
+<ul>
+<li><strong>6 Streak States</strong>:<ul>
+<li><code>Short + (1-2)</code>, <code>Med + (3-4)</code>, <code>Long + (5+)</code> (green streaks of 1–2, 3–4, or 5+ periods)</li>
+<li><code>Short - (1-2)</code>, <code>Med - (3-4)</code>, <code>Long - (5+)</code> (red streaks of 1–2, 3–4, or 5+ periods)</li>
+</ul>
+</li>
+<li><strong>Current Streak Probability Prediction Card</strong>: Summarizes the highlighted row into two numbers—<strong>Next Streak Positive %</strong> vs <strong>Next Streak Negative %</strong>—and displays <strong>Strong Prediction</strong>.</li>
+<li><strong>6×6 Transition Matrix Table</strong>: Each row (<code>Current State (Obs)</code>) gives exact historical probabilities (%) of which state came <em>next</em>.</li>
+<li><strong>Steady-State Equilibrium Distribution</strong>: Shows the long-run balance of states (e.g., if <code>Short +</code> + <code>Med +</code> + <code>Long +</code> total 58%, the asset spends 58% of its long-run life in up-runs).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">The #1 Rule for Reading Markov Tables: Check <code>(Obs)</code>!</p>
+<p><code>(Obs)</code> tells you <strong>how many times that situation actually occurred in your date range</strong>. If <code>Long + (5+)</code> shows <code>100%</code> chance of flipping negative, but <code>(Obs) = 2</code>, that only happened twice! Wait for <code>(Obs) ≥ 10</code> before treating a cell as reliable probability—or combine it with Tab 2 and Tab 5.</p>
+</div>
+<h3 id="36-return-percentiles-p99-down-to-p1">3.6 Return Percentiles (<code>P99</code> down to <code>P1</code>)<a class="headerlink" href="#36-return-percentiles-p99-down-to-p1" title="Permanent link">&para;</a></h3>
+<p>Ranks every historical period from best to worst:
+- <strong><code>P50</code> (Median)</strong>: Half of all periods finished above this, half below. (Less distorted by one crazy crash than the simple average.)
+- <strong><code>P75</code> / <code>P25</code></strong>: The middle 50% of normal moves—if your profit target is inside <code>P75</code>, it is realistic; if it's past <code>P95</code>, you are betting on a rare outlier.
+- <strong><code>P95</code> vs <code>P5</code> and <code>P99</code> vs <code>P1</code></strong>: Compare the upside tail against the downside tail. If <code>|P5|</code> (say <code>-4.8%</code>) is much bigger than <code>P95</code> (<code>+3.2%</code>), crashes hit harder than rallies—size your positions smaller and protect downside with puts/stops.</p>
+<h3 id="37-return-distribution-16-bucket-granular-10-bps-spot-reference-card">3.7 Return Distribution (<code>16-Bucket</code> &amp; <code>Granular 10-bps</code>) + Spot Reference Card<a class="headerlink" href="#37-return-distribution-16-bucket-granular-10-bps-spot-reference-card" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Spot Reference Card</strong>: Shows the <strong>Current Period Reference Price</strong> so every percentage bucket automatically converts into real <strong>Spot Price Ranges</strong> (<code>₹</code> prices).</li>
+<li><strong>16-Bucket Table</strong>: Shows how many periods fell into each bucket (<code>&gt; +5%</code>, <code>+4% to +5%</code>, ..., <code>&lt; -5%</code>), the exact rupee range, cumulative percentile, and probability <code>%</code>. Tall bars near <code>-1% to +1%</code> mean most cycles finish quietly (great for range strategies like <strong>Iron Condors</strong>).</li>
+<li><strong>Granular Distribution (10 Basis Points)</strong>: Expands into <code>0.1%</code> slices to spot exact pinning zones and clusters.</li>
+</ul>
+<h3 id="38-probability-based-levels-easy-reference">3.8 Probability-Based Levels (Easy Reference)<a class="headerlink" href="#38-probability-based-levels-easy-reference" title="Permanent link">&para;</a></h3>
+<p>This table turns historical statistics directly into <strong>today's rupee price targets</strong> by answering: <em>"What is the historical probability that price finishes <strong>ABOVE</strong> this price by the end of the cycle?"</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Table Row (<code>Prob. ABOVE</code>)</th>
+<th style="text-align: left;">Price Position vs. Today</th>
+<th style="text-align: left;">How Traders Use It</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>99%</code> / <code>95%</code> / <code>90%</code> ABOVE</strong></td>
+<td style="text-align: left;"><strong>Below</strong> current price (support zone)</td>
+<td style="text-align: left;">Only <code>1% / 5% / 10%</code> of past cycles finished <em>below</em> here → natural zone for <strong>stop-losses</strong> on longs or <strong>Short Put</strong> strikes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>75%</code> / <code>80%</code> ABOVE</strong></td>
+<td style="text-align: left;">Modestly <strong>below</strong> current price</td>
+<td style="text-align: left;"><code>75%–80%</code> odds of finishing above → popular <strong>Short Put</strong> / put credit spread strike level.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>50%</code> ABOVE</strong></td>
+<td style="text-align: left;">Near current price (median finish)</td>
+<td style="text-align: left;">Historical 50/50 dividing line.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>25%</code> / <code>20%</code> ABOVE</strong></td>
+<td style="text-align: left;">Modestly <strong>above</strong> current price</td>
+<td style="text-align: left;">Only <code>20%–25%</code> of cycles closed higher → realistic <strong>bullish profit target</strong> or <strong>Short Call</strong> strike level.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>10%</code> / <code>5%</code> / <code>1%</code> ABOVE</strong></td>
+<td style="text-align: left;">Far <strong>above</strong> current price (resistance zone)</td>
+<td style="text-align: left;">Only <code>1%–10%</code> of cycles surged past here → extreme upside target or protective <strong>Long Call Wing</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="39-green-vs-red-periods-comparison-magnitude-empirical-pdf">3.9 Green vs Red Periods Comparison &amp; Magnitude Empirical PDF<a class="headerlink" href="#39-green-vs-red-periods-comparison-magnitude-empirical-pdf" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Places all winning (<code>Green</code>) periods side-by-side against losing (<code>Red</code>) periods: count, <code>%</code> share, average, median, std dev, extreme move, and a magnitude histogram (<code>0–1%</code>, <code>1–2%</code>, ..., <code>&gt; 5%</code>).</li>
+<li><strong>How to use it</strong>: Even if an asset wins <code>55%</code> of the time, check <strong>Red Mean/Median</strong> vs <strong>Green Mean/Median</strong>. If red drops average <code>-2.4%</code> while green gains average <code>+1.2%</code>, one red cycle erases two green cycles unless you use a stop-loss.</li>
+</ul>
+<h3 id="310-conditional-forward-accordions-after-large-move">3.10 Conditional Forward Accordions (<code>After Large Move</code>)<a class="headerlink" href="#310-conditional-forward-accordions-after-large-move" title="Permanent link">&para;</a></h3>
+<p>Shows what happened in the <strong>next period</strong> (and <code>Period +1 Carry</code>) immediately after an unusually big jump (<code>r ≥ +threshold</code>) or big selloff (<code>r ≤ -threshold</code>):
+- If <strong>After Large Negative Period</strong> has positive average/median return and <code>Pos Win Rate &gt; 55%</code>, selloffs tend to <strong>bounce back</strong> (supports buying fear / Contrarian longs).
+- If <strong>After Large Positive Period</strong> turns negative or flat, big rallies tend to <strong>cool off</strong> (take profits instead of chasing).</p>
+<h3 id="311-period-returns-ledger-daily-ohlc-analysis">3.11 Period Returns Ledger &amp; Daily OHLC Analysis<a class="headerlink" href="#311-period-returns-ledger-daily-ohlc-analysis" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Period Returns Table</strong>: Filterable (<code>All</code>, <code>Positive</code>, <code>Negative</code>) ledger of every single cycle (<code>Start Date</code>, <code>End Date</code>, <code>Entry</code>, <code>Exit</code>, <code>Return %</code>, <code>Regime</code>) so you can verify the numbers yourself—zero black box.</li>
+<li><strong>Daily OHLC Analysis</strong>: Displays the 7 daily summary cards (<code>Current Close</code>, <code>Period High</code>, <code>Period Low</code>, <code>Trading Days</code>, <code>Avg Daily Ret</code>, <code>Daily Ret Std</code>, <code>Avg Volume</code>), an interactive candlestick chart with full left-rail drawing tools (Trend Line, Ray, Horizontal/Vertical Line, Fib Retracement, etc.), and a paginated table of daily bars with <strong>Dividends</strong> and <strong>Splits</strong>.</li>
+</ul>
+<hr />
+<h2 id="4-section-by-section-interpretation-of-tabs-213">4. Section-by-Section Interpretation of Tabs 2–13<a class="headerlink" href="#4-section-by-section-interpretation-of-tabs-213" title="Permanent link">&para;</a></h2>
+<h3 id="tab-2-outliers-global-events">Tab 2 — Outliers &amp; Global Events<a class="headerlink" href="#tab-2-outliers-global-events" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Probability Boundary Coverage Slider (<code>50%–99%</code>, default <code>90%</code>)</strong>: Draws upper and lower dashed boundary lines on the <strong>Abraham Wald Survivability Scatter Plot</strong>. Dots inside the lines are normal day-to-day noise; green/red dots outside the lines are <strong>rare extreme shocks</strong> (for <code>90%</code>, the top 5% rallies and bottom 5% crashes).</li>
+<li><strong>Outlier Periods Table + Historical Global News &amp; Events</strong>: Click any outlier dot or table row to pull up real news/filings from that exact week (<code>[start - 2d, end + 1d]</code>).</li>
+<li><strong>How to trade it</strong>: Distinguish <strong>emotional overreactions</strong> (good candidates to fade back toward normal) from <strong>fundamental shocks</strong> (earnings disasters, fraud, RBI/Fed rate pivots—do <strong>not</strong> fade these).</li>
+</ul>
+<h3 id="tab-3-intraday-movement">Tab 3 — Intraday Movement<a class="headerlink" href="#tab-3-intraday-movement" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Clock-Slot Table &amp; Bar Profile Chart</strong>: Splits <code>5m</code> intraday bars into <strong>15-minute</strong> or <strong>Hourly</strong> buckets (<code>09:15</code>, <code>09:30</code>, ..., <code>15:15</code>).</li>
+<li><strong>Avg Range % / Max Range % / Avg |O-C| % / Avg Volume</strong>: Shows when the market moves the most and has the tightest liquidity.</li>
+<li><strong>Peak HOD Clock &amp; Peak LOD Clock</strong>: Tells you which 15-minute slots most frequently print the <strong>High of the Day</strong> and <strong>Low of the Day</strong>.</li>
+<li><strong>How to trade it</strong>: Many day traders lose money in the noisy <code>09:15–09:30</code> opening spike. If HOD/LOD clusters around <code>09:30–10:00</code> and quietens mid-day, waiting until after the opening burst improves fill prices and stops fewer whipsaws.</li>
+</ul>
+<h3 id="tab-4-gap-up-gap-down">Tab 4 — Gap Up / Gap Down<a class="headerlink" href="#tab-4-gap-up-gap-down" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Overnight Gap Buckets &amp; Fill Expectancy Table</strong>: Splits overnight gaps (<code>&lt; -2.0%</code> through <code>&gt; +2.0%</code>) into 8 buckets and reports <strong>Fill Rate %</strong> (did price return to yesterday's close?) and <strong>Avg Intraday O→C</strong> (after the open, did it continue or reverse?).</li>
+<li><strong>Recent Overnight Gap Events Table</strong>: Lists the latest actual gap days so you can inspect recent behavior.</li>
+<li><strong>How to trade it</strong>:<ul>
+<li><strong>High <code>Fill Rate %</code> (<code>≥ 65–70%</code>) + opposite <code>Avg Intraday O→C</code></strong> = <strong>Fade/Fill setup</strong> (e.g., small gap-ups that routinely sell back down to yesterday's close).</li>
+<li><strong>Low <code>Fill Rate %</code> + same-direction <code>Avg Intraday O→C</code></strong> = <strong>Breakaway gap</strong> (trend continuation—do <strong>not</strong> short a breakaway gap-up!).</li>
+</ul>
+</li>
+</ul>
+<h3 id="tab-5-5-day-move-analysis">Tab 5 — 5-Day Move Analysis<a class="headerlink" href="#tab-5-5-day-move-analysis" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Rolling 5-Day Return Trajectory + Percentiles + Win Rate</strong>: Measures how much the asset typically moves over any 5-trading-day sprint.</li>
+<li><strong>Post-Surge Next 5D Expectancy &amp; Post-Selloff Next 5D Expectancy</strong>: Checks what happened in the <strong>following 5 days</strong> after a huge 5-day surge or 5-day crash.</li>
+<li><strong>How to trade it</strong>: If <code>Post-Surge Next 5D</code> turns negative while <code>Post-Selloff Next 5D</code> is strongly positive, 5-day extremes consistently mean-revert.</li>
+</ul>
+<h3 id="tab-6-cycle-progress-0100">Tab 6 — Cycle Progress (0–100%)<a class="headerlink" href="#tab-6-cycle-progress-0100" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Normalized Path Fan Chart (<code>0%</code> Start → <code>100%</code> Expiry)</strong>: Compares <code>P10–P90</code> (outer band), <code>P25–P75</code> (typical band), <code>Median (P50)</code>, and <code>Mean</code> across every 10% slice of a cycle.</li>
+<li><strong>How to trade it</strong>: Tells you <em>when</em> during a week or month moves happen. If most upward drift happens in the first <code>20–40%</code> of the cycle and stalls in <code>60–100%</code>, long buyers should take profits early while option sellers benefit from flat late-cycle theta decay.</li>
+</ul>
+<h3 id="tab-7-cross-asset-correlation">Tab 7 — Cross-Asset Correlation<a class="headerlink" href="#tab-7-cross-asset-correlation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Instrument Selector (<code>2–12</code> symbols) + Benchmark + Rolling Window (<code>5–250</code> days)</strong>:<ul>
+<li><strong>Pearson vs. Spearman Correlation Matrices</strong>: Numbers run from <code>-1.0</code> (exact opposite) to <code>+1.0</code> (locked together). Check <strong>Spearman</strong> alongside Pearson—if Pearson is high only because of one crash day, Spearman exposes it.</li>
+<li><strong>Pair Beta, Latest Raw Spread &amp; Relative Perf Spread</strong>: Dual chart tracks rolling correlation and normalized spread divergence.</li>
+</ul>
+</li>
+<li><strong>How to trade it</strong>: Avoid taking 3 "separate" trades that have <code>0.90</code> correlation (that's really 3× risk on the same bet!), or spot when two normally correlated peers diverge for a mean-reverting pair trade.</li>
+</ul>
+<h3 id="tab-8-options-overlay-spreads">Tab 8 — Options Overlay &amp; Spreads<a class="headerlink" href="#tab-8-options-overlay-spreads" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Strategy Picker (<code>Covered Call</code>, <code>Bull Call Spread</code>, <code>Bear Put Spread</code>, <code>Iron Condor</code>, <code>Calendar Spread</code>) + <code>Short Prob %</code> (<code>55–98%</code>) + <code>Wing Width %</code> (<code>0.5–15%</code>)</strong>:<ul>
+<li><strong>Data Mode Banner</strong>: Clearly displays <strong>Live Chain</strong> (using real option Bid/Ask quotes) vs. <strong>Empirical Unquoted Mode</strong> (no fabricated quotes when disconnected).</li>
+<li><strong>Headline Metrics</strong>: <strong>Net Cycle Credit</strong>, <strong>Probability of Profit (PoP)</strong>, <strong>Friction Drag / Cycle</strong>, <strong>Cycle Max Profit / Max Loss</strong>, and <strong>Overlay Net Cum / Max Drawdown</strong> vs. <strong>Buy &amp; Hold</strong>.</li>
+</ul>
+</li>
+<li><strong>How to trade it</strong>: Never look at PoP alone! A trade with <code>85%</code> win rate can still lose money over time if the <code>15%</code> losses are giant or if 4-leg fees eat the credit. Check that the <strong>Equity Curve (<code>Overlay Net Cum</code>)</strong> rises steadily with smaller drawdown (<code>Overlay DD</code>) than Buy &amp; Hold. See <a href="#6-iron-condor-condor-wings-guide">Section 6</a> for full Iron Condor details.</li>
+</ul>
+<h3 id="tab-9-expiry-strike-lab">Tab 9 — Expiry Strike Lab<a class="headerlink" href="#tab-9-expiry-strike-lab" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Vol Risk Premium Card (<code>IV − RV</code>)</strong>: Compares <strong>Realized Vol (RV)</strong> (how much price actually moves) against <strong>Quoted IV Proxy (ATM)</strong> (how expensive options are priced):<ul>
+<li><strong><code>IV − RV &gt; 0</code></strong>: Options are <strong>overpriced</strong> compared to real movement → option sellers have a statistical tailwind.</li>
+<li><strong><code>IV − RV &lt; 0</code></strong>: Options are <strong>cheap</strong> → don't sell underpriced options; favor debit spreads or wait.</li>
+</ul>
+</li>
+<li><strong>Strike Ladder Table</strong>: Shows every <code>CE</code> and <code>PE</code> strike, <code>Moneyness %</code>, historical <strong><code>Exceed Prob %</code></strong> (how often that strike gets reached), live <code>Bid</code>/<code>Ask</code>/<code>Mid</code>, <code>Spread bps</code>, <strong><code>Liquidity</code> badge</strong> (<code>tight ≤ 40 bps</code>, <code>moderate ≤ 120 bps</code>, <code>wide &gt; 120 bps</code>, <code>unquoted</code>), and <code>OI</code>.</li>
+<li><strong>How to trade it</strong>: Choose strikes whose <code>Exceed Prob %</code> matches your risk comfort (<code>10–20%</code>) <strong>and</strong> whose Liquidity badge is <strong><code>tight</code></strong> or <strong><code>moderate</code></strong> (avoid <code>wide</code> spreads where slippage kills you).</li>
+</ul>
+<h3 id="tab-10-15m-orb-flip-backtest">Tab 10 — 15m ORB Flip Backtest<a class="headerlink" href="#tab-10-15m-orb-flip-backtest" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Opening Range Breakout (<code>OR (m)</code> <code>5–60</code>, <code>Max Flips</code> <code>0–10</code>, <code>SL %</code>, <code>Target %</code>)</strong>: Simulates buying breakouts above the opening range or selling breakdowns below it, optionally flipping direction when stopped out.</li>
+<li><strong>KPI Strip + Simulated ORB Trade Legs Table</strong>: Always compare <strong>Gross Sum</strong> vs. <strong>Spread+Fee Drag</strong> vs. <strong>Net Sum</strong>, and inspect <code>exit_reason</code> (<code>target</code>, <code>stop_flip</code>, <code>stop_max_flips</code>, <code>eod</code>).</li>
+<li><strong>How to trade it</strong>: Notice how high <code>Max Flips</code> on choppy days often looks profitable Gross while bleeding Net from repeated whipsaw fees—use this tab to tune <code>Max Flips</code> down (<code>0–2</code>) and pick symbols that actually trend cleanly after the open.</li>
+</ul>
+<h3 id="tab-11-forecasting">Tab 11 — Forecasting<a class="headerlink" href="#tab-11-forecasting" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Conditioning Header (<code>Current Markov State</code> + <code>Volatility Regime</code>: <code>Low</code>, <code>Normal</code>, <code>Elevated</code>) &amp; <code>Conditioning Tier</code></strong>: Finds historical episodes that looked like <em>today</em> and tracks what happened over the next <code>T+1</code> to <code>T+N</code> periods (<code>2–12</code>).</li>
+<li><strong>Forward Fan Chart, Quantile Target Price Ladder (<code>P10</code>, <code>P50</code>, <code>P90</code>, <code>Win %</code>), &amp; Closest Historical Analog Episodes</strong>:<ul>
+<li><strong>How to trade it</strong>: Use <code>P10</code> as your realistic <strong>downside risk check</strong>, <code>P50</code> as your <strong>base-case target</strong>, and <code>P90</code> as your <strong>stretch target</strong>. Always check <strong>Analog Sample Size</strong>: if <code>&lt; 5</code> exact matches existed, the page warns you that it fell back to a broader pool.</li>
+</ul>
+</li>
+</ul>
+<h3 id="tab-12-fo-index-rebalance-event-modes">Tab 12 — F&amp;O / Index Rebalance &amp; Event Modes<a class="headerlink" href="#tab-12-fo-index-rebalance-event-modes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Event Alignment Chart (<code>CAR[-20d, +20d]</code> gold curve + <code>AAR</code> bars + <code>Avg Vol Surge Ratio</code>) + Event Study Ledger</strong>: Measures abnormal performance around <code>T=0</code> (<code>F&amp;O Inclusion/Exclusion</code>, <code>Buybacks</code>, <code>Earnings</code>, or <code>Macro Calendar</code>), with optional <strong>Benchmark AR</strong> (strips out broad market movement).</li>
+<li><strong>How to trade it</strong>: If the gold curve runs up strongly <em>before</em> <code>T=0</code> (<code>-20d</code> to <code>-1d</code>) and drops afterward, insiders/funds already bought the rumor and sold the news. If it surges cleanly <em>after</em> <code>T=0</code>, post-event momentum is real.</li>
+</ul>
+<h3 id="tab-13-ai-study-assistant">Tab 13 — AI Study Assistant<a class="headerlink" href="#tab-13-ai-study-assistant" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Captures a live snapshot of your active KPIs, strongest Markov transition, and outlier fences, giving you one-click prompts to send directly to <strong>Quant Copilot</strong> for plain-English second opinions and trade sizing ideas.</li>
+</ul>
+<hr />
+<h2 id="5-contrarian-strategy-playbook-using-stats-to-fade-extremes">5. Contrarian Strategy Playbook (Using Stats to Fade Extremes)<a class="headerlink" href="#5-contrarian-strategy-playbook-using-stats-to-fade-extremes" title="Permanent link">&para;</a></h2>
+<p>Beginners often buy <em>after</em> a huge rally (fear of missing out) and sell <em>after</em> a huge crash (panic)—buying the top and selling the bottom. A <strong>Contrarian (Mean-Reversion)</strong> strategy uses probability to do the disciplined opposite: <strong>wait for a statistically extreme stretch, verify that history snaps back, and protect your downside.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. Spot the Stretch           2. Check the Odds              3. Verify Risk &amp; Costs
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>───────────────────           ─────────────────              ────────────────────
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>• Tab 1: Long streak (5+) ──▶ • Markov Next Opposite &gt;55% ─▶ • Tab 11 P10 downside risk
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>• Tab 2: Outside 90/95%   ──▶ • News isn't fatal shock    ─▶ • Tab 1 Conditional Forward
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>• Tab 5: Huge 5D move     ──▶ • Next-5D reverses          ─▶ • Left Rail: Net After Costs
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>• Tab 4: Extended Gap     ──▶ • Fill Rate ≥ 65–70%        ─▶ • Tab 3: Wait past 09:30 AM
+</code></pre></div>
+<h3 id="trade-setup-1-fading-an-exhausted-streak-tab-1-tab-11">Trade Setup 1: Fading an Exhausted Streak (<code>Tab 1</code> + <code>Tab 11</code>)<a class="headerlink" href="#trade-setup-1-fading-an-exhausted-streak-tab-1-tab-11" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Check <strong>Current Streak</strong> vs. <strong>Median Streak Length</strong>: look for a streak that has reached <code>Med (3-4)</code> or <code>Long (5+)</code>.</li>
+<li>Check that exact row in the <strong>6×6 Markov Matrix</strong> (make sure <code>(Obs)</code> is meaningful, ideally <code>≥ 10</code>):<ul>
+<li><strong>Take the trade</strong> if <strong>Next Streak Opposite</strong> is clearly above <code>50%</code> (e.g., <code>60%+</code>) and <strong>Strong Prediction</strong> points to reversal.</li>
+<li><strong>Skip the trade</strong> if the matrix shows momentum persistence (streaks frequently extend into <code>5+</code>) and <strong>Steady-State</strong> is heavily skewed in the trend direction.</li>
+</ul>
+</li>
+<li>Open <strong>Tab 11 (<code>Forecasting</code>)</strong>: check <code>T+1</code> <code>P10</code> (worst-case risk if you're early) vs. <code>P50</code> (expected snap-back target) to place your stop-loss and target.</li>
+</ol>
+<h3 id="trade-setup-2-fading-a-shock-outlier-tab-1-tab-2-tab-5">Trade Setup 2: Fading a Shock Outlier (<code>Tab 1</code> + <code>Tab 2</code> + <code>Tab 5</code>)<a class="headerlink" href="#trade-setup-2-fading-a-shock-outlier-tab-1-tab-2-tab-5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In <strong>Tab 2 (<code>Outliers &amp; Global Events</code>)</strong>, set <strong>Probability Boundary Coverage</strong> to <strong><code>90%</code></strong> or <strong><code>95%</code></strong> and check if the current period sits outside the dashed fence.</li>
+<li><strong>Click the outlier dot</strong> and read <strong>Historical Global News &amp; Events</strong>: only fade positioning/panic overshoots—never step in front of structural bad news (earnings collapse, governance shock, surprise rate hike).</li>
+<li>Double-check <strong>Tab 1 (<code>Conditional Forward: After Large Move</code>)</strong> and <strong>Tab 5 (<code>Post-Surge / Post-Selloff Expectancy</code>)</strong> to confirm that past shocks on this specific symbol actually bounced back on average.</li>
+</ol>
+<h3 id="trade-setup-3-fading-an-overnight-gap-tab-3-tab-4">Trade Setup 3: Fading an Overnight Gap (<code>Tab 3</code> + <code>Tab 4</code>)<a class="headerlink" href="#trade-setup-3-fading-an-overnight-gap-tab-3-tab-4" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In <strong>Tab 4</strong>, locate today's gap size inside the <strong>8 Gap Buckets</strong>.</li>
+<li>Enter a contrarian gap-fade <strong>only</strong> when <strong>both</strong> hold historically:<ul>
+<li><strong><code>Fill Rate % ≥ 65–70%</code></strong>, and</li>
+<li><strong><code>Avg Intraday O→C</code></strong> has the opposite sign (negative after gap-ups, positive after gap-downs).</li>
+</ul>
+</li>
+<li>Use <strong>Tab 3 (<code>Peak HOD / LOD Clock</code>)</strong> to wait past the first <code>15–30 minutes</code> (<code>09:15–09:45</code>) before entering so initial market orders don't stop you out.</li>
+</ol>
+<h3 id="always-run-the-friction-check-before-clicking-trade">Always Run the Friction Check Before Clicking Trade<a class="headerlink" href="#always-run-the-friction-check-before-clicking-trade" title="Permanent link">&para;</a></h3>
+<p>Enable <strong><code>Net After Spread &amp; Costs</code></strong> + <strong><code>Statutory Costs</code></strong> in the left sidebar. High-frequency contrarian trades (especially daily or gap fades) fail quickly if bid-ask spread and STT/GST exceed <code>Average Return</code>.</p>
+<hr />
+<h2 id="6-iron-condor-condor-wings-guide">6. Iron Condor &amp; Condor Wings Guide<a class="headerlink" href="#6-iron-condor-condor-wings-guide" title="Permanent link">&para;</a></h2>
+<p>An <strong>Iron Condor</strong> (<code>Tab 8 → Strategy: Iron Condor</code>) is a defined-risk options strategy that earns money when price stays <strong>calm inside a range</strong>—it can profit whether the market goes slightly up, flat, or slightly down.</p>
+<p>Think of it like building a <strong>profit zone with safety fences</strong> around today's price:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>   Safety Fence         Danger Line       Today's Price       Danger Line         Safety Fence
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>   (Long Put)           (Short Put)          (Spot)          (Short Call)         (Long Call)
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>     BUY PE               SELL PE              ●               SELL CE              BUY CE
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  ◀───── Wing Width % ─────▶◀─────── Profit Zone (collect credit) ───────▶◀───── Wing Width % ─────▶
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>   Caps worst-case                                                          Caps worst-case
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>   crash loss                                                               rally loss
+</code></pre></div>
+<ul>
+<li><strong>Inner Short Strikes (<code>SELL PE</code> + <code>SELL CE</code>)</strong>: You collect upfront cash (<strong>Net Cycle Credit</strong>). If price stays between these two lines at expiry, you keep the credit.</li>
+<li><strong>Outer Condor Wings (<code>BUY PE</code> + <code>BUY CE</code>)</strong>: You spend a smaller amount of that cash to buy far-out insurance. If a huge crash or rally hits, your loss <strong>stops completely at the Wing</strong>—no unlimited losses.</li>
+</ul>
+<h3 id="how-the-workbench-places-short-strikes-wings">How the Workbench Places Short Strikes &amp; Wings<a class="headerlink" href="#how-the-workbench-places-short-strikes-wings" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>Short Prob %</code> (<code>55%–98%</code>, default <code>80%</code>)</strong>: Uses Tab 1's actual historical return distribution to position your inner <code>SELL PE</code> and <code>SELL CE</code> strikes:<ul>
+<li>At <code>80%</code>, <code>SELL CE</code> sits near Tab 1's <strong><code>20% ABOVE</code></strong> level and <code>SELL PE</code> sits near <strong><code>80% ABOVE</code></strong>. Roughly <code>60%</code> of historical cycles finished completely inside <code>[Short Put, Short Call]</code>, while each wing individually had only an <code>~20%</code> chance of being breached.</li>
+<li>Raising <code>Short Prob %</code> to <code>90%</code> increases your win rate (<code>Probability of Profit</code>), but collects smaller credit per cycle.</li>
+</ul>
+</li>
+<li><strong><code>Wing Width %</code> (<code>0.5%–15.0%</code>)</strong>: Sets the distance from each short strike out to its protective <strong>Long Wing</strong> (<code>BUY PE</code> / <code>BUY CE</code>), snapped to real exchange strike steps (<code>50</code> pts for NIFTY, <code>100</code> pts for BANKNIFTY/SENSEX).<ul>
+<li><strong>Example</strong>: With NIFTY at <code>24,000</code>, <code>Short Call = 24,500</code>, and <code>Wing Width % = 2%</code> (<code>~480 pts</code> → <code>500 pts</code>), your <strong>Long Call Wing</strong> sits at <code>25,000</code>. Maximum possible loss on either side is capped at <code>Wing Width − Net Credit</code>.</li>
+</ul>
+</li>
+</ol>
+<h3 id="using-the-rest-of-the-workbench-to-size-your-condor">Using the Rest of the Workbench to Size Your Condor<a class="headerlink" href="#using-the-rest-of-the-workbench-to-size-your-condor" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Trading Question</th>
+<th style="text-align: left;">Where to Look</th>
+<th style="text-align: left;">What Good Numbers Look Like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Should I run a Condor this cycle?</strong></td>
+<td style="text-align: left;"><strong>Tab 9 (<code>Vol Risk Premium</code>)</strong> &amp; <strong>Tab 12 (<code>Events</code>)</strong></td>
+<td style="text-align: left;"><strong><code>IV − RV &gt; 0</code></strong> (options are priced richer than realized movement) and <strong>no</strong> major Earnings/RBI catalyst ahead in Tab 12.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Are my short strikes balanced?</strong></td>
+<td style="text-align: left;"><strong>Tab 1 (<code>Probability Levels</code> &amp; <code>Green vs Red</code>)</strong> &amp; <strong>Tab 9 (<code>Strike Ladder</code>)</strong></td>
+<td style="text-align: left;">If <strong>Red</strong> periods fall sharper than <strong>Green</strong> periods rally (<code>|P5| &gt; P95</code>), give your Put side extra room (<code>Short Prob %</code> <code>85–90%</code>). On Tab 9, confirm both short strikes are <strong><code>tight</code></strong> or <strong><code>moderate</code></strong> liquidity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. How wide should my Wings be?</strong></td>
+<td style="text-align: left;"><strong>Tab 1 (<code>H-L</code> mode &amp; <code>P99/P1</code>)</strong> &amp; <strong>Tab 2 (<code>Outliers</code>)</strong></td>
+<td style="text-align: left;">Pick <strong>Narrow Wings (<code>0.5%–1.5%</code>)</strong> for tight max loss &amp; lower margin, or <strong>Wide Wings (<code>2.5%–6.0%</code>)</strong> for larger credit &amp; lower percentage fee drag (verify <code>Overlay DD</code> in Tab 8 stays within your risk limit).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Do the 4 legs survive real costs?</strong></td>
+<td style="text-align: left;"><strong>Tab 8 (<code>Friction Drag / Cycle</code> &amp; <code>Equity Curve</code>)</strong></td>
+<td style="text-align: left;">Check that <strong>Net Cycle Credit</strong> comfortably beats <strong>Friction Drag / Cycle</strong> across all 4 legs (<code>SELL CE</code>, <code>BUY CE</code>, <code>SELL PE</code>, <code>BUY PE</code>) and <strong>Overlay Net Cum</strong> trends up cleanly.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="narrow-wings-vs-wide-wings-at-a-glance">Narrow Wings vs. Wide Wings at a Glance<a class="headerlink" href="#narrow-wings-vs-wide-wings-at-a-glance" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Tight Wings (<code>0.5% – 1.5%</code>)</strong>: Smallest worst-case loss per trade and lowest margin, <strong>but</strong> paying spread + Indian taxes (sell-side STT, stamp, exchange, SEBI + 18% GST) on all 4 legs can eat <code>30–60%+</code> of a small credit and turn <code>Overlay Net Cum</code> negative.</li>
+<li><strong>Wide Wings (<code>2.5% – 6.0%+</code>)</strong>: Larger net credit, faster time decay, and fees become a tiny slice of credit—<strong>but</strong> a rare <code>Tab 2</code> tail shock (<code>&gt; P95</code>) produces a bigger single-cycle drawdown (<code>Overlay DD</code>).</li>
+<li><strong>Pro Combination (<code>Contrarian + Iron Condor</code>)</strong>: After a <strong>Tab 2</strong> panic outlier or <strong>Tab 1</strong> <code>Long (5+)</code> streak exhausts and spikes option prices (<code>IV − RV &gt; 0</code> on Tab 9), markets often cool off into sideways consolidation (<strong>Tab 6 <code>Cycle Progress</code></strong>). Selling an Iron Condor <em>after</em> the initial shock harvests elevated option premium while your <strong>Condor Wings</strong> protect you in case the trend keeps running.</li>
+</ul>
+<hr />
+<h2 id="7-quick-recap-5-beginner-mistakes-to-avoid">7. Quick Recap: 5 Beginner Mistakes to Avoid<a class="headerlink" href="#7-quick-recap-5-beginner-mistakes-to-avoid" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Treating <code>H-L</code> green bars as bullish bias</strong>: <code>H-L</code> only measures swing magnitude (<code>≥ 0%</code>). Always switch back to <code>OC</code> or <code>CC</code> before judging up/down win rates.</li>
+<li><strong>Reading <code>Probability-Based Levels</code> upside-down</strong>: <code>90% ABOVE</code> is a <strong>lower</strong> support floor; <code>10% ABOVE</code> is a <strong>higher</strong> resistance ceiling.</li>
+<li><strong>Trusting <code>100%</code> rows with tiny <code>(Obs)</code></strong>: A Markov row or Tab 11 forecast built from <code>2–4</code> historical cases is noise, not statistical certainty.</li>
+<li><strong>Ignoring 4-leg friction on tight Condors or high-flip ORB</strong>: Always turn on <strong>Net After Spread &amp; Costs</strong> + <strong>Statutory Costs</strong> in the left rail before risking real capital.</li>
+<li><strong>Fading real fundamental shocks</strong>: Always click <strong>Tab 2</strong> outliers to check <strong>Historical Global News &amp; Events</strong> before taking a Contrarian trade.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ad660dcc.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,5590 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.tantra-labs.io/dev/examples/">
+      
+      
+        <link rel="prev" href="../tutorials/autoresearch-loop/">
+      
+      
+        <link rel="next" href="known_issues/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.26">
+    
+    
+      
+        <title>Examples - Tantra Labs Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.6543a935.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#examples" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Tantra Labs Documentation" class="md-header__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tantra Labs Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Examples
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Tantra Labs Documentation" class="md-nav__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Tantra Labs Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../getting-started/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/loading-data/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Loading Data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/mcp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../user-guide/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            User Guide
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The `tantra` CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/rest-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API Workflows
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI & Automation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/experimental-analysis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experimental-Analysis Workbench
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paper-trading/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Paper Trading (guide)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../operations/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Operations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/installation-service/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Installation & Upgrades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/security-auth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security, Auth & TLS Proxy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/persistence-backup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Persistence, Backups & Audit WAL
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Observability & Readiness
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/sebi-compliance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SEBI & Broker Compliance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../architecture/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/architecture_layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Layers & Topology
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../design/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Design ADRs
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Design ADRs
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/architecture/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    System Design & Bounded Contexts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/0005-agent-orchestration-over-acp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0005: Agent Orchestration over ACP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/0006-runtime-api-surface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0006: Runtime API Surface
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/0008-shared-in-process-risk-gate/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0008: Shared In-Process Risk Gate
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/ledger_performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Performance (Trade Journal)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/ledger_allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Allocation (Portfolio Optimization)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/runtime_jobs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Job Scheduler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/runtime_overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Overview (tantra-runtime)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/runtime_chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Chat Agent
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/ddd_conflicts_resolutions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DDD Conflicts & Resolutions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/crate_hierarchy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crate Hierarchy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/message_flow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Message Flow
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/domain_driven_design/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Domain-Driven Design (DDD)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/python_first/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python-First Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/strategy_tester_and_enhancer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Tester & Enhancer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/ai_engine/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI Engine & Quant Researcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/event_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Actor Runtime & Event Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/adapter_interface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Interface & Feeds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/money/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Money, Currency & Indian Costs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/order_reject_cancel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Order Reject & Cancel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/wasm_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WASM Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/contracts_from_rust/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contracts from Rust
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/algo_designer_and_simulator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Algo Designer & Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/simulator_usage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Using the Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/strategy_studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tantra-ui Strategy Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/tradebook/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tradebook (Journal & Replay)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../india/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Indian Markets
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Indian Markets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../india/brokers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Brokers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../india/adapter_configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../india/options/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Options
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../india/mutual_funds/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mutual Funds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../india/universes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Universes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../india/cost_model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../india/market_calendar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market Calendar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../strategies/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Strategies
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Strategies
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/writing_strategies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Writing Strategies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/strategy_styles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Styles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/portfolio_construction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Portfolio Construction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/position_management/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Position Management
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/step_manifests_and_chaining/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Step Manifests and Chaining
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../strategies/elephant-edge/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Elephant Edge (EE+)
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            Elephant Edge (EE+)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/elephant-edge/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/elephant-edge/level-map/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Level Map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/elephant-edge/signals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Signals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/elephant-edge/stops-positioning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stops & Positioning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/elephant-edge/studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/elephant-edge/strategy-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Loop & Hedges
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/elephant-edge/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference & Worked Example
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../backtesting/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Backtesting
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Backtesting
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backtesting/three_tier_pipeline/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Three-Tier Pipeline
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backtesting/statistical_validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Statistical Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backtesting/cost_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backtesting/latency_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Latency Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backtesting/avoiding_backtest_biases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Avoiding Backtest Biases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backtesting/pitfalls_in_examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pitfalls in Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../paper-trading/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Paper Trading
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Paper Trading
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paper-trading/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paper-trading/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paper-trading/rest-ws/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST & WebSocket
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paper-trading/web/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Web & TUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ai/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    AI & Quant Research
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            AI & Quant Research
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/research_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/rl_training/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    RL Training
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/mcp_gateway/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Gateway
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/result_protocol/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Result Protocol
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/verifiable-research-dossiers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Verifiable Research Dossiers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_7" id="__nav_10_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Research Use Cases
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_7">
+            <span class="md-nav__icon md-icon"></span>
+            Research Use Cases
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/use-cases/uc1-lump-sum/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC1: Lump Sum
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/use-cases/uc2-options-suitability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC2: Options Suitability
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/use-cases/uc3-sip-swing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC3: SIP Swing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/personas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Personas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_9" id="__nav_10_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    MCP Clients
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            MCP Clients
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/clients/claude_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/clients/cursor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cursor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/clients/vs_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VS Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/clients/gemini/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gemini CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ai/toolsets/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Quantitative Toolset
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
+            <span class="md-nav__icon md-icon"></span>
+            Quantitative Toolset
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/market/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/technicals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Technicals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/scanner/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scanner
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/analytics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analytics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Allocation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/risk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Risk
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/regimes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Regimes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/volatility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Volatility
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/ledger/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/calc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Calc
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/research/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/forecast/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forecast
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/toolsets/derivatives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Derivatives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/nl_verification/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NL Verification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/omniroute_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Free-Tier LLM Backend (OmniRoute)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/fincept-vs-quantcept/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fincept vs. Quantcept
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../tutorials/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-nifty50-strategy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First NIFTY50 Strategy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/banknifty-options-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BankNIFTY Options Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/sip-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SIP Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/alpha30-factor-model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Alpha30 Factor Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/autoresearch-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Autoresearch Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  <span class="md-ellipsis">
+    Examples
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="known_issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known Issues
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../contributing/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Contributing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/development_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Development Setup
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/adding_adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Adapters
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/adding_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/dependency_rules/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dependency Rules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/python/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            API Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/python/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel API Reference (`tantra`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/python-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK (Client)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/adapters-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters Package (`tantra-adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters (`tantra.adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/rest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/api-reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API Specification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/openapi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenAPI Explorer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Governance & Archive
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            Governance & Archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conformance_matrix/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform Conformance Matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/roadmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migration Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/kao_simulator_port/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historical Simulator Port
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/migration_plan_kokoro_risk_to_mon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historical Risk Migration Plan
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shared-helpers-tantra_examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shared helpers — tantra_examples/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#broker-adapters-basic" class="md-nav__link">
+    <span class="md-ellipsis">
+      Broker adapters — basic/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bar-construction-candles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bar construction — candles/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistence-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Persistence — storage/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#universes-universes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Universes — universes/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-strategies-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reference strategies — strategies/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backtesting-backtesting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Backtesting — backtesting/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#screening-screening" class="md-nav__link">
+    <span class="md-ellipsis">
+      Screening — screening/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mutual-funds-mutual_funds" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mutual funds — mutual_funds/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      Options — options/
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-6-stocksharp-port-stocksharp-options0608" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 6 — StockSharp Port (stocksharp/ + options/06–08)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage 6 — StockSharp Port (stocksharp/ + options/06–08)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stocksharp-5-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      stocksharp/ — 5 scripts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options0608-options-microstructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      options/06–08 — Options microstructure
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-7-ai-research-production-ai_research-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 7 — AI Research &amp; Production (ai_research/ + production/)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage 7 — AI Research & Production (ai_research/ + production/)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai_research-11-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      ai_research/ — 11 scripts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#production-6-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      production/ — 6 scripts
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-8-docs-index-suite-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 8 — Docs, Index, Suite Sweep
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h1>
+<p>The <code>tantra-examples</code> repository is a numbered learning path: every script is
+offline and deterministic by default (the <code>fake</code> adapter plus synthetic bars) and
+teaches one concept end to end. This page is the index — for each script, the
+strategy it runs, the indicators or portfolio parts it builds on, and how to run
+it. Each directory also carries a <code>README.md</code> with the full set of options.</p>
+<p>Run them from a checkout of <code>tantra-examples</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>../tantra/python<span class="w">      </span><span class="c1"># core</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span><span class="w">             </span><span class="c1"># tantra_examples + pytest/ruff</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>backtesting/01_first_backtest.py
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>pytest<span class="w"> </span>-q
+</code></pre></div>
+<p>Scripts that need <code>tantra_examples</code> add the repo root to <code>sys.path</code> when the
+package is not installed, so they also run from a plain checkout. Scripts that
+load catalog strategies look for <code>tantra-strategies</code> at <code>--strategies-dir</code>, then
+<code>$TANTRA_STRATEGIES_DIR</code>, then <code>../tantra-strategies</code>.</p>
+<h2 id="shared-helpers-tantra_examples">Shared helpers — <code>tantra_examples/</code><a class="headerlink" href="#shared-helpers-tantra_examples" title="Permanent link">&para;</a></h2>
+<p>The numbered scripts keep only the lesson logic; plumbing lives in the small
+<code>tantra_examples</code> package.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tantra_examples.synthetic</code></td>
+<td>Deterministic synthetic daily bars (<code>bar</code>, <code>weekdays</code>, <code>trending_bars</code>, <code>get_bars</code>). It replaces the old <code>tests.synthetic</code> and is shared by the scripts and the unit tests.</td>
+</tr>
+<tr>
+<td><code>tantra_examples.cli</code></td>
+<td><code>make_parser</code>, <code>add_out_arg</code>, <code>emit_json</code> and <code>run_example</code>: the parser, <code>--out</code> and JSON-printing boilerplate.</td>
+</tr>
+<tr>
+<td><code>tantra_examples.replay_report</code></td>
+<td><code>replay_report(strategy, bars, params)</code> runs <code>tantra.strategies.testing.replay</code> and packages the JSON report the strategy examples print.</td>
+</tr>
+<tr>
+<td><code>tantra_examples.ewr</code></td>
+<td>Package (<code>model</code>, <code>sizing</code>, <code>schedule</code>, <code>simulation</code>, <code>reporting</code>) behind the hand-rolled equal-weight rebalancer.</td>
+</tr>
+<tr>
+<td><code>tantra_examples.screening</code></td>
+<td>Package (<code>paths</code>, <code>momentum</code>, <code>value</code>, <code>graham</code>, plus <code>render</code>, <code>cli_args</code>, <code>dispatch</code> and <code>nl_support</code> helpers) behind the screeners and the chained screener/SIP script.</td>
+</tr>
+<tr>
+<td><code>tantra_examples.pipeline</code></td>
+<td>Composable screen, filter, size and execute steps, each with a <code>describe()</code> manifest, and the TOML chain runner in <code>chain.py</code>. See <a href="../strategies/step_manifests_and_chaining/">Step Manifests and Chaining</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>If you have older notes that import <code>tests.synthetic</code>, switch them to
+<code>tantra_examples.synthetic</code>.</p>
+<p>Every numbered script carries a <code>Pitfalls::</code> section in its module docstring,
+enforced by a unit test; read it before trusting a number. The convention is
+described in <a href="../backtesting/pitfalls_in_examples/">Pitfalls in the Examples and the Catalog</a>,
+and problems that are still open are listed on <a href="known_issues/">Known Issues</a>.</p>
+<p>Strategies come in two flavours: <strong>inline demo classes</strong> defined in the example
+itself, kept small so the lesson is visible in one file, and <strong>catalog
+strategies</strong> loaded by registry name from <code>tantra-strategies</code>, the same code that
+ships to users.</p>
+<h2 id="broker-adapters-basic">Broker adapters — <code>basic/</code><a class="headerlink" href="#broker-adapters-basic" title="Permanent link">&para;</a></h2>
+<p>Adapter mechanics only, no trading strategy.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>basic/01_connect_dhan.py</code></td>
+<td>Connect through the registry; print session and capabilities</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>basic/02_fetch_instruments.py</code></td>
+<td>Pull the instrument master</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>basic/03_subscribe_quotes.py</code></td>
+<td>Stream quotes and compare with snapshots</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>basic/04_place_order_paper.py</code></td>
+<td>Intent → report → fills, a cancel, a reject, the books</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>basic/05_check_positions.py</code></td>
+<td>Positions, funds and trades after a round trip</td>
+</tr>
+</tbody>
+</table>
+<p><code>04_place_order_paper.py</code> and <code>05_check_positions.py</code> place real orders on any
+adapter other than <code>fake</code>, so they refuse a real broker unless
+<code>TANTRA_EXAMPLES_ALLOW_LIVE_ORDERS=1</code> is set. <code>05</code> reads the position of the
+instrument it bought rather than the first row of the book.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>basic/01_connect_dhan.py
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>basic/02_fetch_instruments.py<span class="w"> </span>--query<span class="w"> </span>RELIANCE
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>basic/03_subscribe_quotes.py<span class="w"> </span>--advances<span class="w"> </span><span class="m">5</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>python<span class="w"> </span>basic/04_place_order_paper.py<span class="w"> </span>--out<span class="w"> </span>orders.json
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python<span class="w"> </span>basic/05_check_positions.py
+</code></pre></div>
+<h2 id="bar-construction-candles">Bar construction — <code>candles/</code><a class="headerlink" href="#bar-construction-candles" title="Permanent link">&para;</a></h2>
+<p>No strategy; how bars are fetched and folded.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>candles/01_historical_candles.py</code></td>
+<td><code>historical_bars</code> over a half-open <code>[start, end)</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>candles/02_realtime_candles.py</code></td>
+<td>Build OHLC frames from pushed <code>QuoteTick</code>s</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>candles/03_custom_aggregation.py</code></td>
+<td>The OHLC fold</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>candles/04_multi_timeframe.py</code></td>
+<td>One fetch, many resolutions</td>
+</tr>
+</tbody>
+</table>
+<p><code>02</code> keeps one frame per instrument and UTC minute, so ticks from two
+instruments that interleave no longer start a new frame each time; <code>04</code>'s
+<code>fold_match</code> check compares each coarse bucket's volume with its own members,
+not only the grand total. Buckets are UTC: 5m and 15m line up with IST, 30m and
+1h do not (see <a href="known_issues/">Known Issues</a>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>candles/01_historical_candles.py<span class="w"> </span>--timeframe<span class="w"> </span>1m<span class="w"> </span>--instrument<span class="w"> </span>RELIANCE
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>candles/02_realtime_candles.py<span class="w"> </span>--advances<span class="w"> </span><span class="m">5</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>python<span class="w"> </span>candles/03_custom_aggregation.py<span class="w"> </span>--timeframe<span class="w"> </span>5m<span class="w"> </span>--out<span class="w"> </span>bars.json
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>python<span class="w"> </span>candles/04_multi_timeframe.py
+</code></pre></div>
+<h2 id="persistence-storage">Persistence — <code>storage/</code><a class="headerlink" href="#persistence-storage" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Strategy / purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>storage/01_parquet_catalog.py</code></td>
+<td>No strategy — <code>ParquetBarStore</code> layout</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>storage/02_import_nse_bhavcopy.py</code></td>
+<td>No strategy — EOD CSV → bars</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>storage/03_import_amfi_nav.py</code></td>
+<td>No strategy — AMFI NAV → store</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>storage/04_export_tearsheet.py</code></td>
+<td>Inline <code>BuyFirstSellLast</code> — deterministic tearsheet</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>storage/01_parquet_catalog.py<span class="w"> </span>--data-dir<span class="w"> </span>/tmp/store
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>storage/02_import_nse_bhavcopy.py<span class="w"> </span>--data-dir<span class="w"> </span>/tmp/bhavcopy
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>python<span class="w"> </span>storage/03_import_amfi_nav.py<span class="w"> </span>--data-dir<span class="w"> </span>/tmp/nav
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python<span class="w"> </span>storage/04_export_tearsheet.py<span class="w"> </span>--out-dir<span class="w"> </span>/tmp/tearsheet
+</code></pre></div>
+<h2 id="universes-universes">Universes — <code>universes/</code><a class="headerlink" href="#universes-universes" title="Permanent link">&para;</a></h2>
+<p>Alpha 30 is a <strong>universe</strong> (a parameter); the strategy is "equal-weight periodic
+rebalance". The catalog entry is <code>portfolio/rebalancing/equal_weight</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Strategy / purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>universes/01_nifty50_constituents.py</code></td>
+<td>No strategy — <code>resolve_universe("nifty50")</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>universes/02_banknifty_constituents.py</code></td>
+<td>No strategy — thematic universe; reports "unavailable" and exits unless a constituents file exists</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>universes/03_alpha30_constituents.py</code></td>
+<td>No strategy — resolves Alpha 30 from the engine; <code>--list seed</code> selects the older seed</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>universes/04_alpha30_generic_rebalancer.py</code></td>
+<td>Inline <code>UniverseEqualWeightRebalance</code>; point-in-time, never reads the wall clock, sizes from equity</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>universes/05_alpha30_custom_universe.py</code></td>
+<td>Custom universe registration</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>universes/06_alpha30_equal_weight_demo.py</code></td>
+<td>Inline <code>Alpha30EqualWeightRebalance</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>universes/07_alpha30_backtest.py</code></td>
+<td>Catalog <code>equal_weight</code> on <code>nifty200_alpha_30</code>, next-open fills, T+N settlement</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>universes/08_alpha30_union_ewr_backtest.py</code></td>
+<td>Hand-rolled equal-weight rebalancer</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>universes/09_alpha30_cross_sectional.py</code></td>
+<td>Momentum-minus-volatility cross-sectional factor scores &amp; monthly top-decile rebalance</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>universes/10_alpha30_lot_sip_backtest.py</code></td>
+<td><code>Alpha30LotSipExample</code> (<code>EqualWeightLotSip</code>) — dynamic whole-share lot SIP</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>universes/11_midcap_momentum_rotation.py</code></td>
+<td>Point-in-time <code>NIFTY_MIDCAP_150</code> <code>resolve_universe</code> + DuckDB momentum rotation</td>
+</tr>
+</tbody>
+</table>
+<p>There is one Alpha 30 source, <code>tantra_examples/universe_lists.py</code>. The default
+list is what the core's <code>resolve_universe("nifty200_alpha_30")</code> returns (the
+list <code>07</code> trades), and <code>--alpha30-list engine|seed</code> on <code>08</code> (<code>--list seed</code> on
+<code>03</code>) opts into the older seed list, which differs by four names. Neither is
+point-in-time history: both are the current names, and the core's shipped
+history stamps them as members since 2005-04-01. Bank Nifty has no constituent
+file in the workspace, so <code>02</code> says so instead of inventing a list.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>universes/01_nifty50_constituents.py
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>universes/04_alpha30_generic_rebalancer.py
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>python<span class="w"> </span>universes/06_alpha30_equal_weight_demo.py
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>python<span class="w"> </span>universes/07_alpha30_backtest.py<span class="w"> </span>--test-start<span class="w"> </span><span class="m">2026</span>-06-01<span class="w"> </span>--out-dir<span class="w"> </span>/tmp/alpha30
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>universes/08_alpha30_union_ewr_backtest.py<span class="w"> </span>--start<span class="w"> </span><span class="m">2026</span>-01-01<span class="w"> </span>--end<span class="w"> </span><span class="m">2026</span>-09-23
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>python<span class="w"> </span>universes/11_midcap_momentum_rotation.py<span class="w"> </span>--rebalance-dates<span class="w"> </span><span class="m">2024</span>-11-29,2025-02-28<span class="w"> </span>--top<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<h2 id="reference-strategies-strategies">Reference strategies — <code>strategies/</code><a class="headerlink" href="#reference-strategies-strategies" title="Permanent link">&para;</a></h2>
+<p>Scripts 01–07 and 12–17 run on synthetic data or SDK hooks via
+<code>tantra.strategies.testing.replay</code> (bars from <code>tantra_examples.synthetic</code>,
+report from <code>replay_report</code>); 08 to 11 are pipeline recipes.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Strategy class</th>
+<th>Indicators / parts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>strategies/01_first_strategy.py</code></td>
+<td><code>SmaCrossover</code></td>
+<td>SMA</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>strategies/02_with_indicators.py</code></td>
+<td><code>CompositeSmaRsi</code></td>
+<td>SMA + RSI + ATR + trailing stop; runs on oscillating bars so it actually trades</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>strategies/03_position_sizing.py</code></td>
+<td><code>SmaSizing</code></td>
+<td>SMA + ATR; fixed / volatility / real fractional Kelly (half Kelly, 25% cap) that emits orders</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>strategies/04_risk_management.py</code></td>
+<td><code>RiskManagedSma</code></td>
+<td>SMA + drawdown/loss/position guards; equity tracks cash, exits are never blocked by the size cap</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>strategies/05_multi_instrument.py</code></td>
+<td><code>BasketSma</code></td>
+<td>SMA per symbol + a real equal-weight rebalance, with bars counted per symbol</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>strategies/06_equal_weight_rebalance.py</code></td>
+<td><code>PortfolioStrategy</code></td>
+<td>Universe → Selector → Weighting → Schedule; point-in-time universe; matches catalog <code>equal_weight</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>strategies/07_declarative_long_short.py</code></td>
+<td><code>LongShortCrossover</code></td>
+<td><code>DeclarativeStrategy</code>; long/short SMA + stop/target</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>strategies/08_pipeline_intro.py</code></td>
+<td>—</td>
+<td>Minimal <code>A &gt;&gt; B &gt;&gt; C</code> composition with the <code>Pipeline</code> DSL</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>strategies/09_multibagger_momentum.py</code></td>
+<td>—</td>
+<td>Pipeline recipe: multibagger screener, quality filter, fixed SIP, backtest</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>strategies/10_dogs_of_nifty.py</code></td>
+<td>—</td>
+<td>Pipeline recipe: high dividend yielders at the 52-week low (a yield-plus-52-week-low screen, not the classic Dogs of the Dow); <code>--benchmark</code> and <code>--end-date</code> are passed to the pipeline</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>strategies/11_contrarian_value.py</code></td>
+<td>—</td>
+<td>Pipeline recipe: deep value at the 52-week low with P/E and P/B screens</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>strategies/12_buy_and_hold_lifecycle.py</code></td>
+<td><code>BuyAndHold</code></td>
+<td>Canonical lifecycle hooks (<code>on_start</code>, <code>on_bar</code>, <code>on_stop</code>)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>strategies/13_bracket_order_mis.py</code></td>
+<td><code>BracketOrderMis</code></td>
+<td>Take-profit / stop-loss bracket orders + MIS intraday margin with 15:20 IST square-off</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>strategies/14_partial_fill_handling.py</code></td>
+<td><code>PartialFillStrategy</code></td>
+<td><code>on_order_event</code>, partial fill accounting, order modification</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>strategies/15_multi_symbol_portfolio.py</code></td>
+<td><code>MultiSymbolPortfolio</code></td>
+<td>Multi-symbol portfolio across 5 NIFTY scrips with per-symbol sizing &amp; risk caps</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>strategies/16_dynamic_position_sizing.py</code></td>
+<td><code>DynamicPositionSizing</code></td>
+<td>Fixed lot vs fixed fractional vs ATR volatility targeting</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>strategies/17_sector_rotation.py</code></td>
+<td><code>SectorRotationStrategy</code></td>
+<td>SDK <code>universe</code> + <code>classification</code> hooks driving <code>on_rebalance</code> sector rotation in pure <code>Decimal</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>strategies/01_first_strategy.py
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>strategies/02_with_indicators.py<span class="w"> </span>--rsi-period<span class="w"> </span><span class="m">14</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>strategies/03_position_sizing.py<span class="w"> </span>--sizing<span class="w"> </span>volatility
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>python<span class="w"> </span>strategies/04_risk_management.py<span class="w"> </span>--max-drawdown-pct<span class="w"> </span><span class="m">0</span>.15
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>python<span class="w"> </span>strategies/05_multi_instrument.py<span class="w"> </span>--rebalance-every<span class="w"> </span><span class="m">15</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>python<span class="w"> </span>strategies/06_equal_weight_rebalance.py<span class="w"> </span>--rebalance-days<span class="w"> </span><span class="m">10</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>python<span class="w"> </span>strategies/07_declarative_long_short.py<span class="w"> </span>--stop-pct<span class="w"> </span><span class="m">0</span>.02
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>python<span class="w"> </span>strategies/08_pipeline_intro.py
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>python<span class="w"> </span>strategies/09_multibagger_momentum.py<span class="w"> </span>--asof<span class="w"> </span><span class="m">2025</span>-03-01<span class="w"> </span>--top<span class="w"> </span><span class="m">10</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>python<span class="w"> </span>strategies/17_sector_rotation.py<span class="w"> </span>--asof<span class="w"> </span><span class="m">2025</span>-03-01<span class="w"> </span>--top-sectors<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<p>Scripts 09 to 11 read the Parquet catalog and <code>fundamentals.duckdb</code>; see
+the Screening section below for the data requirement.</p>
+<h2 id="backtesting-backtesting">Backtesting — <code>backtesting/</code><a class="headerlink" href="#backtesting-backtesting" title="Permanent link">&para;</a></h2>
+<p>Scripts 01 to 06 use an SMA crossover demo class on the event-driven harness
+with the India cost model; 07 to 11 cover the client transports, SIP and
+portfolio runs.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Strategy class</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>backtesting/01_first_backtest.py</code></td>
+<td><code>SmaBacktest</code></td>
+<td>Next-open fills (<code>fill_delay=1</code>); <code>--capital</code>; names its data source (<code>lakehouse</code> or <code>synthetic</code>); <code>--synthetic</code> forces the ramp</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>backtesting/02_cost_modeling.py</code></td>
+<td>—</td>
+<td>Per-leg cost breakdown</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>backtesting/03_latency_modeling.py</code></td>
+<td><code>SmaLatency</code></td>
+<td>Fill models <code>bar_close</code>, <code>next_open</code> and the stress case <code>open_after_2_bars</code> (the engine has no next-close model); <code>--fast</code>/<code>--slow</code> reach the strategy</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>backtesting/04_walk_forward.py</code></td>
+<td><code>SmaWalk</code></td>
+<td>Rolling in/out-of-sample; each window reports the net return of the best in-sample pair, in and out of sample</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>backtesting/05_monte_carlo.py</code></td>
+<td><code>SmaMonteCarlo</code></td>
+<td>Bootstrap whole round-trip trades into equity paths; refuses fewer than <code>--min-trades</code> (default 8)</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>backtesting/06_concurrent_backtest.py</code></td>
+<td><code>SmaSweep</code></td>
+<td>Parameter sweep, Pareto frontier; pairs under <code>--min-trades</code> (default 3) are <code>insufficient_trades</code> and not ranked; a <code>multiple_testing</code> block gives the trial count</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>backtesting/07_run_via_client.py</code></td>
+<td>—</td>
+<td>Same strategy over in-process and HTTP transports; run id and assumptions</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>backtesting/08_sip_buy_and_hold.py</code></td>
+<td>—</td>
+<td>Systematic investment plan (SIP), monthly or weekly buy-and-hold, XIRR, drawdown. The lump sum buys at the first open, each instalment at that session's close</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>backtesting/09_forward_sip_backtest.py</code></td>
+<td>—</td>
+<td>Forward SIP backtester (<code>--symbols</code> or a stdin pipe); alias of 10</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>backtesting/10_chained_screener_and_sip.py</code></td>
+<td>—</td>
+<td>Chained screener (momentum, value, dividend) and forward SIP out-of-sample backtest. The lump sum buys at the next session's open after <code>--asof</code>; unpriced, skipped and delisted symbols are listed in the summary</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>backtesting/11_portfolio_rebalancer.py</code></td>
+<td>—</td>
+<td>Equal-weight periodic rebalance with the real <code>tantra_examples.ewr.simulate</code> rebalancer (flat <code>--fee</code>, T+N settlement), <code>--symbols</code> or stdin aware</td>
+</tr>
+</tbody>
+</table>
+<p>Behaviour worth knowing:</p>
+<ul>
+<li><code>01</code> fills at the next bar's open and reports where its bars came from; without
+  <code>--synthetic</code> it uses the last <code>--bars</code> real bars from the local lakehouse when
+  it holds enough, otherwise a straight-line ramp. <code>--capital</code> (alias
+  <code>--initial-capital</code>) goes all in on whole shares.</li>
+<li><code>03</code> was renamed: the third model is <code>open_after_2_bars</code> (a latency stress
+  test), not <code>next_close</code>. Older notes that say <code>next_close</code> are out of date.</li>
+<li><code>04</code> scores each window by net return, not a gross figure, and uses slices
+  longer than the strategy's warm-up so the out-of-sample part can signal.</li>
+<li><code>05</code> bootstraps whole closed trades, not individual fills, so it never builds an
+  impossible buy/sell sequence. With fewer than <code>--min-trades</code> closed trades it
+  refuses to run.</li>
+<li><code>06</code> reports the number of combinations tried and does not rank a pair with too
+  few trades. The winner is still chosen and reported on the same bars; <code>04</code> is
+  the missing out-of-sample step.</li>
+<li><code>11</code> no longer uses a hand-written loop: it calls the same rebalance simulator
+  as <code>universes/08</code> (day 0 is the first session after <code>--asof</code>, sell proceeds
+  fund buys T+N sessions later, names with no bars are dropped and noted).
+  <code>--allocation 52w-ratio</code> and <code>score</code> are a one-shot weighted lump sum, not a
+  rebalance.</li>
+<li><code>tantra_examples.sip</code> (behind <code>09</code>, <code>10</code> and the pipeline's <code>SipBacktestHarness</code>; <code>08</code> has its own single-instrument logic) buys at the next session's open
+  after <code>--asof</code>, not that day's close, and reports <code>unpriced_symbols</code>,
+  <code>skipped_symbols</code> and <code>delisted_symbols</code>. An unpriced name is held flat as
+  idle cash (see <a href="known_issues/">Known Issues</a>).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>backtesting/01_first_backtest.py<span class="w"> </span>--out<span class="w"> </span>first_backtest.json
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python<span class="w"> </span>backtesting/01_first_backtest.py<span class="w"> </span>--synthetic<span class="w"> </span>--capital<span class="w"> </span><span class="m">50000</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>python<span class="w"> </span>backtesting/02_cost_modeling.py<span class="w"> </span>--price<span class="w"> </span><span class="m">2500</span><span class="w"> </span>--qty<span class="w"> </span><span class="m">10</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>python<span class="w"> </span>backtesting/03_latency_modeling.py<span class="w"> </span>--fast<span class="w"> </span><span class="m">5</span><span class="w"> </span>--slow<span class="w"> </span><span class="m">20</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>python<span class="w"> </span>backtesting/04_walk_forward.py<span class="w"> </span>--bars<span class="w"> </span><span class="m">400</span><span class="w"> </span>--window<span class="w"> </span><span class="m">120</span><span class="w"> </span>--step<span class="w"> </span><span class="m">60</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>python<span class="w"> </span>backtesting/05_monte_carlo.py<span class="w"> </span>--paths<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--min-trades<span class="w"> </span><span class="m">8</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>python<span class="w"> </span>backtesting/06_concurrent_backtest.py<span class="w"> </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span>--min-trades<span class="w"> </span><span class="m">3</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>python<span class="w"> </span>backtesting/08_sip_buy_and_hold.py<span class="w"> </span>--symbol<span class="w"> </span>ALPHAETF<span class="w"> </span>--frequency<span class="w"> </span>monthly<span class="w"> </span>--sip-amount<span class="w"> </span><span class="m">5000</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>python<span class="w"> </span>backtesting/10_chained_screener_and_sip.py<span class="w"> </span>--strategy<span class="w"> </span>multibagger<span class="w"> </span>--asof<span class="w"> </span><span class="m">2023</span>-01-01<span class="w"> </span>--top<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<h2 id="screening-screening">Screening — <code>screening/</code><a class="headerlink" href="#screening-screening" title="Permanent link">&para;</a></h2>
+<p>Point-in-time screeners that read the 1D Parquet catalog and
+<code>fundamentals.duckdb</code> as of <code>--asof</code> and print a table, JSON, CSV or a symbol
+stream that pipes into the forward SIP backtests. Valuation (P/E, P/B, dividend
+yield) is derived at the as-of date, never read from a live snapshot. The
+bundled point-in-time fundamentals are annual vintages from 2023-03-31, so
+earlier <code>--asof</code> dates return few or no fundamental candidates.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>screening/01_multibagger_screener.py</code></td>
+<td>Stage 2 momentum breakout candidates</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>screening/02_value_52w_low_screener.py</code></td>
+<td>Deep value near the 52-week low</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>screening/03_dividend_yield_screener.py</code></td>
+<td>High dividend yielders near the 52-week low</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>screening/04_intelligent_investor_screener.py</code></td>
+<td>Graham value and margin of safety; explicit thresholds override <code>--mode</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>screening/05_net_net_screener.py</code></td>
+<td>Graham net-net (NCAV); defaults to price &lt;= 0.67 x NCAV per share, so often empty</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>screening/06_run_chain.py</code></td>
+<td>Run a screen, filter, size, execute chain from a TOML file</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>screening/07_mutual_fund_screener.py</code></td>
+<td>Mutual funds with equity portfolio lookthrough &amp; overlap exclusion</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>screening/08_swing_ap_setup_screener.py</code></td>
+<td>Swing trading A+ breakout / pullback setup scan</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>screening/09_sector_relative_value.py</code></td>
+<td>Sector-relative PE, PB, or ROCE vs peer medians (<code>screener_v2</code>)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>screening/10_ma_cross_by_index.py</code></td>
+<td>Point-in-time index-scoped golden/death SMA50/200 crossover</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>screening/11_qvm_buckets.py</code></td>
+<td>Pure-Decimal Quality/Value/Momentum bucket scoring &amp; transitions</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>screening/12_catalog_browse.py</code></td>
+<td>Canonical TOML screen preset browser &amp; runner (<code>tantra_data.domain.screen_catalog</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Defaults that decide what a screen returns:</p>
+<ul>
+<li><strong>Staleness.</strong> <code>--max-stale-days</code> (default 10, <code>0</code> disables) rejects a symbol
+  whose last bar is more than that many calendar days before <code>--asof</code>, so a
+  delisted or suspended name cannot qualify on an old close.</li>
+<li><strong>Missing fundamentals fail.</strong> A symbol with a NULL ratio (debt/equity, ROCE,
+  current-ratio inputs) or no fundamentals row fails that gate unless you pass
+  <code>--allow-missing</code>. Loss-makers also drop out of P/E screens, because P/E exists
+  only when EPS is positive.</li>
+<li><strong>Fiscal lag.</strong> <code>--fiscal-lag-days</code> (default 90) uses fundamentals whose fiscal
+  period ended at least that many days before <code>--asof</code>. The database has no
+  filing dates, so this is a proxy, not the announcement date; a late filer or a
+  restatement can still leak. EPS and shares come from one fiscal date per symbol.
+  <code>--fiscal-lag-days 0</code> restores the old behaviour.</li>
+<li><strong>52-week low.</strong> The low spans the full window. The "Touch" badge
+  (<code>hit_52w_low_recently</code>) is true only when a bar in the last 30 calendar days
+  had a low within 2 percent of the 252-session low; use <code>pct_from_low</code> for the
+  actual distance.</li>
+<li><strong>Net-net.</strong> <code>--max-p-ncav</code> defaults to 0.67 (Graham's two-thirds rule), which
+  few listed stocks meet, so an empty list is a normal answer. <code>--max-p-ncav 1.0</code>
+  is plain NCAV and <code>0</code> removes the cap (rank only, not a net-net screen).</li>
+<li><strong>Graham thresholds.</strong> <code>--mode defensive</code> sets P/E 15, P/B 1.5, P/E x P/B 22.5
+  and debt/equity 0.6; <code>--mode enterprising</code> sets P/E 20, P/B 2 and debt/equity 1.0.
+  An explicit <code>--max-pe</code>, <code>--max-pb</code>, <code>--max-graham-product</code> or
+  <code>--max-debt-equity</code> overrides the mode (<code>0</code> turns that cap off), and the
+  effective thresholds are printed to stderr. Defensive still requires a
+  dividend yield of at least 0.5 percent.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>screening/03_dividend_yield_screener.py<span class="w"> </span>--asof<span class="w"> </span><span class="m">2025</span>-03-01<span class="w"> </span>--top<span class="w"> </span><span class="m">5</span><span class="w"> </span>--format<span class="w"> </span>symbols
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python<span class="w"> </span>screening/03_dividend_yield_screener.py<span class="w"> </span>--asof<span class="w"> </span><span class="m">2025</span>-03-01<span class="w"> </span>--format<span class="w"> </span>symbols<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>backtesting/10_chained_screener_and_sip.py<span class="w"> </span>--asof<span class="w"> </span><span class="m">2025</span>-03-01<span class="w"> </span>--sip-amount<span class="w"> </span><span class="m">10000</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>python<span class="w"> </span>screening/06_run_chain.py<span class="w"> </span>--chain<span class="w"> </span>screening/chains/quality_value.toml<span class="w"> </span>--validate-only
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>python<span class="w"> </span>screening/06_run_chain.py<span class="w"> </span>--chain<span class="w"> </span>screening/chains/quality_value.toml<span class="w"> </span>--format<span class="w"> </span>csv
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>python<span class="w"> </span>screening/06_run_chain.py<span class="w"> </span>--describe
+</code></pre></div>
+<p><code>06_run_chain.py</code> runs steps from <code>tantra_examples.pipeline</code>. Each <code>[[steps]]</code>
+entry names a step (<code>screen.value</code>, <code>filter.fundamental_quality</code>,
+<code>size.equal_weight</code>, <code>execute.sip_backtest</code>, and others), may override params
+with <code>with</code>, and may add display-only columns with <code>report</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">[[steps]]</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">uses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filter.fundamental_quality"</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">with</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">min_roce</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">12.0</span><span class="p">,</span><span class="w"> </span><span class="n">max_debt_to_equity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"market_cap"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dividend_yield_pct"</span><span class="p">,</span><span class="w"> </span><span class="s2">"roe_pct"</span><span class="p">]</span><span class="w">   </span><span class="c1"># shown, not tested</span>
+</code></pre></div>
+<p>The Graham and net-net screeners (04, 05) are not pipeline steps yet. Chains
+that name <code>tantra-strategies</code> catalog ids validate but are not runnable here. See
+<a href="../strategies/step_manifests_and_chaining/">Step Manifests and Chaining</a>.</p>
+<h2 id="mutual-funds-mutual_funds">Mutual funds — <code>mutual_funds/</code><a class="headerlink" href="#mutual-funds-mutual_funds" title="Permanent link">&para;</a></h2>
+<p>No <code>Strategy</code> subclasses; direct NAV/SIP math over <code>tantra_examples.amfi</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>mutual_funds/01_fetch_nav.py</code></td>
+<td>AMFI NAV history</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>mutual_funds/02_sip_backtest.py</code></td>
+<td>Monthly SIP, units at NAV, XIRR</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>mutual_funds/03_category_analysis.py</code></td>
+<td>Category stats and ranking</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>mutual_funds/04_portfolio_optimization.py</code></td>
+<td>Mean-variance allocation</td>
+</tr>
+</tbody>
+</table>
+<p><code>AmfiNavLoader</code> returns the real NAV dates and includes the <code>--end</code> day. A SIP
+instalment dated on a day with no published NAV buys the next published NAV, never
+a past one, and an instalment with no NAV within a week is skipped. <code>03</code>'s
+<code>cagr_3y</code> and <code>cagr_5y</code> cover the trailing 3 and 5 years, not the whole history,
+and <code>scipy</code> is declared in the <code>mutual-funds</code> extra for the <code>04</code> optimiser.
+<code>AmfiNavLoader.load_category</code> fails closed with <code>AmfiCategoryUnavailableError</code>
+until <code>tantra-data</code> supplies scheme-to-category mapping (root gap <code>0012</code>; see
+<a href="known_issues/">Known Issues</a>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>mutual_funds/01_fetch_nav.py<span class="w"> </span>--scheme<span class="w"> </span><span class="m">120503</span><span class="w"> </span>--start<span class="w"> </span><span class="m">2023</span>-01-01<span class="w"> </span>--end<span class="w"> </span><span class="m">2024</span>-12-31
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>python<span class="w"> </span>mutual_funds/02_sip_backtest.py<span class="w"> </span>--scheme<span class="w"> </span><span class="m">120503</span><span class="w"> </span>--monthly<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--start<span class="w"> </span><span class="m">2023</span>-01-01
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>python<span class="w"> </span>mutual_funds/03_category_analysis.py<span class="w"> </span>--category<span class="w"> </span><span class="s2">"Equity:Large Cap"</span><span class="w"> </span>--start<span class="w"> </span><span class="m">2020</span>-01-01
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>python<span class="w"> </span>mutual_funds/04_portfolio_optimization.py<span class="w"> </span>--schemes<span class="w"> </span><span class="m">120503</span>,120504,120505<span class="w"> </span>--start<span class="w"> </span><span class="m">2022</span>-01-01
+</code></pre></div>
+<h2 id="options-options">Options — <code>options/</code><a class="headerlink" href="#options-options" title="Permanent link">&para;</a></h2>
+<p>Hand-rolled legs; the packaged versions live in the catalog
+(<code>options/nifty_short_straddle</code>, <code>options/banknifty_iron_condor</code>,
+<code>options/expiry_day_scalp</code>).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>options/01_option_chain.py</code></td>
+<td>No strategy — chain snapshot</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>options/02_greeks_calculation.py</code></td>
+<td>No strategy — Black-Scholes Greeks</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>options/03_backtest_straddle.py</code></td>
+<td>Long ATM straddle to expiry</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>options/04_backtest_iron_condor.py</code></td>
+<td>Iron condor (4-leg credit spread)</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>options/05_expiry_day_strategy.py</code></td>
+<td>Expiry-day gamma scalping / theta capture</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>options/01_option_chain.py<span class="w"> </span>--underlying<span class="w"> </span>NIFTY<span class="w"> </span>--expiry<span class="w"> </span><span class="m">2024</span>-12-26
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python<span class="w"> </span>options/02_greeks_calculation.py<span class="w"> </span>--spot<span class="w"> </span><span class="m">24000</span><span class="w"> </span>--strike<span class="w"> </span><span class="m">24000</span><span class="w"> </span>--days-to-expiry<span class="w"> </span><span class="m">7</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>python<span class="w"> </span>options/03_backtest_straddle.py<span class="w"> </span>--underlying<span class="w"> </span>NIFTY<span class="w"> </span>--expiry<span class="w"> </span><span class="m">2024</span>-12-26
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>python<span class="w"> </span>options/04_backtest_iron_condor.py<span class="w"> </span>--underlying<span class="w"> </span>NIFTY<span class="w"> </span>--expiry<span class="w"> </span><span class="m">2024</span>-12-26
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>python<span class="w"> </span>options/05_expiry_day_strategy.py<span class="w"> </span>--underlying<span class="w"> </span>BANKNIFTY<span class="w"> </span>--expiry<span class="w"> </span><span class="m">2024</span>-12-25
+</code></pre></div>
+<h2 id="stage-6-stocksharp-port-stocksharp-options0608">Stage 6 — StockSharp Port (<code>stocksharp/</code> + <code>options/06–08</code>)<a class="headerlink" href="#stage-6-stocksharp-port-stocksharp-options0608" title="Permanent link">&para;</a></h2>
+<p>Stage 6 of the staged port covers <strong>derivatives &amp; StockSharp</strong>: <code>examples/options/</code>
+scripts 06–08 plus <code>examples/stocksharp/</code> (5 scripts). These are direct ports of
+StockSharp samples (pairs trading, TWAP/VWAP slicers, Turtle breakout, market
+making, risk parity) and Indian options microstructure (straddle, iron condor,
+expiry-day scalping, large-quantity slicing).</p>
+<h3 id="stocksharp-5-scripts"><code>stocksharp/</code> — 5 scripts<a class="headerlink" href="#stocksharp-5-scripts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>stocksharp/01_pairs_trading.py</code></td>
+<td>Statistical pairs trading — Engle-Granger cointegration, OLS hedge ratio, Dickey-Fuller stationarity gate, z-score ±2σ entry / 0 exit (ICICIBANK vs HDFCBANK)</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>stocksharp/02_twap_vwap.py</code></td>
+<td>Execution slicers — TWAP/VWAP intraday pacing, deterministic microsecond jitter, freeze-limit verification per child order (largest-remainder lot distribution)</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>stocksharp/03_turtle_breakout.py</code></td>
+<td>Turtle breakout — 20/55-day Donchian channel, 2N ATR trailing stop, up to 4-unit pyramiding</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>stocksharp/04_market_maker.py</code></td>
+<td>Avellaneda-Stoikov market making — reservation price, spread, inventory skew, order-book-imbalance filter</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>stocksharp/05_risk_parity.py</code></td>
+<td>Risk-parity rebalancer across 10 scrips via inverse-60-day-vol weights</td>
+</tr>
+</tbody>
+</table>
+<h3 id="options0608-options-microstructure"><code>options/06–08</code> — Options microstructure<a class="headerlink" href="#options0608-options-microstructure" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06</td>
+<td><code>options/06_nifty_920_straddle.py</code></td>
+<td>Short ATM straddle @ 09:20 IST; 25% per-leg stop, 15:20 square-off, STT</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>options/07_large_qty_options_slicer.py</code></td>
+<td>Freeze-limit slicer: 5,000 contracts → slices ≤ freeze limit (1,800)</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>options/08_iron_condor_hedging.py</code></td>
+<td>Delta-hedged iron condor with Greek risk bounds</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../india/options/">Options Microstructure</a> for the NSE/NFO market rules
+behind these scripts (STT, ICCL, freeze limits, weekly/monthly expiry cycles).</p>
+<h2 id="stage-7-ai-research-production-ai_research-production">Stage 7 — AI Research &amp; Production (<code>ai_research/</code> + <code>production/</code>)<a class="headerlink" href="#stage-7-ai-research-production-ai_research-production" title="Permanent link">&para;</a></h2>
+<p>Stage 7 covers the autonomous AI research loop and the paper→live production
+path. Scripts 01, 03, 06, 09, 10, 11, 12 are runnable offline (a scripted fake
+LLM, no network, no API keys); the rest are design placeholders. Slot 08 is
+intentionally unused; numbers are not reused or shifted.</p>
+<h3 id="ai_research-11-scripts"><code>ai_research/</code> — 11 scripts<a class="headerlink" href="#ai_research-11-scripts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Status</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>ai_research/01_llm_research_analyst.py</code></td>
+<td>Runnable</td>
+<td>NL question → validated screener filter via <code>ScriptedFakeLlm</code> + <code>KnowledgePack</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>ai_research/02_autoresearch_loop.py</code></td>
+<td>Design only</td>
+<td><code>ResearchLoop</code> → hypotheses → backtest → journal (Faiss + Parquet)</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>ai_research/03_nl_screener.py</code></td>
+<td>Runnable</td>
+<td>NL query → strict screener filter → historical backtest</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>ai_research/04_nl_to_strategy.py</code></td>
+<td>Design only</td>
+<td>NL description → strategy manifest → <code>verify_manifest</code> (parser/AST sandbox)</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>ai_research/05_rl_training.py</code></td>
+<td>Design only</td>
+<td>Gym env + RL policy on synthetic prices</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>ai_research/06_mcp_integration.py</code></td>
+<td>Runnable</td>
+<td>Enumerate the static MCP tool catalog (<code>schema/mcp/mcp_tools.json</code>)</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>ai_research/07_natural_language_critique.py</code></td>
+<td>Design only</td>
+<td><code>BacktestResult</code> → LLM critique → structured <code>Critique</code> report</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>ai_research/09_typed_llm_decision.py</code></td>
+<td>Runnable</td>
+<td>Typed <code>LlmDecision</code> (veto / size-down) on order intent; schema rejects increases; fail-closed parsing; Journal v1 NDJSON audit records</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>ai_research/10_claude_autonomous_quant.py</code></td>
+<td>Runnable</td>
+<td>MCP quant agent: inspect MCP schema + indicator catalog → mean-reversion hypothesis → backtest → DSR evaluation</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>ai_research/11_deterministic_ai_replay.py</code></td>
+<td>Runnable</td>
+<td>Cryptographic prompt replayer: SHA-256 prompt cache + Journal v1 NDJSON, replay with no API calls</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>ai_research/12_ai_drawdown_refinement.py</code></td>
+<td>Runnable</td>
+<td>AI auto-enhancer: diagnose ≥12% drawdown → ADX trend filter → decision_guard rules → OOS re-evaluation with DSR</td>
+</tr>
+</tbody>
+</table>
+<p>Key behaviours:
+- <code>09</code> fails closed through <code>tantra_examples/decision_guard.py</code>: a missing or
+  malformed decision rejects the order; a quantity increase raises; a veto or
+  size-down of a protective exit is ignored and flagged.
+- <code>11</code> replays prompts cryptographically (SHA-256) with no API calls —
+  deterministic AI replay.</p>
+<h3 id="production-6-scripts"><code>production/</code> — 6 scripts<a class="headerlink" href="#production-6-scripts" title="Permanent link">&para;</a></h3>
+<p>All run the <code>sma_crossover</code> strategy offline. <code>01</code> and <code>03</code> mark open positions
+to market on every bar, so the equity curve includes unrealised P&amp;L.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>production/01_paper_trading.py</code></td>
+<td>Inline <code>SmaPaper</code> — simulated fills, P&amp;L, risk guards</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>production/02_live_trading_dhan.py</code></td>
+<td>Inline <code>SmaLive</code> — Dhan connect, orders, position sync (dry-run echo; live code commented out)</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>production/03_multi_account.py</code></td>
+<td>Inline <code>SmaMulti</code> — isolated capital, aggregated P&amp;L</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>production/04_monitoring.py</code></td>
+<td>No strategy — health checks</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>production/05_deployment.py</code></td>
+<td>No strategy — deployment config (<code>systemd</code> unit validating manifests via <code>tantra_strategies.manifest.validate</code> and running <code>tantra --config ... serve</code> + Compose/Dockerfile templates)</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>production/06_multi_broker_dispatch.py</code></td>
+<td>Same SMA strategy dispatched across Zerodha, Angel One (paper), Upstox (scaffold) — adapter-agnostic parity</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="known_issues/">Known Issues</a> for open caveats in <code>01</code>, <code>02</code>, and <code>04</code>.</p>
+<h2 id="stage-8-docs-index-suite-sweep">Stage 8 — Docs, Index, Suite Sweep<a class="headerlink" href="#stage-8-docs-index-suite-sweep" title="Permanent link">&para;</a></h2>
+<p>Stage 8 is documentation and the master index:</p>
+<ul>
+<li><strong>Master index</strong> at <code>examples/README.md</code> — comprehensive index of all 15 flat
+  scripts + 13 topic directories</li>
+<li><strong>13 topic READMEs</strong> — one per topic directory (<code>basic</code>, <code>candles</code>, <code>storage</code>,
+  <code>universes</code>, <code>strategies</code>, <code>backtesting</code>, <code>optimizer</code>, <code>screening</code>,
+  <code>mutual_funds</code>, <code>options</code>, <code>stocksharp</code>, <code>ai_research</code>, <code>production</code>)</li>
+<li><strong>Concept docs ported to <code>docs/reference/</code></strong>: <code>options_microstructure.md</code>,
+  <code>roadmap-chaining.md</code>, <code>refactor-plan.md</code> (+ existing <code>dsr_pbo.md</code>,
+  <code>multibagger_screening_research.md</code>, <code>wfo_efficiency.md</code>)</li>
+<li><strong>Full test suite parity</strong>: <code>test_pitfalls_sections.py</code> enforces <code>Pitfalls::</code>
+  docstring sections across numbered topic scripts + flat scripts;
+  <code>test_polyrepo_decoupling.py</code> verifies zero legacy identifiers</li>
+</ul>
+<p>For the strategy catalog itself, see the <code>tantra-strategies</code> repository; the
+<a href="../tutorials/banknifty-options-backtest/">BANKNIFTY Options Backtest</a>,
+<a href="../tutorials/alpha30-factor-model/">Alpha30 Factor Model</a> and
+<a href="../tutorials/sip-backtest/">SIP Backtest</a> tutorials walk through end-to-end
+variants.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ad660dcc.min.js"></script>
+      
+    
+  </body>
+</html>

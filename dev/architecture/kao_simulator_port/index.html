@@ -1,0 +1,5635 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.tantra-labs.io/dev/architecture/kao_simulator_port/">
+      
+      
+        <link rel="prev" href="../../migration-guide/">
+      
+      
+        <link rel="next" href="../migration_plan_kokoro_risk_to_mon/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.26">
+    
+    
+      
+        <title>Historical Simulator Port - Tantra Labs Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.6543a935.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tantra-kao-simulator-port-design-document" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tantra Labs Documentation" class="md-header__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tantra Labs Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Historical Simulator Port
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tantra Labs Documentation" class="md-nav__button md-logo" aria-label="Tantra Labs Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Tantra Labs Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tantra-labs/tantra-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    tantra-labs/tantra-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/loading-data/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Loading Data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/mcp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            User Guide
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The `tantra` CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/rest-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API Workflows
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI & Automation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/experimental-analysis/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experimental-Analysis Workbench
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Paper Trading (guide)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../operations/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Operations
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/installation-service/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Installation & Upgrades
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/security-auth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security, Auth & TLS Proxy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/persistence-backup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Persistence, Backups & Audit WAL
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Observability & Readiness
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/sebi-compliance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SEBI & Broker Compliance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture_layers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture Layers & Topology
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../design/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Design ADRs
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Design ADRs
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/architecture/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    System Design & Bounded Contexts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0005-agent-orchestration-over-acp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0005: Agent Orchestration over ACP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0006-runtime-api-surface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0006: Runtime API Surface
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/0008-shared-in-process-risk-gate/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ADR 0008: Shared In-Process Risk Gate
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ledger_performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Performance (Trade Journal)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ledger_allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger Allocation (Portfolio Optimization)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime_jobs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Job Scheduler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime_overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Overview (tantra-runtime)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime_chat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime Chat Agent
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ddd_conflicts_resolutions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DDD Conflicts & Resolutions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crate_hierarchy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Crate Hierarchy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../message_flow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Message Flow
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domain_driven_design/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Domain-Driven Design (DDD)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python_first/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python-First Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy_tester_and_enhancer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Tester & Enhancer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_engine/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI Engine & Quant Researcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../event_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Actor Runtime & Event Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapter_interface/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Interface & Feeds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../money/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Money, Currency & Indian Costs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order_reject_cancel/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Order Reject & Cancel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wasm_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WASM Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contracts_from_rust/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contracts from Rust
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algo_designer_and_simulator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Algo Designer & Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simulator_usage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Using the Simulator
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy_studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tantra-ui Strategy Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tradebook/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tradebook (Journal & Replay)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../india/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Indian Markets
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Indian Markets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/brokers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Brokers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/adapter_configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapter Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/options/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Options
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/mutual_funds/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mutual Funds
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/universes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Universes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/cost_model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../india/market_calendar/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market Calendar
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../strategies/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Strategies
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Strategies
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/writing_strategies/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Writing Strategies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/strategy_styles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Styles
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/portfolio_construction/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Portfolio Construction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/position_management/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Position Management
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/step_manifests_and_chaining/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Step Manifests and Chaining
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../strategies/elephant-edge/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Elephant Edge (EE+)
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            Elephant Edge (EE+)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/level-map/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Level Map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/signals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Signals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/stops-positioning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Stops & Positioning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/studio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Studio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/strategy-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Strategy Loop & Hedges
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../strategies/elephant-edge/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference & Worked Example
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../backtesting/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Backtesting
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Backtesting
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/three_tier_pipeline/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Three-Tier Pipeline
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/statistical_validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Statistical Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/cost_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cost Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/latency_modeling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Latency Modeling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/avoiding_backtest_biases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Avoiding Backtest Biases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backtesting/pitfalls_in_examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pitfalls in Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../paper-trading/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Paper Trading
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Paper Trading
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/rest-ws/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST & WebSocket
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-trading/web/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Web & TUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    AI & Quant Research
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            AI & Quant Research
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/research_loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/rl_training/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    RL Training
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/mcp_gateway/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    MCP Gateway
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/result_protocol/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Result Protocol
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/verifiable-research-dossiers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Verifiable Research Dossiers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_7" id="__nav_10_7_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Research Use Cases
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_7">
+            <span class="md-nav__icon md-icon"></span>
+            Research Use Cases
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc1-lump-sum/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC1: Lump Sum
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc2-options-suitability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC2: Options Suitability
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/use-cases/uc3-sip-swing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UC3: SIP Swing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/personas/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Personas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_9" id="__nav_10_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    MCP Clients
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            MCP Clients
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/claude_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/cursor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cursor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/vs_code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VS Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/clients/gemini/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gemini CLI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_10" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/toolsets/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Quantitative Toolset
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10_10" id="__nav_10_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_10">
+            <span class="md-nav__icon md-icon"></span>
+            Quantitative Toolset
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/market/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Market
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/technicals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Technicals
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/scanner/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scanner
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/analytics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analytics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/allocation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Allocation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/risk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Risk
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/regimes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Regimes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/volatility/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Volatility
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/ledger/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ledger
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/calc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Calc
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/research/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/forecast/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forecast
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/toolsets/derivatives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Derivatives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/nl_verification/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    NL Verification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/omniroute_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Free-Tier LLM Backend (OmniRoute)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/fincept-vs-quantcept/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fincept vs. Quantcept
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorials/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-nifty50-strategy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First NIFTY50 Strategy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/banknifty-options-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BankNIFTY Options Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/sip-backtest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SIP Backtest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/alpha30-factor-model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Alpha30 Factor Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/autoresearch-loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Autoresearch Loop
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Examples
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/known_issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known Issues
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../contributing/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Contributing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/development_setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Development Setup
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/adding_adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Adapters
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/adding_indicators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adding Indicators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/dependency_rules/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dependency Rules
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/python/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            API Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/python/reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wheel API Reference (`tantra`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/python-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python SDK (Client)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/adapters-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters Package (`tantra-adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/adapters/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adapters (`tantra.adapters`)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/api-reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API Specification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/openapi/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenAPI Explorer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Governance & Archive
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            Governance & Archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conformance_matrix/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform Conformance Matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/roadmap/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migration Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Historical Simulator Port
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Historical Simulator Port
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Purpose
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-audit-of-the-source-tantra-ui-web-what-is-being-ported" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Audit of the source (tantra-ui-web) — what is being ported
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Audit of the source (tantra-ui-web) — what is being ported">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-track-a-server-driven-backtest-the-spine-port-fully" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Track A — server-driven backtest (the spine; port fully)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-track-b-client-replay-engine-coresimulatorengine-port-later-leaner" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Track B — client replay engine (core/simulator/engine/) (port later, leaner)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-warts-found-in-the-audit-decisions-for-the-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Warts found in the audit — decisions for the port
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-honesty-invariants-to-preserve-verbatim-non-negotiable" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Honesty invariants to preserve verbatim (non-negotiable)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-target-architecture-tantra-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Target architecture (tantra-ui)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Target architecture (tantra-ui)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-where-code-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Where code lives
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-state-translation-table-react-leptos" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 State translation table (React → Leptos)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-types-to-port-exact-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Types to port (exact shapes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-chart-stack-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Chart stack decision
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Phases
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-0-wire-contract-verification-client-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 0 — Wire contract verification + client extension
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-controls-and-request-planning-kernel-simcontrolsrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 1 — Controls and request planning kernel (sim/controls.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-bars-fetch-conversion-resampling-preview-simchart_datars-simpersistencers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 2 — Bars: fetch, conversion, resampling, preview (sim/chart_data.rs, sim/persistence.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-analytics-kernel-simpairingrs-simanalyticsrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 3 — Analytics kernel (sim/pairing.rs, sim/analytics.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-simulator-store-run-lifecycle-storessimulatorrs-simlogrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 4 — Simulator store + run lifecycle (stores/simulator.rs, sim/log.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-results-surface-no-chart-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 5 — Results surface (no chart yet)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-chart-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 6 — Chart integration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-replay-engine-track-b-sized-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 7 — Replay engine (Track B, sized down)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-8-control-panel-selection-ui-p8-optional-granularity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 8 — Control panel + selection UI (P8 optional granularity)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-9-multi-pane-markers-bridge-hooks-p8-owned-by-chart-bridge-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 9 — Multi-pane / Markers / bridge hooks (P8; owned by chart-bridge team)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-risk-register-with-mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Risk Register with Mitigations
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#r9-node-canvas-perf-in-wasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      R9: Node canvas perf in wasm
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#r10-tantra-runtime-restart-loses-the-compiled-candidate-catalog-history-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      R10: tantra-runtime restart loses the compiled-candidate catalog → history breaks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-definition-of-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Definition of Done
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-risk-register-with-mitigations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Risk Register with Mitigations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Risk Register with Mitigations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-research-loop-engine-llm-providers-journal-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 7 — Research loop engine (LLM providers, journal, controller)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration_plan_kokoro_risk_to_mon/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historical Risk Migration Plan
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Purpose
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-audit-of-the-source-tantra-ui-web-what-is-being-ported" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Audit of the source (tantra-ui-web) — what is being ported
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Audit of the source (tantra-ui-web) — what is being ported">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-track-a-server-driven-backtest-the-spine-port-fully" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Track A — server-driven backtest (the spine; port fully)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-track-b-client-replay-engine-coresimulatorengine-port-later-leaner" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Track B — client replay engine (core/simulator/engine/) (port later, leaner)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-warts-found-in-the-audit-decisions-for-the-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Warts found in the audit — decisions for the port
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-honesty-invariants-to-preserve-verbatim-non-negotiable" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Honesty invariants to preserve verbatim (non-negotiable)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-target-architecture-tantra-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Target architecture (tantra-ui)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Target architecture (tantra-ui)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-where-code-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Where code lives
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-state-translation-table-react-leptos" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 State translation table (React → Leptos)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-types-to-port-exact-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Types to port (exact shapes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-chart-stack-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Chart stack decision
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Phases
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-0-wire-contract-verification-client-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 0 — Wire contract verification + client extension
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-controls-and-request-planning-kernel-simcontrolsrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 1 — Controls and request planning kernel (sim/controls.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-bars-fetch-conversion-resampling-preview-simchart_datars-simpersistencers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 2 — Bars: fetch, conversion, resampling, preview (sim/chart_data.rs, sim/persistence.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-analytics-kernel-simpairingrs-simanalyticsrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 3 — Analytics kernel (sim/pairing.rs, sim/analytics.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-simulator-store-run-lifecycle-storessimulatorrs-simlogrs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 4 — Simulator store + run lifecycle (stores/simulator.rs, sim/log.rs)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-results-surface-no-chart-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 5 — Results surface (no chart yet)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-chart-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 6 — Chart integration
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-replay-engine-track-b-sized-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 7 — Replay engine (Track B, sized down)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-8-control-panel-selection-ui-p8-optional-granularity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 8 — Control panel + selection UI (P8 optional granularity)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-9-multi-pane-markers-bridge-hooks-p8-owned-by-chart-bridge-team" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 9 — Multi-pane / Markers / bridge hooks (P8; owned by chart-bridge team)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-risk-register-with-mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Risk Register with Mitigations
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#r9-node-canvas-perf-in-wasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      R9: Node canvas perf in wasm
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#r10-tantra-runtime-restart-loses-the-compiled-candidate-catalog-history-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      R10: tantra-runtime restart loses the compiled-candidate catalog → history breaks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-definition-of-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Definition of Done
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-risk-register-with-mitigations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Risk Register with Mitigations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Risk Register with Mitigations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-research-loop-engine-llm-providers-journal-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 7 — Research loop engine (LLM providers, journal, controller)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="tantra-kao-simulator-port-design-document">Tantra-kao Simulator — Port Design Document<a class="headerlink" href="#tantra-kao-simulator-port-design-document" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>[STATUS: SCAFFOLD]</strong> — <code>tantra-ui</code>. See <a href="../../conformance_matrix/">Platform Conformance Matrix</a>.</p>
+</blockquote>
+<p><strong>Document ID:</strong> HBD-2026-DES-005
+<strong>Status:</strong> Draft for Implementation
+<strong>Version:</strong> 1.0
+<strong>Last updated:</strong> 2026-10-20
+<strong>Target Systems:</strong> <code>tantra-ui</code> (Leptos CSR frontend), <code>tantra-ui-client</code>, <code>tantra-ui-api-wasm</code>, <code>tantra-runtime</code> (backend, reference only — no backend work in scope)
+<strong>Source of Record:</strong> the audited React implementation in <code>tantra-ui-web/src</code> (<code>core/simulator/</code>, <code>features/simulator/</code>)
+<strong>Governing decisions:</strong> supersedes nothing; sibling to HBD-2026-DES-004 (the React simulator plan, P0–P9 complete). Honors ADR 0017 (backtest run lifecycle), ADR 0021 (run events SSE), ADR 0011/0032 (Decimal/minor-unit money), ADR 0029 (strategy graph).</p>
+<p><strong>Companion documents:</strong> <code>algo_designer_and_simulator.md</code> (HBD-2026-DES-004), <code>tantra-ui/plan.md</code> (§ Phase 4.3 “Simulator”), <code>tantra-ui/docs/widget-integration.md</code> (openalgo-charts bridge), <code>tantra-labs/top-level-design.md</code>.</p>
+<hr />
+<h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Permanent link">&para;</a></h2>
+<p>Port the <strong>Simulator</strong> page/feature of <code>tantra-ui-web</code> (React + zustand + <code>openalgo-charts</code>) into <code>tantra-ui</code> (Leptos 0.7 CSR), reusing tantra-ui's own infrastructure instead of re-implementing what already exists there. The result is a <code>/simulator</code> page that can:</p>
+<ol>
+<li>Select a strategy (query param → localStorage handoff → server catalog → built-in template).</li>
+<li>Configure control parameters (symbol, dates, timeframe, capital, commission, slippage, fill model), validated against the same Rust-side rules as <code>BacktestRequest::resolve</code>.</li>
+<li>Submit <code>POST /backtests</code>, poll/fold the run lifecycle, and (feature-detected) tail an SSE <code>GET /backtests/{id}/events</code> log.</li>
+<li>Fetch <code>GET /bars/{id}</code> for the run window and render the candle/volume chart with entry/exit markers and the strategy's own indicator series.</li>
+<li>Fetch <code>GET /backtests/{id}/journal</code> (enveloped <code>TradesResponse</code>), pair fills into round trips client-side, and present: metrics ribbon with provenance, equity + drawdown curve, monthly P&amp;L heatmap, trade journal table with CSV export, validation badges, run log.</li>
+<li>Optional later phase: a client-side animated replay engine (bar-by-bar tick simulation) as in React Track B.</li>
+</ol>
+<h2 id="2-audit-of-the-source-tantra-ui-web-what-is-being-ported">2. Audit of the source (tantra-ui-web) — what is being ported<a class="headerlink" href="#2-audit-of-the-source-tantra-ui-web-what-is-being-ported" title="Permanent link">&para;</a></h2>
+<p>The React feature has <strong>two tracks layered on top of each other</strong>; the port treats them differently:</p>
+<h3 id="21-track-a-server-driven-backtest-the-spine-port-fully">2.1 Track A — server-driven backtest (the spine; port fully)<a class="headerlink" href="#21-track-a-server-driven-backtest-the-spine-port-fully" title="Permanent link">&para;</a></h3>
+<p><code>features/simulator/store/simulator-store.ts</code> binds everything: controls → <code>plan()</code> →
+<code>POST /backtests</code> (via <code>run.ts</code> polling loop, 1 s interval, 120-poll cap <strong>folding to <code>failed</code>, never hanging</strong>) → <code>GET /backtests/{id}/journal</code> → <code>trade-pairing.ts</code> → <code>analytics.ts</code> → <code>ResultsPanel</code>.</p>
+<p>Key contract facts verified against <code>tantra-runtime/crates/tantra-runtime-api</code> (source of truth for the port):</p>
+<ul>
+<li><code>BacktestRequest</code> — <code>deny_unknown_fields</code>; every field <code>Option</code>; <code>resolve</code> requires <code>strategy</code>, <code>universe</code>, <code>start</code>, <code>end</code>, and non-zero <code>seed</code>. Dates <code>YYYY-MM-DD</code>. <code>bar_spec</code> matches <code>^(\d+)(s|m|h|d|w|mo)$</code> (crate exports <code>FILL_MODELS</code>, <code>MAX_COMMISSION_PER_FILL = 1e9</code>, <code>MAX_SLIPPAGE_BPS = 10_000</code>).</li>
+<li><code>BacktestResponse { run_id, status: RunStatus, metrics?: BacktestMetrics, assumptions?, validation?: ValidationBlock }</code>; <code>RunStatus</code> is <code>#[non_exhaustive]</code> <code>\</code>pending|running|completed|failed|cancelled``.</li>
+<li><code>BacktestMetrics</code> is exactly five fields: <code>trades, net_pnl, sharpe, max_drawdown, total_return</code>. Everything else the UI shows is <strong>derived</strong> from these + round trips, or honestly <code>n/a</code>.</li>
+<li><code>GET /bars/:id?tf=&amp;from=&amp;to=</code> → enveloped <code>BarsResponse { bars: Vec&lt;Bar&gt; }</code>, ascending <code>ts_event</code>. Wire <code>Bar</code> carries <code>UnixNanos</code> timestamps (nanos as <strong>string</strong> to dodge float overflow).</li>
+<li><code>GET /backtests/:id/journal</code> → enveloped <code>TradesResponse</code> (<strong>plain JSON, not NDJSON</strong> — <code>runs.rs</code> decodes the journal and maps <code>trades_from_journal</code>). <code>Trade</code> side: <code>ts_event/ts_init: UnixNanos</code>, <code>costs: Money</code> (integer minor units).</li>
+<li><code>GET /backtests/:id/events?resume_from_seq=</code> → SSE <code>StreamFrame::{Status, Record}</code>; implemented in <code>streams.rs</code> with keep-alives.</li>
+<li>All responses (including errors) use <code>ResponseEnvelope</code> with API/schema version pinning — which is what <code>tantra-ui-client</code> already assumes.</li>
+</ul>
+<h3 id="22-track-b-client-replay-engine-coresimulatorengine-port-later-leaner">2.2 Track B — client replay engine (<code>core/simulator/engine/</code>) (port later, leaner)<a class="headerlink" href="#22-track-b-client-replay-engine-coresimulatorengine-port-later-leaner" title="Permanent link">&para;</a></h3>
+<p><code>ReplayController</code> (framework-free class) steps each bar through 4 tick phases (<code>open → intra1 → intra2 → close</code>), evaluates the strategy graph only at close, synthesizes a forming candle per tick, executes trades client-side (<code>bar_fill</code> / <code>bar_fill_through</code> / <code>l2</code> / <code>none</code>), and drives a confluence snapshot panel. Speeds <code>{1,5,10,25,50}</code>, scrubber <code>jumpToBar</code>, <code>instantRunToEnd</code>.</p>
+<h3 id="23-warts-found-in-the-audit-decisions-for-the-port">2.3 Warts found in the audit — decisions for the port<a class="headerlink" href="#23-warts-found-in-the-audit-decisions-for-the-port" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Wart in tantra-ui-web</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Hard-coded Sharpe fallback <code>\|\| '2.14'</code> in the overview KPI card</td>
+<td><strong>Do not port.</strong> Violates the feature's own R5 honesty rule. Show <code>n/a</code> when the wire is silent.</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><code>strategyToRun = compiled.id === 'sma_cross' ? 'sma_crossover' : compiled.id</code> spelling hack</td>
+<td>Do not port. Use the id from <code>POST /strategies</code> verbatim; if such an alias turns out to exist, fix it in tantra-runtime, not the client.</td>
+</tr>
+<tr>
+<td>W3</td>
+<td><code>DEFAULT_TIMEFRAME ('1d')</code> vs <code>DEFAULT_CONTROLS.timeframe ('5m')</code> inconsistency</td>
+<td>Single <code>DEFAULTS</code> module, one default (<code>5m</code>), documented.</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>Dead/duplicated <code>workbench-tabs.tsx</code> + <code>replay-toolbar.tsx</code> (457+280 lines) duplicating <code>SimulatorView</code>'s inline dock</td>
+<td>Do not port; the port builds <code>SimulatorView</code> modularly from the first phase (the monolith is 1495 lines and is the biggest maintenance wart).</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>Hand-rolled equity SVG + monthly heatmap + CSV export in <code>SimulatorView</code> <strong>duplicated</strong> the Phase-8 analytics implementations (and got them subtly wrong)</td>
+<td>Port only the <code>analytics.ts</code> implementations; the view consumes them once.</td>
+</tr>
+<tr>
+<td>W6</td>
+<td>Replay drawings drawn in pixel space (don't track pan/zoom), not persisted</td>
+<td>Deferred phase (P8); when ported, must draw in <strong>chart space</strong> via the widget's time/price coordinates, or not at all.</td>
+</tr>
+<tr>
+<td>W7</td>
+<td>Sandbox portfolio adapter hard-codes ₹10 fill costs and mutates a separate portfolio store</td>
+<td>Do not port as-is; replay TF execution lives entirely inside the simulator's own state (no cross-store mutation).</td>
+</tr>
+<tr>
+<td>W8</td>
+<td>Benchmark bars refetch effect depends on whole <code>equity</code>/<code>input</code> objects (churn)</td>
+<td>Port with primitive dependencies (run-id + window + bar_spec).</td>
+</tr>
+<tr>
+<td>W9</td>
+<td><code>useSimulationEngine</code> takes 10 positional args</td>
+<td>Port as a config struct.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-honesty-invariants-to-preserve-verbatim-non-negotiable">2.4 Honesty invariants to preserve verbatim (non-negotiable)<a class="headerlink" href="#24-honesty-invariants-to-preserve-verbatim-non-negotiable" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Never invent a metric.</strong> Every displayed metric carries provenance: <code>reported</code> (wire), <code>derived</code> (computed from wire + journal), or <code>n/a</code> (shown, never fabricated). Sortino is <code>n/a</code> by design in tantra-ui-web because the payload carries no periodic return series — same in the port.</li>
+<li><strong>Never synthesize a candle.</strong> Resampling folds bars that exist into buckets; an empty bucket is not emitted.</li>
+<li><strong>Markers land on bar timestamps.</strong> Snap markers to bar times within <code>markerTolerance(barSpec)</code>.</li>
+<li><strong>Slippage column stays blank.</strong> The journal is fills with no signal price; it is not guessed.</li>
+<li><strong>Preview bars are labelled.</strong> The deterministic offline preview is always surfaced as <code>source: 'preview'</code>, never passed off as served history.</li>
+</ol>
+<h2 id="3-target-architecture-tantra-ui">3. Target architecture (tantra-ui)<a class="headerlink" href="#3-target-architecture-tantra-ui" title="Permanent link">&para;</a></h2>
+<h3 id="31-where-code-lives">3.1 Where code lives<a class="headerlink" href="#31-where-code-lives" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tantra-ui/crates/tantra-ui-client/src/lib.rs      P0: + bars/backtest/journal/events methods
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tantra-ui/crates/tantra-ui-app/src/
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  sim/                                            P1+ core logic (pure, unit-testable)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    mod.rs           pub use
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    defaults.rs      DEFAULTS, bar-spec units, fill-model descriptors (P1)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    controls.rs      SimulatorControls, resolve_range, ControlPlan, plan_request (P1)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    selection.rs     StrategySelection, resolve_selection (P1, P8 wires UI)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    persistence.rs   localStorage tantra.simulator.selection (P2)
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    chart_data.rs    UnixNanos→UTC s, to_chart_bars, resample, snap_to_bars, preview (P2)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    pairing.rs       PairingResult / RoundTrip / markers (P3)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    analytics.rs     RoundTripStats, equity_series, benchmark_equity, monthly_heatmap,
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                     RibbonMetric, journal_rows, to_csv (P3)
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    log.rs           SSE fold: RunLogState, frame_to_line (P4)
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  stores/
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    simulator.rs     SimStore struct + RwSignals, provided at the page (P4)
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  components/simulator/
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    results_panel.rs, metrics_ribbon.rs, journal_table.rs, monthly_heatmap.rs,
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    validation_badges.rs, run_log.rs, simulator_chart.rs, simulation_controls.rs,
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    replay_controls.rs (P5–P7)
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  pages/simulator_page.rs                         existing placeholder, replaced
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  types/chart.rs                                  existing Bar/SeriesKind (reused as-is)
+</code></pre></div>
+<p>The <code>sim/</code> modules are <strong>pure</strong> (no gloo, no DOM, no leptos): they are direct ports of the React <code>core/simulator</code> pure modules and keep their tests as Rust <code>#[cfg(test)]</code> golden tests, mirroring the vitest suites (<code>controls.test.ts</code>, <code>trade-pairing.test.ts</code>, <code>analytics.test.ts</code>, <code>chart-data.test.ts</code>, <code>bars.test.ts</code>).</p>
+<h3 id="32-state-translation-table-react-leptos">3.2 State translation table (React → Leptos)<a class="headerlink" href="#32-state-translation-table-react-leptos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>React concept</th>
+<th>tantra-ui-web implementation</th>
+<th>tantra-ui implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>zustand store singleton</td>
+<td><code>createSimulatorStore()</code> module singleton</td>
+<td><code>SimulatorStore</code> struct of <code>RwSignal</code>/<code>Memo</code> fields, <code>provide_context</code> on the page, <code>use_simulator()</code> accessor (idiom: <code>stores/trading_mode.rs</code>)</td>
+</tr>
+<tr>
+<td>store actions</td>
+<td><code>state.setControls{...}</code> methods</td>
+<td>store impl methods taking <code>&amp;self</code> and touching the inner <code>RwSignal</code>s</td>
+</tr>
+<tr>
+<td>derived values</td>
+<td>selector functions</td>
+<td><code>Memo</code> (<code>Signal::derive</code>)</td>
+</tr>
+<tr>
+<td>run polling loop</td>
+<td>injected-sleep async in <code>run.ts</code></td>
+<td><code>leptos::task::spawn_local_scoped</code> + <code>gloo_timers::future::TimeoutFuture</code> (the <code>use_interval.rs</code> idiom), <code>on_cleanup</code> abort</td>
+</tr>
+<tr>
+<td>localStorage hand-rolled persistence</td>
+<td><code>persistence.ts</code></td>
+<td><code>web_sys::window().local_storage()</code> best-effort, same key <code>tantra.simulator.selection</code></td>
+</tr>
+<tr>
+<td>feature-detected client seams (<code>hasJournalClient</code>, <code>hasBarsClient</code>, <code>hasEventStream</code>)</td>
+<td>duck-typing around codegen client</td>
+<td>type system: methods on <code>ApiClient</code>; SSE feeature-detect not needed (client is always present) — instead a <code>bool</code> flag/mode until P0 confirms the SSE transport</td>
+</tr>
+<tr>
+<td><code>useSimulationEngine</code> hook + callbacks</td>
+<td>_class + effect re-binding</td>
+<td><code>ReplayController</code> struct owned in a <code>RwSignal&lt;Option&lt;…&gt;&gt;</code>, <code>Effect::new</code> re-init keyed by the composite init key (same field list as fe, minus the wart W9 =&gt; one struct arg)</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td><code>SimulatorView.css</code> (948 lines) + ui-core tokens</td>
+<td>new <code>style/simulator.css</code> linked in <code>index.html</code>, using <strong>only</strong> <code>--surface/--hair/--ink/--pnl-gain/--pnl-loss/--shade-*</code> semantic tokens (never literal hexes; heatmap tints use <code>color-mix(in srgb, var(--pnl-gain) α%, transparent)</code> like <code>screener/heatmap.rs</code>)</td>
+</tr>
+<tr>
+<td><code>openalgo-charts</code> direct <code>createChart</code> tier</td>
+<td>low-level API w/ markers + addIndicator</td>
+<td>tantra-ui <strong>must extend the bridge</strong>: <code>vendor/openalgo-charts/tantra-bridge.js</code> currently exposes widget-tier only (mount/addIndicator/snapshot). Add (P6): <code>setMarkers(series, markers)</code>, multi-pane volumes with the <code>createChart</code> tier or widget indicator panes. See §3.4.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-types-to-port-exact-shapes">3.3 Types to port (exact shapes)<a class="headerlink" href="#33-types-to-port-exact-shapes" title="Permanent link">&para;</a></h3>
+<p>Port into <code>sim/</code> as <code>serde</code>-free plain Rust; wire types come from crates, not mirrors:</p>
+<ul>
+<li>Wire (re-export via <code>tantra_ui_client::wire::</code> additions, P0): <code>tantra_api::{BacktestRequest, BacktestResponse, BacktestMetrics, BarsResponse, BarsQuery, CompiledStrategy, StrategiesResponse, TradesResponse, RunStatus, FILL_MODELS, MAX_SLIPPAGE_BPS, MAX_COMMISSION_PER_FILL}</code>, <code>tantra_analytics::ValidationBlock</code>, <code>tantra_core::Trade</code> (journal fill), <code>tantra_ledger_entities</code>/<code>tantra_ledger_types</code> for <code>InstrumentId</code>/<code>UnixNanos</code>/<code>Money</code> as needed.</li>
+<li>Domain: <code>ControlPlan { request: BacktestRequest, range: (Date, Date), issues: Vec&lt;String&gt;, not_modelled: Vec&lt;String&gt; }</code>, <code>SimRunState { status, run_id, error, logs: Vec&lt;String&gt; }</code>, <code>JournalState { status, run_id, fills: Vec&lt;Trade&gt;, error }</code>, <code>PairingResult { fills, trips, open_positions, dropped }</code>, <code>RoundTrip …</code> (same 16 fields as fe), <code>RibbonMetric { key, label, value, kind: pct|dd|ratio|count|ccy, provenance, note }</code>, <code>HeatmapCell/MonthlyHeatmap</code>, <code>RunLogState { lines: Vec&lt;String&gt;, last_seq, terminal }</code>, <code>ChartBar { time: i64, open..close: f64, volume }</code> (reuse <code>types/chart.rs::Bar</code>; add a domain alias if desired).</li>
+</ul>
+<p><code>RunStatus</code> is <code>#[non_exhaustive]</code> — inside this workspace we consume the crate enum directly (no JS re-encoding issues), so exhaustive matching is safe; still write <code>match</code> arms without <code>_</code> so a new server state is a compile error here.</p>
+<h3 id="34-chart-stack-decision">3.4 Chart stack decision<a class="headerlink" href="#34-chart-stack-decision" title="Permanent link">&para;</a></h3>
+<p>tantra-ui already has:
+- <code>components/charts/openalgo_chart.rs</code> — Rust⇄JS bridge to the <strong>vendored widget</strong> (<code>vendor/openalgo-charts/tantra-bridge.js</code>; topbar railed off, drawing rail on, theme from <code>--chart-*</code> tokens).
+- <code>equity_chart.rs</code> — demo-data area series (to be rewired to real <code>equity_series</code>).
+- <code>tantra-ui-api-wasm::indicators</code> — real indicator computation from <code>tantra-market-indicators</code> (sma/ema/rsi/macd/bollinger/… exist there).</p>
+<p>Decision: the port uses the <strong>existing bridge</strong> for candles/volume/area and the existing wasm indicators for indicator series, mapped through a ported <code>chart_series.rs</code> (<code>registry_id_for(kind)</code>, <code>settings_for</code>, <code>describe_kind</code>, param aliases). The React app's separate low-level <code>createChart</code> marker machinery maps to two bridge extensions (both small, both in P6):
+1. <code>tantra-bridge.js</code>: a <code>setMarkers(instanceId, markers)</code> that calls the widget's marker/series API (whatever the bundle exposes; the React app gestures at <code>createMarkers</code>/<code>setMarkers</code> layers of the same bundle).
+2. A pane for volume (widget already supports indicator panes; a histogram series may be acceptable as a synthetic "volume indicator" if the widget API does not expose raw histogram series — probe in P6, choose accordingly, document in <code>widget-integration.md</code>).</p>
+<p>If the widget truly cannot host markers, fall back to drawing markers as an SVG overlay in <strong>chart space</strong> (converting time→x via <code>chart.timeScale()</code>, exposed through the bridge snapshot/convert API), never pixel space (W6).</p>
+<h2 id="4-phases">4. Phases<a class="headerlink" href="#4-phases" title="Permanent link">&para;</a></h2>
+<p>Each phase is individually shippable and ends with <code>cargo check -p tantra-ui-app</code> (or the named verification) green. Phases have explicit <strong>Agent hints</strong> — the accumulated gotchas for unattended implementation.</p>
+<hr />
+<h3 id="phase-0-wire-contract-verification-client-extension">Phase 0 — Wire contract verification + client extension<a class="headerlink" href="#phase-0-wire-contract-verification-client-extension" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> tantra-ui-client can talk to every simulator endpoint with zero shape guesswork.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li>Extend <code>crates/tantra-ui-client/src/lib.rs</code> with methods on <code>ApiClient</code> mirroring existing style:<ul>
+<li><code>get_bars(id, tf, from, to) -&gt; Result&lt;BarsResponse, ClientError&gt;</code></li>
+<li><code>get_strategies() -&gt; Result&lt;StrategiesResponse, ClientError&gt;</code></li>
+<li><code>post_strategies(manifest: &amp;serde_json::Value) -&gt; Result&lt;CompiledStrategy, ClientError&gt;</code> (and <code>post_strategies_verify</code> only if the studio needs it)</li>
+<li><code>post_backtests(req: &amp;BacktestRequest) -&gt; Result&lt;BacktestResponse, ClientError&gt;</code></li>
+<li><code>get_backtest(id) -&gt; Result&lt;BacktestResponse, ClientError&gt;</code></li>
+<li><code>get_backtest_journal(id) -&gt; Result&lt;TradesResponse, ClientError&gt;</code>
+ Re-export all of these + <code>ValidationBlock</code> in <code>pub mod wire</code>.</li>
+</ul>
+</li>
+<li>SSE client: an <code>EventSource</code>-based generator via <code>web-sys</code> (<code>EventSource::new(url)</code>, <code>MessageEvent</code> payloads → <code>StreamFrame</code>), OR fetch-stream of the NDJSON-ish SSE body; pick one and pin the decision in the module doc. The URL includes <code>?resume_from_seq=</code>. Since <code>EventSource</code> cannot set auth headers, confirm tantra-runtime's SSE route tolerates cookie-less dev (Trunk proxy on <code>127.0.0.1:8080 → :8000</code>).</li>
+<li>Version pin: all decodes go through the envelope helper already in the client (<code>API_VERSION</code>/<code>SCHEMA_VERSION</code> checks). Do not hand-roll a second decode path.</li>
+<li>Contract probes as <strong>wasmtests or curl scripts</strong> recorded in <code>tantra-ui/scripts/</code> (e.g. <code>simulator-smoke.sh</code>): hit a live <code>tantra-runtime-cli serve</code> and assert <code>/backtests</code> reject a seed-free request with the documented error, accept <code>{"strategy":"sma_cross","universe":"TCS.NSE","start":"2025-01-01","end":"2025-06-01","bar_spec":"1d","seed":42}</code> etc. If no live server, rely on golden JSON (next item).</li>
+<li>Golden decode fixtures: copy/truncate real responses into <code>tantra-ui/schema/conformance/</code> (or <code>crates/tantra-ui-client/tests/fixtures/</code>): <code>bars_response.json</code>, <code>backtest_response_completed.json</code>, <code>backtest_response_failed.json</code>, <code>trades_response.json</code>, <code>stream_frame.json?</code>. Unit tests decode them both raw and enveloped.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>The server is enveloped — <strong><code>{"data": {...}, "status": ...}</code></strong> style <code>ResponseEnvelope</code>; every route in <code>tantra-runtime-api-rest/src/lib.rs</code> wraps (<code>ApiResponse::success</code>), including errors. Decode through the same helper <code>POST /orders</code> uses; do not write bare-JSON decodes.</li>
+<li><code>UnixNanos</code> is nanos-as-string; <strong>never</strong> <code>as f64</code>, never JS <code>Number()</code>. In Rust, <code>tantra_api</code>'s types handle it; when you eventually convert to chart seconds, slice/parse the string (fe does <code>unixNanosToSeconds</code> on the string) to avoid precision issues with huge u64s.</li>
+<li><code>BacktestRequest</code> is <code>deny_unknown_fields</code> — since we serialize the crate's own struct from Rust, this is automatic; <strong>do not build the request as a <code>serde_json::json!</code></strong> map (that reintroduces typos the resolver would reject at distance).</li>
+<li>Journal endpoint returns JSON <code>TradesResponse</code> (it is <strong>not</strong> NDJSON despite the journal being NDJSON on disk — the server maps it). Audit claim confirmed in <code>runs.rs</code>.</li>
+<li><code>RunStatus</code> on the wire is <code>pending|running|completed|failed|cancelled</code>; fold <code>pending|running → running</code> in UI state, exactly like fe's <code>foldStatus</code>.</li>
+<li>tantra-runtime's strategy side names and enum spelling come from <code>/strategies</code>; never hard-code aliases.</li>
+</ul>
+<p><strong>Acceptance:</strong> <code>cargo test -p tantra-ui-client</code> green incl. golden fixtures; <code>cargo check --all-features</code> workspace-green; SSE choice documented in the method doc comment.</p>
+<hr />
+<h3 id="phase-1-controls-and-request-planning-kernel-simcontrolsrs">Phase 1 — Controls and request planning kernel (<code>sim/controls.rs</code>)<a class="headerlink" href="#phase-1-controls-and-request-planning-kernel-simcontrolsrs" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> pure, unit-tested control model matching <code>BacktestRequest::resolve</code> rules.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li>Port <code>controls.ts</code> into <code>sim/controls.rs</code>: <code>PeriodPreset</code>, <code>PERIOD_PRESETS</code>, <code>TIMEFRAMES</code>, <code>FILL_MODELS</code> (from crate), <code>FillModelDescriptor</code> table, <code>DEFAULTS</code> (single source, resolving W3 — default timeframe <code>'5m'</code>), <code>SimulatorControls</code> struct, <code>resolve_range</code> (preset arithmetic: day-clamped <code>minus_months</code>, YTD, <code>'YYYY-MM-DD'</code> formatting, <strong>IST calendar-free</strong> — it is pure date math), <code>universe_for</code> (<code>SYMBOL.EXCHANGE</code>), <code>control_issues</code> (symbol empty, capital ≤ 0, commission &gt; MAX_COMMISSION_PER_FILL, slippage &gt; MAX_SLIPPAGE_BPS, seed 0, custom range start ≥ end), <code>plan_request(controls, strategy) -&gt; ControlPlan</code>.</li>
+<li>Mirror the resolver rules in tests copied from <code>controls.test.ts</code> (period presets, request mapping, validation).</li>
+<li>Seed default 42, capital 100_000, benchmark <code>NIFTY 50</code>, fill model <code>bar_fill</code>.</li>
+<li><code>bar_spec</code> grammar helper: <code>parse_bar_spec("5m") -&gt; Some((5, Minute))</code> (months handled as unit without fixed seconds) — used by chart-data and marker tolerance in P2.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>Rules must stay in <strong>sync by construction</strong> with <code>tantra-runtime-api</code>: prefer re-reading <code>BacktestRequest::resolve</code>'s doc comment; if discrepancy is found, honor the server (it is the source of truth) and file a note in the doc.</li>
+<li>Do not port <code>toBacktestRequest</code>'s <code>notModelled</code> mechanism yet — today it is always <code>[]</code>; keep the field in <code>ControlPlan</code> for parity but no content beyond a pending-HB-field note.</li>
+<li>Dates: keep strings (<code>"YYYY-MM-DD"</code>) as the currency of truth until request build (avoids timezone drift); local date math must be pure string/integer-based (no <code>chrono</code> in wasm unless already in the tree; if adding chrono, fix <code>default-features = false, features = ["clock", "alloc"]</code>-style minimalism or prefer hand-rolled helpers like fe does).</li>
+</ul>
+<p><strong>Acceptance:</strong> <code>cargo test -p tantra-ui-app sim::controls</code> green; test names mirror the vitest <code>describe</code> blocks.</p>
+<hr />
+<h3 id="phase-2-bars-fetch-conversion-resampling-preview-simchart_datars-simpersistencers">Phase 2 — Bars: fetch, conversion, resampling, preview (<code>sim/chart_data.rs</code>, <code>sim/persistence.rs</code>)<a class="headerlink" href="#phase-2-bars-fetch-conversion-resampling-preview-simchart_datars-simpersistencers" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> a <code>ChartBar</code> series for the chart and the replay engine, from server or labelled preview.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li><code>chart_data.rs</code>: <code>unix_nanos_to_seconds(&amp;str) -&gt; Option&lt;i64&gt;</code> (string parse), <code>to_chart_bars(&amp;[WireBar]) -&gt; Vec&lt;Bar&gt;</code> (dedup by time, later wins, ascending), <code>parse_bar_spec</code> from P1, <code>bucket_start</code> (IST day/week/month buckets — constants <code>IST_OFFSET = 5.5h</code>, session 09:15–15:30 IST), <code>resample_bars(bars, spec)</code> (<strong>never emit empty buckets</strong>, fold OHLCV into first-bar-name buckets preserving fe's rule: bucket key = first source bar's timestamp — copy the rationale comment), <code>marker_tolerance_sec(spec)</code>, <code>snap_to_bars</code>.</li>
+<li><code>preview.rs</code> (in <code>sim/</code>): the deterministic hash-driven preview generator (<code>preview_bars(PreviewBarsRequest)</code>) — weekend-skip + IST-session + <code>MAX_PREVIEW_BARS = 4000</code> cap, labelled <code>source: 'preview'</code>. It is the offline dev fallback and the only reason the page works before data exists. Port its <strong>hash constants exactly</strong> so visuals match tantra-ui-web during review.</li>
+<li>Store wiring part 1: <code>sim/persistence.rs</code> with <code>LayoutStorage</code> trait → <code>LocalStorage</code> impl (best-effort, try/catch) and the <code>tantra.simulator.selection</code> key.</li>
+<li>Unit tests from <code>chart-data.test.ts</code> and <code>bars.test.ts</code> (golden cases incl. bucket boundary).</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li><code>Bar</code> in <code>types/chart.rs</code> is already the chart shape (time i64 UTC s). Keep it; the wire→domain conversion is the only place that knows about nanos.</li>
+<li>fe's session/window constants are UTC-second-of-day derived from IST; keep the derivation comment (why: NSE session 09:15–15:30, no DST).</li>
+<li>Do not compute anything from the preview inside <code>analytics</code> (P3): the preview is a chart <em>input</em> only, never a metrics source.</li>
+<li>Keep bar dedup rule (dedupe by time, later wins) even if it looks odd — the journal/bars endpoints may duplicate <code>ts_event</code>s on session opens.</li>
+</ul>
+<p><strong>Acceptance:</strong> <code>cargo test -p tantra-ui-app sim::chart_data</code> green; preview determinism test passes (same seed ⇒ same output twice).</p>
+<hr />
+<h3 id="phase-3-analytics-kernel-simpairingrs-simanalyticsrs">Phase 3 — Analytics kernel (<code>sim/pairing.rs</code>, <code>sim/analytics.rs</code>)<a class="headerlink" href="#phase-3-analytics-kernel-simpairingrs-simanalyticsrs" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> fills → round trips → honest metrics; CSV export.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li><code>pairing.rs</code> — full port of <code>trade-pairing.ts</code> (403 lines): <code>fills_from_trades</code>, <code>pair_fills</code> (per-instrument, <code>ts_event</code> order; episode = net position leaves zero → back to zero or flip; scale-in joins, scale-out FIFO consumes; pro-rata entry-cost allocation; flip splits residue into a new episode with <code>exit_reason: flipped</code>; open-at-end → <code>status: open</code>, <code>exit_reason: open_at_end</code>), <code>markers_from_pairing</code>, <code>trip_for_marker</code>. This 500-line module is the most delicate port in the doc; carry over the module doc ("everything a round trip reports is derived… no exit reason ever guessed").</li>
+<li><code>analytics.rs</code> — port of <code>analytics.ts</code> (552 lines): <code>round_trip_stats</code>, <code>merge_intervals</code>/<code>exposure_fraction</code>, <code>equity_series</code> (daily grid when window known; per-closed-trip otherwise), <code>benchmark_equity</code> (buy&amp;hold normalized; <code>None</code> unless daily sampling), <code>monthly_heatmap</code> (IST bucketing; <code>return_pct</code> on running realized equity; <code>HeatmapCell</code>), <code>ist_year_month</code>, <code>journal_rows</code>, <code>to_csv</code> (RFC-4180 quoting, CRLF, hidden slippage column empty by rule 4), <code>format_timestamp</code>, <code>benchmark_instrument_id</code> (<code>'NIFTY 50' → 'NIFTY50.NSE'</code>), <code>derive_ribbon_metrics</code> (exact emitted key order: <code>total_return</code> wire, <code>cagr</code> derived, <code>sharpe</code> wire, <code>sortino</code> <strong>n/a</strong>, <code>calmar</code> derived, <code>max_drawdown</code> wire, <code>win_rate</code>, <code>profit_factor</code>, <code>trades</code>, <code>exposure</code>), <code>years_between</code>/<code>annualised_return</code> (365.25 d/y, <code>(1+r)^(1/y)−1</code>, <code>≤ −1 ⇒ −1</code>), <code>format_metric_value</code>.</li>
+<li>Golden tests translated from <code>analytics.test.ts</code>, <code>trade-pairing.test.ts</code> (long ones — keep names).</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>Money is integer minor units on the wire (paise). All <em>presentation</em> of currency divides by 100 at render time only; analytics keeps raw floats like fe (<code>pnl</code> is float from server <code>net_pnl</code> too). If a <code>Money</code> value sneaks into analytics, stop and convert to f64 (document where).</li>
+<li><code>exposure_fraction</code> needs the window (<code>window.start/end</code>); if absent → <code>n/a</code>.</li>
+<li>The heatmap's footer reconciliation ("realised total may differ from payload mark-to-market total") is a <em>copy</em> requirement, port the sentence.</li>
+<li>CSV: the tabular CSV must contain exactly the visible journal rows (build CSV from the same <code>journal_rows(trips)</code> the table uses — do not copy fe's divergent duplicate (W5)).</li>
+</ul>
+<p><strong>Acceptance:</strong> <code>cargo test -p tantra-ui-app sim::pairing sim::analytics</code> green, including the flip/scale-in/open-at-end golden cases.</p>
+<hr />
+<h3 id="phase-4-simulator-store-run-lifecycle-storessimulatorrs-simlogrs">Phase 4 — Simulator store + run lifecycle (<code>stores/simulator.rs</code>, <code>sim/log.rs</code>)<a class="headerlink" href="#phase-4-simulator-store-run-lifecycle-storessimulatorrs-simlogrs" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> the reactive heart: select → plan → run → journal → analytics memoized; SSE log.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li><code>SimulatorStore</code> (idiom of <code>stores/trading_mode.rs</code>): signals for <code>strategy: RwSignal&lt;StrategyGraphShape&gt;</code> <em>(placeholder import from wherever the strategy-studio store lands — see hint)</em>, <code>strategy_name</code>, <code>origin: RwSignal&lt;SelectionOrigin&gt;</code>, <code>controls: RwSignal&lt;SimulatorControls&gt;</code>, <code>run: RwSignal&lt;SimRunState&gt;</code>, <code>journal: RwSignal&lt;JournalState&gt;</code>; <code>Memo</code> for <code>plan</code>, <code>trips</code> (pairing over journal fills), <code>analytics_bundle</code> (ribbon/equity/heatmap/rows). Methods: <code>hydrate</code>, <code>set_controls(patch)</code>, <code>select(graph, name, origin)</code>, <code>execute(client, opts)</code>, <code>reset_run</code>, <code>last_plan()</code>.
+   Warnings live in the same store as fe (wiping journal on new run, superseded-run guard via generation counter instead of runId compare, poll cap → <code>failed</code>).</li>
+<li><code>execute</code> lifecycle, ported exactly: wipe journal + set plan → if <code>plan.issues</code> non-empty, failed state with <code>Blocked: …</code> logs (no request sent) → status <code>running</code>, "Compiling the strategy…" log → <code>post_strategies(manifest)</code> → on failure, failed → <code>post_backtests(request)</code> → poll <code>get_backtest(r_id)</code> every 1 s up to 120 → on <code>completed</code> + <code>run_id</code>: load journal (guard), persist selection.</li>
+<li><code>sim/log.rs</code>: <code>StreamFrame</code> fold (from <code>events.ts</code>): <code>frame_to_line</code> (<code>#12 status: running</code>), <code>fold_run_log</code> capped at 500 lines, <code>RunLogState</code>, plus the SSE consumer (<code>EventSource</code> per P0 decision) started when the drawer is open, <code>resume_from_seq</code> on reconnect, <code>on_cleanup</code> close.</li>
+<li><code>hooks/use_interval.rs</code> or explicit <code>spawn_local</code> loop for polling; <code>on_cleanup</code> must abort.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>Leptos gotcha: do not hold a <code>RwSignal&lt;impl Clone&gt;</code> of the whole machine state as one struct — granular signals let the chart, ribbon, and journal re-render independently (that's what fe's zustand selectors did subtly; the monolith store read whole-store in some components — a perf antipattern, don't replicate).</li>
+<li>Never spawn run loops in <code>create_effect</code> on the same signal it writes — use explicit actions (<code>execute</code>) and <code>spawn_local_scoped</code>; otherwise infinite update loops.</li>
+<li>The strategy graph type: tantra-ui's <code>/strategy</code> page is a placeholder today. For unattended agents: define a minimal local <code>StrategyGraphShape { nodes, edges, universe, driving_timeframe }</code> in <code>sim/selection.rs</code> now with the same JSON field names as fe's handoff (<code>sessionStorage</code> item from the algodesigner — in kao, the handoff key is whatever strategy-studio-on-kao writes; until that exists, read <code>tantra.strategy.handoff</code> from <code>sessionStorage</code> with try/catch and treat absence as "template mode").</li>
+<li>Marry compile + run like fe: <code>strategy</code> in the request = server's <code>compiled.id</code> (no spelling hacks — W2).</li>
+<li>Poll loop: cap of 120 polls × 1 s. On cap, <strong>fold to failed with a "timed out" log</strong> — never leave the UI running forever.</li>
+</ul>
+<p><strong>Acceptance:</strong> store unit tests with a fake <code>Client</code> trait mock (<code>#[async_trait]</code>-style test double) covering: blocked-request path, failed compile, successful run, poll-cap, superseded-run journal guard. <code>cargo test -p tantra-ui-app stores::simulator</code> green.</p>
+<hr />
+<h3 id="phase-5-results-surface-no-chart-yet">Phase 5 — Results surface (no chart yet)<a class="headerlink" href="#phase-5-results-surface-no-chart-yet" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> present the completed run honestly, before charts: ribbon / journal / heatmap / validation / log tabs, plus the raw request payload.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li>Replace <code>pages/simulator_page.rs</code> scaffold with: <code>console</code> + <code>PageHeader</code> + arena area (empty for now) + bottom dock with <code>HfTabs</code>-style tab strip (<code>DetailTab</code>-enum pattern like screener store): <code>overview | journal | heatmap | validation | logs | payload</code> (fe also shows <code>signals/portfolio</code> — defer to P7).</li>
+<li><code>metrics_ribbon.rs</code>: provenance chips (<code>reported</code> muted, <code>derived</code> gold, <code>n/a</code>), passthrough of <code>format_metric_value</code>.</li>
+<li><code>journal_table.rs</code>: sortable columns (same 8 keys), text filter, net-total footer, CSV export (copy idiom from <code>stores/screener.rs::export_csv</code>, but data from <code>journal_rows</code>).</li>
+<li><code>monthly_heatmap.rs</code>: grid styled solely from semantic tokens + <code>color-mix</code> alpha function <code>0.12 + min(1,|pct|/maxAbs)×0.68</code>; year = current, current−1 default per fe (or from data years if data has older — port fe's exact two-year rule to avoid scope creep, note for future).</li>
+<li><code>validation_badges.rs</code>: PASS/FAIL chip, trust badges via a ported <code>sim::ops::trust_badges</code> (DSR/PBO/holdout/walk-forward/monte-carlo/cost-stress keys), <code>assumptions.not_modelled</code> chips, and the "no validation block ⇒ nothing is inferred" copy.</li>
+<li><code>run_log.rs</code> (drawer): poll lines + SSE lines, "streaming…/poll only" tag.</li>
+<li><code>style/simulator.css</code>: all new classes BEM <code>sim-*</code>; zero literal colors.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>KPI Sharpe: render wire value only; if <code>metrics</code> absent → whole overview area shows an empty state, not the fake 2.14 (W1).</li>
+<li><code>Payload</code> tab: <code>&lt;pre&gt;{request}&lt;/pre&gt;</code> via <code>serde_json::to_string_pretty</code> of the stored <code>BacktestRequest</code> plus the benchmark explanation paragraph and not-modelled note from fe's copy.</li>
+<li>Heatmap year deduction: port <code>ist_year_month</code> algebra; do not depend on <code>Intl</code>.</li>
+<li>No <code>use_effect</code> refetch implications here (charts come in P6); keep this render purely from memos so the audit-free path exists standalone.</li>
+</ul>
+<p><strong>Acceptance:</strong> page renders with a completed mocked run (fixture-driven via the store's test double in a <code>#[wasm_bindgen_test]</code> or manual fixture button behind <code>cfg(debug_assertions)</code>); no hard-coded hex colors; check <code>cargo clippy</code> clean for the new modules.</p>
+<hr />
+<h3 id="phase-6-chart-integration">Phase 6 — Chart integration<a class="headerlink" href="#phase-6-chart-integration" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> the candle chart with the strategy's indicators and trade markers; the equity curve.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li><code>sim/chart_series.rs</code> — port <code>chart-series.ts</code>: <code>registry_id_for(kind)</code> (mutation observation: <code>rma</code> and <code>psar</code> were unsupported in fe's registry — re-probe against the vendored bundle and update the map), <code>settings_for</code> (param aliases <code>period→length</code>, <code>fast→fastPeriod</code>, …), <code>describe_kind</code>, <code>graph_specs(graph)</code> (basis/band coloring), and the resolve-vs-registry step via the bridge's <code>indicatorCatalog</code> (kao already exposes <code>window.tantraCharts.indicatorCatalog</code>).</li>
+<li><code>simulator_chart.rs</code> (store-wired container): load bars via client (effect keyed on <code>instrumentId/start/end/tf</code>), wrap state <code>BarsState</code> (status/source/labels from fe), fall back to <code>preview</code> if the fetch errors <em>and</em> include the <code>source: 'preview'</code> chip; hand bars to the store for engine use (P7); measure container via the existing <code>NodeRef</code> + <code>Effect::new</code> + retry mount loop idiom of <code>openalgo_chart.rs</code>.</li>
+<li>Bridge extension in <code>vendor/openalgo-charts/tantra-bridge.js</code> (and <code>docs/widget-integration.md</code>): <code>setMarkers(instance, markers)</code> and a volume pane path; probe the bundle API first (list what changelog exposes — <code>3.0</code> bundles include markers API; the vendored <code>2.6.6</code> reportedly includes <code>createMarkers</code>, per fe's use).</li>
+<li>Markers: <code>snap_to_bars(markers_from_pairing(trips), bars, marker_tolerance_sec(tf))</code>; glyphs: entry <code>arrowUp</code> belowBar (buys) / <code>arrowDown</code> aboveBar (sells); <code>open</code> dot circle; tooltip on click showing Price/Size/Instrument/trip PnL/exit reason + the R5 footnote copy.</li>
+<li>Equity curve: rewire existing <code>equity_chart.rs</code> demo to <code>analytics.equity_series</code> + <code>benchmark_equity</code> overlay (labelled <code>benchmark</code> in <code>shades</code>); also <code>drawdown_series</code> (from <code>sim/ops.rs</code>, port <code>drawdownSeries</code>, <code>equity_from_curve</code>, <code>max_drawdown_pct</code>).</li>
+<li>Conventions: colors from CSS vars documented in <code>widget-integration.md</code> (<code>--chart-*</code>, <code>--pnl-gain/loss</code>); timezone <code>Asia/Kolkata</code> in the widget theme object.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>Add/remove indicators per <code>spec.key(node id)</code> — stable across edits so a param tweak doesn't blink the series.</li>
+<li>Never <code>await</code> bridge calls inline in render; all via <code>Effect::new</code> + <code>spawn_local</code>.</li>
+<li>volume histogram if pane-unsupported: emit <code>high = volume, open/low/close = 0</code> colored <code>rgba</code> from <code>--chart-volume</code> var if we have to add one — pick the token route, no hex.</li>
+<li>Dead-code check: fe's <code>PENDING_NOTE</code> const was unused — don't port ASCII relics.</li>
+<li>Re-anchor behavior: replay keeps a 40–100 bar leading window; static view anchors to last 180 bars on <code>seriesKey</code> change only. Port both constants; document them as consts in <code>simulator_chart.rs</code>.</li>
+</ul>
+<p><strong>Acceptance:</strong> with fixture journal + live/preview bars: candles + volume + ≥2 indicator series + markers with tooltips + equity area with benchmark; theme switch recolors without remount; <code>cargo test</code> green and manual <code>make serve</code> checklist noted in the module docs.</p>
+<hr />
+<h3 id="phase-7-replay-engine-track-b-sized-down">Phase 7 — Replay engine (Track B, sized down)<a class="headerlink" href="#phase-7-replay-engine-track-b-sized-down" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> animated bar-by-bar replay with client-side execution and confluence display, reusing existing infrastructure.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li><code>sim/engine/mod.rs</code> config struct + status machine port (<code>ReplayStatus idle|playing|paused|completed</code>, speeds <code>{1,5,10,25,50}</code>, <code>interval_ms = max(12, 180/min(speed,20))</code>, ticks-per-frame map).</li>
+<li>Indicators: <strong>do not port <code>indicator-calculator.ts</code></strong> — reuse <code>tantra-ui-api-wasm::indicators</code> (already built on <code>tantra-market-indicators</code> since it is in the dependency graph). Where a formula diff exists (EMA warm-up semantics, RSI smoothing), match fe's semantics and pin decisions in the module doc.</li>
+<li><code>engine/evaluator.rs</code>: port <code>strategy-evaluator.ts</code> (<code>compute_graph_indicators</code>-equivalent via wasm calls, <code>evaluate_bar_signals</code>: condition graphs → <code>crosses_above/lt/gt/and</code>, threshold heuristics 35/70, confluence ratio, order quantity defaults <code>params.quantity ?? 10</code>).</li>
+<li><code>engine/controller.rs</code>: <code>ReplayController</code> struct: 4-tick phases, forming candle synthesis for <code>on_bar_change</code>, execution models (strict <code>bar_fill_through</code>, <code>l2</code> adverse impact formula <code>max(2e-4, ((high−low)/close)×0.05) + slippage_pct</code> rounded to paise, default <code>bar_fill</code> at close, <code>none</code> signals-only), fees (<code>commission&gt;0 ? commission : 10</code>, ×2 per round trip), one-open-position constraint, <code>jump_to_bar</code>, <code>instant_run_to_end</code>. Execution state (round trips, position, P&amp;L) lives in <strong>the replay's own store slice</strong>, not the app portfolio store (W7).</li>
+<li>Visible-bars driving: the store replays <code>visible_bars</code> into the chart (mutable prefix + forming bar); markers for engine trips where replay-active; keep the "both tracks simultaneous on Run" behavior from fe only after P6 is accepted — <strong>initially</strong>: Run button = server run only; replay cluster = bars/journal-driven scrub; later merge.</li>
+<li><code>pages/simulator_page.rs</code> adds the <code>signals</code> + <code>portfolio</code>(sandbox-local) dock tabs, replay toolbar (reset / play-pause / step / instant / speed pills / scrubber) as <code>components/simulator/replay_controls.rs</code> with the <code>engine_state</code> memo; confluence panel: bull/bear pill in the header + <code>signals</code> table in the dock.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>Speed maps: <code>speed&gt;=50 ⇒ 8 ticks/frame, &gt;=25 ⇒ 4, else 1</code> — port constants verbatim.</li>
+<li>Forming candle volume: <code>volume × (phase+1)/4</code> — the fractional-volume rule is a visible-behavior nugget, port it.</li>
+<li>Do not let the controller own Leptos signals — plain struct + a <code>RwSignal&lt;u64&gt;</code> "generation" bump the store subscribes to; replicate fe's callbacks as method-call returns the effect writes.</li>
+<li><code>requestAnimationFrame</code> via <code>web_sys::window().requestAnimationFrame</code>; <code>on_cleanup</code> cancels the id — cheap and important.</li>
+<li>Position/<code>ActivePosition</code> shape is fe's; port fields exactly (<code>symbol, exchange, side, quantity, entry_price, current_price, unrealized_pnl, unrealized_return_pct, entry_timestamp</code>).</li>
+</ul>
+<p><strong>Acceptance:</strong> fixture bars replay at all speeds; speed=1 completes ≤ ~2 min on a 6-month 5m series; confluence pill toggles; engine shares bars with chart without extra fetches; <code>instant</code> completes synchronously-ish (needs ~ms-level per-bar eval on 27k bars → perf check §6).</p>
+<hr />
+<p><strong>Goal:</strong> markers on canvas, volume pane, and the remaining chart-bridge hooks deferred to the integration team.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li>Markers API: expose <code>setMarkers</code> through the vendored <code>openalgo-charts</code> bridge (call the widget's <code>createMarkers</code>/<code>setMarkers</code> layers); the bridge extension lives in <code>vendor/openalgo-charts/tantra-bridge.js</code>. Use markers from <code>markers_from_pairing(trips)</code> (see Phase 7) — snap to bar timestamps within <code>marker_tolerance_sec(spec)</code>; glyphs: <code>arrowUp</code> belowBar (buys) / <code>arrowDown</code> aboveBar (sells); <code>dot</code> for open; click-tooltip shows Price/Size/Instrument/trip PnL/exit reason + W5 copy ("Slippage column stays blank").</li>
+<li>Volume pane: if the widget API supports it, add a <code>SeriesOptions</code>-style histogram series; otherwise, add a synthetic "volume indicator" as a vertical bar span using <code>color-mix(in srgb, var(--chart-volume) 18%, transparent)</code> from CSS tokens, rendered in chart space never pixel space (W6).</li>
+<li><code>indicator-calculator.ts</code> is <strong>not</strong> ported wholesale; instead each needed series (SMA/EMA/MACD/Bollinger) is mapped through <code>chart_series.rs</code> registry lookups. The registry map already has SMA/EMA/MACD from the wasm indicators crate; add Bollinger only if the 5‑parameter windowed variance formula is needed and justified; otherwise note "omitted to P9" in the module doc.</li>
+<li>Bridge export script: the chart crate will generate a <code>types.d.ts</code> for the bridge so downstream teams can call <code>chart.setIndicator(id, params)</code> without looking at the JS source each time.</li>
+<li>If the widget cannot host markers, fall back to drawing markers as an SVG overlay in chart space (convert time→x via <code>chart.timeScale()</code>, exposed through the bridge snapshot/convert API), never pixel space.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>Markers always derive from the pairing engine output — never from fe's chart-click position.</li>
+<li>Volume tint respects the <code>--chart-volume</code> CSS var defined in <code>widget-integration.md</code>; never a literal hex.</li>
+<li>Do not <code>await</code> bridge calls inline in render; all via <code>Effect::new</code> + <code>spawn_local</code>.</li>
+<li>If the chart engine cannot expose <code>setMarkers</code>, record that as a P9 blocker in the module doc; the hook is a future gate.</li>
+</ul>
+<p><strong>Acceptance:</strong> markers appear on candle close phase ticks when replay-active; volume band respects skin tokens; series registry maps compile; no hard-coded hex anywhere; the P8/blocker checklist is documented in <code>widget-integration.md</code>.</p>
+<h3 id="phase-8-control-panel-selection-ui-p8-optional-granularity">Phase 8 — Control panel + selection UI (P8 optional granularity)<a class="headerlink" href="#phase-8-control-panel-selection-ui-p8-optional-granularity" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> full controls drawer + selection flow parity.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li><code>sim/selection.rs</code> resolution order: <code>?strategy=</code> query → sessionStorage handoff → first saved/template (from <code>/strategies</code>) → built-in template (define one tiny SMA-cross template JSON in constants). <code>controls_for_graph</code> (timeframe from <code>driving_timeframe</code>, interval→<code>AGGREGATION_UNIT</code> mapping table, <code>params</code>→aliases).</li>
+<li><code>simulation_controls.rs</code>: sections Symbol (select from loaded instrument universe; fe used a modal with hardcoded anchors (W8) — instead use tantra-ui workbench's symbol list if it loads from live <code>/quotes</code>-adjacent APIs, else a simple text field + known-symbols dropdown; no fake anchor table), Benchmark text input, Date Range (preset chips + native date inputs; chip-click sets <code>period:X</code>; manual edits set <code>period: Custom</code>), Timeframe (chips + grouped select), Initial capital / Commission / Slippage <code>NumberField</code>s with live clamp validation, Sandbox size note (replay fixed qty), Fill model select with badge + description.</li>
+<li>The Run bar: Run (disabled when <code>plan.issues</code> non-empty or running); live issue bullets under the button; strategy selector (<code>active workspace (handoff) | global catalog (/strategies) | template</code>) with origin badge.</li>
+<li>Multi-chart: defer (max 3 secondaries grid, shared bar set, <code>resample_bars</code> per pane) — <strong>out of scope for v1 of the port</strong>, listed as future work; saves ~300 lines (fe <code>multi-chart-view.tsx</code>) plus the sync toggle plumbing.</li>
+<li>Drawing rail/canvas: deferred (W6) — listed as future work, needs chart-space coordinates.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>A missing strategy in <code>/strategies</code> ⇒ template with <code>origin: 'template'</code>. Never block the page; every empty state has copy.</li>
+<li>Controls validation runs on every derive (cheap pure fn) — do not memo-cap it in a way that hides edits;</li>
+<li>Instrument universe: tantra-runtime has no list-all-instruments endpoint in the audit; <code>/quotes?symbols=</code> is targeted. So symbol entry is a text input with validation against <code>^[A-Z0-9\\- .]+$\\.NSE</code> style; keep the fe rehearsal of <code>universe_for(controls)</code>.</li>
+</ul>
+<p><strong>Acceptance:</strong> can configure and fire a real run only through this panel (mock path included); selection hydrates from localStorage on reload; the disabled reasons are printed, not silent.</p>
+<hr />
+<h3 id="phase-9-multi-pane-markers-bridge-hooks-p8-owned-by-chart-bridge-team">Phase 9 — Multi-pane / Markers / bridge hooks (P8; owned by chart-bridge team)<a class="headerlink" href="#phase-9-multi-pane-markers-bridge-hooks-p8-owned-by-chart-bridge-team" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> markers on canvas, volume pane, and the remaining chart-bridge hooks deferred to the integration team.</p>
+<p><strong>Work items</strong></p>
+<ol>
+<li>Markers API: expose <code>setMarkers</code> through the vendored <code>openalgo-charts</code> bridge (call the widget's <code>createMarkers</code>/<code>setMarkers</code> layers); the bridge extension lives in <code>vendor/openalgo-charts/tantra-bridge.js</code>. Use markers from <code>markers_from_pairing(trips)</code> (see Phase 7) — snap to bar timestamps within <code>marker_tolerance_sec(spec)</code>; glyphs: <code>arrowUp</code> belowBar (buys) / <code>arrowDown</code> aboveBar (sells); <code>dot</code> for open; click-tooltip shows Price/Size/Instrument/trip PnL/exit reason + W5 copy ("Slippage column stays blank").</li>
+<li>Volume pane: if the widget API supports it, add a <code>SeriesOptions</code>-style histogram series; otherwise, add a synthetic "volume indicator" as a vertical bar span using <code>color-mix(in srgb, var(--chart-volume) 18%, transparent)</code> from CSS tokens, rendered in chart space never pixel space (W6).</li>
+<li><code>indicator-calculator.ts</code> is <strong>not</strong> ported wholesale; instead each needed series (SMA/EMA/MACD/Bollinger) is mapped through <code>chart_series.rs</code> registry lookups. The registry map already has SMA/EMA/MACD from the wasm indicators crate; add Bollinger only if the 5‑parameter windowed variance formula is needed and justified; otherwise note "omitted to P9" in the module doc.</li>
+<li>Bridge export script: the chart crate will generate a <code>types.d.ts</code> for the bridge so downstream teams can call <code>chart.setIndicator(id, params)</code> without looking at the JS source each time.</li>
+<li>If the widget cannot host markers, fall back to drawing markers as an SVG overlay in chart space (convert time→x via <code>chart.timeScale()</code>, exposed through the bridge snapshot/convert API), never pixel space.</li>
+</ol>
+<p><strong>Agent hints</strong></p>
+<ul>
+<li>Markers always derive from the pairing engine output — never from fe's chart-click position.</li>
+<li>Volume tint respects the <code>--chart-volume</code> CSS var defined in <code>widget-integration.md</code>; never a literal hex.</li>
+<li>Do not <code>await</code> bridge calls inline in render; all via <code>Effect::new</code> + <code>spawn_local</code>.</li>
+<li>If the chart engine cannot expose <code>setMarkers</code>, record that as a P9 blocker in the module doc; the hook is a future gate.</li>
+</ul>
+<p><strong>Acceptance:</strong> markers appear on candle close phase ticks when replay-active; volume band respects skin tokens; series registry maps compile; no hard-coded hex anywhere; the P8/blocker checklist is documented in <code>widget-integration.md</code>.</p>
+<h2 id="8-risk-register-with-mitigations">8. Risk Register with Mitigations<a class="headerlink" href="#8-risk-register-with-mitigations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Tier-1 interpreter "violates" ADR 0029 D16 letter</td>
+<td>The design explicitly adopts a <em>provenance model</em> — every Tier-1 number carries a <code>provisional</code> chip rendering as <code>[provisional]</code> in the UI. <code>goal_met</code> <strong>cannot</strong> trigger from Tier-1 numbers; it requires validation-tier server numbers. A doctored ADR-0029 delta is documented in the risk register (R1) and flagged for the ADR owner.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Server can't run structural candidates (<code>no_rust_implementation</code>)</td>
+<td>Registry-first loop — only registry-carried names (<code>sma_crossover|rsi_reversal|buy_and_hold</code> + aliases) advance to Tier-2. All other candidates remain honest <code>promotion: blocked — no_rust_implementation</code> and stay §1-tier only. The loop keeps running; badged <code>promotion</code> chips surface the limitation.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td><code>ValidationBlock</code> server-unattached</td>
+<td><code>tantra-agent-analytics</code> crate (pure Rust, wasm-safe) computes the block client-side from journal return series. The design gates <code>goal_met</code> on <code>ValidationBlock.passed == true</code> <strong>only</strong> when server numbers exist; otherwise the honest footnote renders: <em>"The run payload carried no validation block; gates computed client-side from guest journal series (E4-S6 thresholds)"</em>.</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Browser held the LLM API key → leak</td>
+<td>Ollama is the default (no key leaves the machine). BYO-key options are masked-input fields with explicit warning: <em>"Stored locally, fake-visible never"</em>. A future "local researcher sidecar" is the documented upgrade path if a key never belongs in a browser.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>1000 iterations × LLM cost/burn</td>
+<td>Budget meters (tokens/wall-clock/iterations) with cumulative cost meter. Journal dump on 3-fold provider failure. Offline heuristic provider for zero-cost dev runs. The loop kills/pauses/resumes across reload with state persisted to <code>tantra.studio.research</code> localStorage.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Sweeps grids burst (big cartesian)</td>
+<td>Cap 50 client-side; <code>trials</code> must equal grid length; registry-first honest copy. For non-registry graphs, the studio states the limitation rather than failing silently.</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>REST backtests don't route tantra-risk RiskStage today</td>
+<td>Stated as R7 in copy; the loop never claims executed-refused order metrics as server truth. The <code>refused_orders</code> from the ya-backtest engine only appear as documentation copy.</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Reload mid-loop loses state</td>
+<td>Persist-on-phase-transition (localStorage <code>tantra.studio.research</code>) + resume path (P7 #5). Server <code>run_id</code> persists on journals; reload just re-polls the server run id.</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Node canvas perf in wasm</td>
+<td>One-Memo render pass (no per-node effects). P9 budget gate claims 50 nodes ≤ 16ms input→paint — verified against DES-004 canvas state. Polished budget claims that the DES-004 canvas state was fine after ~50 nodes.</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>tantra-runtime restart loses the compiled-candidate catalog → history breaks</td>
+<td>Content-addressed <code>sha256:</code> ids mean re-compose refreshes; the loop re-compiles before tier-2 (<code>POST /strategies</code> id for <code>goal_met</code> continuity), never trusting in-process names.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="r9-node-canvas-perf-in-wasm">R9: Node canvas perf in wasm<a class="headerlink" href="#r9-node-canvas-perf-in-wasm" title="Permanent link">&para;</a></h2>
+<h2 id="r10-tantra-runtime-restart-loses-the-compiled-candidate-catalog-history-breaks">R10: tantra-runtime restart loses the compiled-candidate catalog → history breaks<a class="headerlink" href="#r10-tantra-runtime-restart-loses-the-compiled-candidate-catalog-history-breaks" title="Permanent link">&para;</a></h2>
+<h2 id="7-definition-of-done">7. Definition of Done<a class="headerlink" href="#7-definition-of-done" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Every module doc names its fe/docs reference and any semantic deviation.</li>
+<li><code>cargo test --workspace</code> + <code>cargo clippy --all-targets -- -D warnings</code> green; <code>make build</code> prod profile works.</li>
+<li>All eight tantrao-ka themes crisp; zero literal hexes.</li>
+<li>Provenance vocabulary enforced everywhere: nothing renders <code>server</code>-looking numbers unless they came from tantra-runtime, or show a <code>provisional</code> chip if they came from Tier-1.</li>
+<li>Propose-never-execute holds end-to-end: no unverified candidate can pipeline into a run; the draft ADR-0029-S5 chip appears on every non-verified proposal path.</li>
+<li>The loop honors <em>every</em> research_loop.md "does NOT do" rule, executable assertions where possible (fail-loud loops over numeric prompting).</li>
+<li>hongbao-kao statistical-validation thresholds (§5.5) are the loop's default goal gates; a user may lower them, with a one-line warning quote in the UI.
+R9: Node canvas perf in wasm</li>
+</ol>
+<hr />
+<p>R10: tantra-runtime restart loses the compiled-candidate catalog → history breaks
+R9: Node canvas perf in wasm
+R10: tantra-runtime restart loses the compiled-candidate catalog → history breaks
+R9: Node canvas perf in wasm
+R10: tantra-runtime restart loses the compiled-candidate catalog → history breaks
+R9: Node canvas perf in wasm
+R10: tantra-runtime restart loses the compiled-candidate catalog → history breaks
+PHASE9EOF
+wc -l tantra-docs/docs/architecture/kao_simulator_port.md</p>
+<h2 id="8-risk-register-with-mitigations_1">8. Risk Register with Mitigations<a class="headerlink" href="#8-risk-register-with-mitigations_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Tier-1 interpreter "violates" ADR 0029 D16 letter</td>
+<td>The design explicitly adopts a <em>provenance model</em> — every Tier-1 number carries a <code>provisional</code> chip rendering as <code>[provisional]</code> in the UI. <code>goal_met</code> <strong>cannot</strong> trigger from Tier-1 numbers; it requires validation-tier server numbers. A doctored ADR-0029 delta is documented in the risk register (R1) and flagged for the ADR owner.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Server can't run structural candidates (<code>no_rust_implementation</code>)</td>
+<td>Registry-first loop — only registry-carried names (<code>sma_crossover|rsi_reversal|buy_and_hold</code> + aliases) advance to Tier-2. All other candidates remain honest <code>promotion: blocked — no_rust_implementation</code> and stay §1-tier only. The loop keeps running; badged <code>promotion</code> chips surface the limitation.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td><code>ValidationBlock</code> server-unattached</td>
+<td><code>tantra-agent-analytics</code> crate (pure Rust, wasm-safe) computes the block client-side from journal return series. The design gates <code>goal_met</code> on <code>ValidationBlock.passed == true</code> <strong>only</strong> when server numbers exist; otherwise the honest footnote renders: <em>"The run payload carried no validation block; gates computed client-side from guest journal series (E4-S6 thresholds)"</em>.</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Browser held the LLM API key → leak</td>
+<td>Ollama is the default (no key leaves the machine). BYO-key options are masked-input fields with explicit warning: <em>"Stored locally, fake-visible never"</em>. A future "local researcher sidecar" is the documented upgrade path if a key never belongs in a browser.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>1000 iterations × LLM cost/burn</td>
+<td>Budget meters (tokens/wall-clock/iterations) with cumulative cost meter. Journal dump on 3-fold provider failure. Offline heuristic provider for zero-cost dev runs. The loop kills/pauses/resumes across reload with state persisted to <code>tantra.studio.research</code> localStorage.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Sweeps grids burst (big cartesian)</td>
+<td>Cap 50 client-side; <code>trials</code> must equal grid length; registry-first honest copy. For non-registry graphs, the studio states the limitation rather than failing silently.</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>REST backtests don't route tantra-risk RiskStage today</td>
+<td>Stated as R7 in copy; the loop never claims executed-refused order metrics as server truth. The <code>refused_orders</code> from the ya-backtest engine only appear as documentation copy.</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Reload mid-loop loses state</td>
+<td>Persist-on-phase-transition (localStorage <code>tantra.studio.research</code>) + resume path (P7 #5). Server <code>run_id</code> persists on journals; reload just re-polls the server run id.</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Node canvas perf in wasm</td>
+<td>One-Memo render pass (no per-node effects). P9 budget gate claims 50 nodes ≤ 16ms input→paint — verified against DES-004 canvas state. Polished budget claims that the DES-004 canvas state was fine after ~50 nodes.</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>tantra-runtime restart loses the compiled-candidate catalog → history breaks</td>
+<td>Content-addressed <code>sha256:</code> ids mean re-compose refreshes; the loop re-compiles before tier-2 (<code>POST /strategies</code> id for <code>goal_met</code> continuity), never trusting in-process names.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-7-research-loop-engine-llm-providers-journal-controller">Phase 7 — Research loop engine (LLM providers, journal, controller)<a class="headerlink" href="#phase-7-research-loop-engine-llm-providers-journal-controller" title="Permanent link">&para;</a></h3>
+<p><strong>Goal:</strong> the heart of this doc. The loop state machine, provider dialing, structured hypothesis parses, the IndexedDB JSONL journal with similarity retrieval, and the honest LLM audit trail.</p>
+<ol>
+<li><code>research/types.rs</code> — all structs of §3 (<code>ResearchGoal</code>, <code>Iteration</code>, <code>LoopState</code> with fe's honest status/phase enums, <code>FailureMode</code> closed enum, <code>deny_unknown_fields</code> on all LLM-input shapes).</li>
+<li><code>research/providers.rs</code> — §3.6 contracts; Ollama (local, zero-risk default); OpenAI/Anthropic (BYO key, CORS warn); Disabled/manual (heuristic fallback). Every provider call surfaces tokens in/out and a per-loop cumulative cost meter (token-truth from the response; if a provider's cost is NULL, cost renders <code>n/a</code> honestly).</li>
+<li><code>research/propose.rs</code> — prompt assembly (<code>journal.unsimilar</code>, failure tally, parent chain, catalogue, constraints, explicit "do not optimize numerics; declare sweepable ranges"); response parsed into <code>Hypothesis</code> with <strong>one retry with the parse error appended</strong>, then a skip (record + count).</li>
+<li><code>research/journal.rs</code> — IndexedDB (<code>tantra.studio.research</code>), append <code>ResearchRecord</code> (the SHA-256 <code>LlmRecord</code> fields honored), export journal JSONL + <code>research_log.md</code> text export; similarity index (bounded, deterministic) for the prompt.</li>
+<li><code>research/engine.rs</code> — the state machine: serial loop (3.2) with <strong>operator controls</strong> (pause, kill-switch = halts after current iteration; never mid-, respecting the doctrine's no-proposal-without-measurement discipline), budget meters (tokens/wall-clock/iterations), <code>goal_met</code> only on validation-tier truth (5.4/5.5), provider failures backoff ×3, 3 consecutive provider errors ⇒ <code>paused</code> with an explanation (loop never spins a provider bill).</li>
+<li>Telemetry tab (fe's, honest this time): per-iteration table <code>(k, hypothesis id, statement, tier1 metrics, tier2 run_id, gates, failure_mode, tokens)</code>; <code>bestIterationIndex</code> selector; goal meter bars; <strong>Monte-Carlo/walk-forward sections only render what the block contains</strong> (fe's fakes are gone).</li>
+</ol>
+<p>[AGENT HINT] All sealing happens in <code>spawn_local_scoped</code> steps; never <code>create_effect</code> the loop's own output signal (Leptos infinite-update trap; DES-005 P4 hint applies).</p>
+<p>[AGENT HINT] The loop must survive reload: persist loop state (current iteration, phase, journal offsets, budget spent) to local storage keyed <code>tantra.studio.research</code> on every phase transition, and offer "Resume" on remount. A reload mid-<code>backtesting</code> just re-polls the server run id (journals last).</p>
+<p>[AGENT HINT] Never call <code>POST /backtests</code> for a candidate that fails <code>graph_issues</code> — that's not "cheap"; it wastes a server slot and might queue up to 64 more; keep gating a pure function.</p>
+<p><strong>Acceptance:</strong> manual-provider mode + fixture graphs run the whole loop end-to-end offline with deterministic sorted failures; a mocked local provider counts tokens per iteration; <code>goal_met</code> interpretation is a pure function over a testable <code>Iteration</code> chain (no DOM). Loop kills/pauses/resumes across reload.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ad660dcc.min.js"></script>
+      
+    
+  </body>
+</html>
