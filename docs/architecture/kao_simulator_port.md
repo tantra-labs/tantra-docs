@@ -6,7 +6,7 @@
 **Status:** Draft for Implementation
 **Version:** 1.0
 **Last updated:** 2026-10-20
-**Target Systems:** `tantra-ui` (Leptos CSR frontend), `tantra-ui-client`, `tantra-ui-api-wasm`, `tantra-runtime` (backend, reference only — no backend work in scope)
+**Target Systems:** `tantra-ui` (Leptos CSR frontend), `tantra-ui-client`, `tantra-ui-wasm`, `tantra-runtime` (backend, reference only — no backend work in scope)
 **Source of Record:** the audited React implementation in `tantra-ui-web/src` (`core/simulator/`, `features/simulator/`)
 **Governing decisions:** supersedes nothing; sibling to HBD-2026-DES-004 (the React simulator plan, P0–P9 complete). Honors ADR 0017 (backtest run lifecycle), ADR 0021 (run events SSE), ADR 0011/0032 (Decimal/minor-unit money), ADR 0029 (strategy graph).
 
@@ -128,7 +128,7 @@ Port into `sim/` as `serde`-free plain Rust; wire types come from crates, not mi
 tantra-ui already has:
 - `components/charts/openalgo_chart.rs` — Rust⇄JS bridge to the **vendored widget** (`vendor/openalgo-charts/tantra-bridge.js`; topbar railed off, drawing rail on, theme from `--chart-*` tokens).
 - `equity_chart.rs` — demo-data area series (to be rewired to real `equity_series`).
-- `tantra-ui-api-wasm::indicators` — real indicator computation from `tantra-market-indicators` (sma/ema/rsi/macd/bollinger/… exist there).
+- `tantra-ui-wasm::indicators` — real indicator computation from `tantra-market-indicators` (sma/ema/rsi/macd/bollinger/… exist there).
 
 Decision: the port uses the **existing bridge** for candles/volume/area and the existing wasm indicators for indicator series, mapped through a ported `chart_series.rs` (`registry_id_for(kind)`, `settings_for`, `describe_kind`, param aliases). The React app's separate low-level `createChart` marker machinery maps to two bridge extensions (both small, both in P6):
 1. `tantra-bridge.js`: a `setMarkers(instanceId, markers)` that calls the widget's marker/series API (whatever the bundle exposes; the React app gestures at `createMarkers`/`setMarkers` layers of the same bundle).
@@ -319,7 +319,7 @@ Each phase is individually shippable and ends with `cargo check -p tantra-ui-app
 **Work items**
 
 1. `sim/engine/mod.rs` config struct + status machine port (`ReplayStatus idle|playing|paused|completed`, speeds `{1,5,10,25,50}`, `interval_ms = max(12, 180/min(speed,20))`, ticks-per-frame map).
-2. Indicators: **do not port `indicator-calculator.ts`** — reuse `tantra-ui-api-wasm::indicators` (already built on `tantra-market-indicators` since it is in the dependency graph). Where a formula diff exists (EMA warm-up semantics, RSI smoothing), match fe's semantics and pin decisions in the module doc.
+2. Indicators: **do not port `indicator-calculator.ts`** — reuse `tantra-ui-wasm::indicators` (already built on `tantra-market-indicators` since it is in the dependency graph). Where a formula diff exists (EMA warm-up semantics, RSI smoothing), match fe's semantics and pin decisions in the module doc.
 3. `engine/evaluator.rs`: port `strategy-evaluator.ts` (`compute_graph_indicators`-equivalent via wasm calls, `evaluate_bar_signals`: condition graphs → `crosses_above/lt/gt/and`, threshold heuristics 35/70, confluence ratio, order quantity defaults `params.quantity ?? 10`).
 4. `engine/controller.rs`: `ReplayController` struct: 4-tick phases, forming candle synthesis for `on_bar_change`, execution models (strict `bar_fill_through`, `l2` adverse impact formula `max(2e-4, ((high−low)/close)×0.05) + slippage_pct` rounded to paise, default `bar_fill` at close, `none` signals-only), fees (`commission>0 ? commission : 10`, ×2 per round trip), one-open-position constraint, `jump_to_bar`, `instant_run_to_end`. Execution state (round trips, position, P&L) lives in **the replay's own store slice**, not the app portfolio store (W7).
 5. Visible-bars driving: the store replays `visible_bars` into the chart (mutable prefix + forming bar); markers for engine trips where replay-active; keep the "both tracks simultaneous on Run" behavior from fe only after P6 is accepted — **initially**: Run button = server run only; replay cluster = bars/journal-driven scrub; later merge.

@@ -1,6 +1,6 @@
 # WASM & High-Performance Indicators Engine
 
-> **[STATUS: IMPLEMENTED]** — `tantra-market-indicators / tantra-ui-api-wasm`. See [Platform Conformance Matrix](../conformance_matrix.md).
+> **[STATUS: IMPLEMENTED]** — `tantra-market-indicators / tantra-ui-wasm`. See [Platform Conformance Matrix](../conformance_matrix.md).
 
 > **Single Mathematical Source of Truth**: The `tantra-api-wasm` and `tantra-market-indicators` crates compile verified Rust mathematical indicators to WebAssembly (WASM) for the Leptos frontend (`tantra-ui`), browser simulators, and AI evaluation loops. Compute is pure, zero-allocation, and byte-for-byte identical across native Rust, Python (`tantra-ffi`), and WASM.
 

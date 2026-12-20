@@ -14,7 +14,7 @@ Tantra supports five deployment modes (see root [Deployment Architecture](https:
 | **Single-Node Compose** | `runtime` (`tantra serve`), `web` (`tantra-ui-web` standalone + BFF), `library-mcp`, `llm`, `docs` | Persistent volumes (`/data`, `/state`), SQLite/Postgres (`TANTRA_DATABASE_URL`) | Dedicated server or staging box |
 | **Multi-Node / Kubernetes** | Stateless API & BFF replicas behind Ingress, Postgres, Object Storage, Singleton Broker-Session Gateway | Postgres + Object Storage + leased session gateway | Multi-tenant or HA deployments |
 | **Exchange-Proximate Node** | Dedicated execution + risk + feed process on local NVMe | Local WAL + risk snapshot with async replication | Latency-sensitive live execution |
-| **Offline Browser / WASM** | Static UI + `tantra-ui-api-wasm` | IndexedDB / OPFS | Client-side indicator & paper studio |
+| **Offline Browser / WASM** | Static UI + `tantra-ui-wasm` | IndexedDB / OPFS | Client-side indicator & paper studio |
 
 ### Phased Rollout Alignment (Plan `0022`)
 

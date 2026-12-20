@@ -6,7 +6,7 @@
 **Status:** Draft for Implementation
 **Version:** 1.0
 **Last updated:** 2026-10-20
-**Target Systems:** `tantra-ui` (Leptos 0.7 CSR — this is a CSR-only design), `tantra-ui-client`, `tantra-ui-api-wasm`, `tantra-runtime` (REST backend, mostly as-is; two small gap fixes proposed but not in scope), `tantra-agent` (patterns consumed; no server work)
+**Target Systems:** `tantra-ui` (Leptos 0.7 CSR — this is a CSR-only design), `tantra-ui-client`, `tantra-ui-wasm`, `tantra-runtime` (REST backend, mostly as-is; two small gap fixes proposed but not in scope), `tantra-agent` (patterns consumed; no server work)
 **Reference Lineage:** noFX / bfx-hf-ui-core (panel architecture, dockable workbench motifs — the lineage tantra-ui's widget library is explicitly modernized from, Apache-2.0 per `packages/ui-core/NOTICE.md`); Jesse (strategy-as-declarative-spec, backtest metrics summary, optimizer loop, journal discipline); tantra-docs doctrine (`book/src/research_loop.md`, three-tier pipeline, statistical validation, backtest-bias guardrails); ADR 0016/0017/0018/0021/0029.
 **Sibling documents:** HBD-2026-DES-004 (React algodesigner plan — the contract source), HBD-2026-DES-005 (tantra-ui simulator port — shares P0 foundations, results surface, and handoff), `tantra-ui/plan.md` §4.2.
 
@@ -81,7 +81,7 @@ idle ─▶ reasoning ─▶ generating ─▶ screening ─▶ backtesting ─�
 
 - `reasoning` — the journal is rendered into the prompt: unsimilar past hypotheses, failure-mode tally (how many of each kind have been observed), parent chain, and the *instruction* to address at least one observed failure mode.
 - `generating` — the LLM emits the `Hypothesis` JSON. Parse failure (reject-unknown-fields, closed `FailureMode`) ⇒ retry once with the error embedded, then skip iteration and count it.
-- `screening` — Tier 1 provisional evaluator (§5.3): indicators via `tantra-ui-api-wasm`, next-open execution, ~seconds in wasm.
+- `screening` — Tier 1 provisional evaluator (§5.3): indicators via `tantra-ui-wasm`, next-open execution, ~seconds in wasm.
 - `backtesting` — Tier 2 canonical: `POST /backtests` (server), only when the candidate can actually execute server-side (§5.4), with seed = `loop_seed + iteration` (journals byte-identical per manifest; honest reproducibility).
 - `validating` — Tier 3 gates: `ValidationBlock`-shaped checks (§5.5) + the goal evaluation (§3.4).
 - `reflecting` — failure-mode classification and journal append; the only state the LLM sees next turn.
@@ -181,7 +181,7 @@ crates/tantra-ui-app/src/studio/
   components/…               goal sliders, iteration table, telemetry tabs, journal drawer
 ```
 
-Plus `tantra-ui-client` methods (DES-005 P0 keeps `get_strategies/post_strategies/post_strategies_verify`; this doc adds `post_sweeps/get_sweeps_by_id`) and an **honest `tantra-ui-api-wasm` addition**: `research.rs` — tier-1 interpreter + similarity index + FNV hash (pure, golden-testable, mirrors the existing `replay.rs`/`screener.rs` pattern in that crate).
+Plus `tantra-ui-client` methods (DES-005 P0 keeps `get_strategies/post_strategies/post_strategies_verify`; this doc adds `post_sweeps/get_sweeps_by_id`) and an **honest `tantra-ui-wasm` addition**: `research.rs` — tier-1 interpreter + similarity index + FNV hash (pure, golden-testable, mirrors the existing `replay.rs`/`screener.rs` pattern in that crate).
 
 ### 5.2 Node catalogue — the NSE whitelist
 
@@ -194,7 +194,7 @@ NSE authoring constraints encoded at the palette/validation layer (not as folklo
 **Decision D4 (doctrine-letter exception — see §8 risk R1).** Porting research_loop.md's tiering: tier 1 is canonical in the docs but unreachable on this server for structural candidates. The studio therefore runs tier-1 **client-side**, and the design's rule is *provenance, not prohibition*:
 
 1. Fetch bars for the candidate's `universe.explicit[0]` via `GET /bars` (falls back to DES-005's labelled `preview` bars — never presented as history).
-2. Compute indicator node outputs via `tantra-ui-api-wasm::indicators` (same wasm path the chart uses).
+2. Compute indicator node outputs via `tantra-ui-wasm::indicators` (same wasm path the chart uses).
 3. Interpret the graph: condition/logic/sizing/risk/order per port semantics, **fills at next bar open (ADR 0016 `NextOpenExecution`), sells before buys, T+1-aware**, cost via a port of `IndianCostModel` constants (STT/classic charges, slippage bps from goal config).
 4. Metrics = the fixed 5 (`trades/net_pnl/sharpe/max_drawdown/total_return`) + `win_rate/profit_factor/expected_edge_bps` computed client-side.
 5. Every surfaced number is stamped `provisional — non-authoritative` (a rendered chip on every card; impossible to colour it as server `reported`); **`goal_met` can only trigger from validation-tier/server numbers** (§3.4). The provenance vocabulary from DES-005 (`reported|derived|provisional|n/a`) is shared so consumers can't mislabel.
@@ -381,7 +381,7 @@ Each phase ends with named verification commands; [AGENT HINT] bullets are unche
 
 **Goal:** the provisional screening path is real, honest, and parities where it can.
 
-1. `research/eval/tier1.rs` — the §5.3 interpreter inside `tantra-ui-api-wasm` (bars fetch is `tantra-ui-app`'s job; interpreter is pure): indicators → graph → next-open-fill trades → the 8 metrics; every return value echoes `source: provisional`.
+1. `research/eval/tier1.rs` — the §5.3 interpreter inside `tantra-ui-wasm` (bars fetch is `tantra-ui-app`'s job; interpreter is pure): indicators → graph → next-open-fill trades → the 8 metrics; every return value echoes `source: provisional`.
 2. `parity.rs` — for `sma_crossover` (registry-carried), drive **both** tier-1 and a real server backtest on the same `(seed, dataset)` and compare (equity/approx-on-metrics tolerance, documented over a fixed window); the parity report is *a fixture test* in ` tantra-ui/schema/conformance/studio/t1_t2_parity.json`. The purpose: catch tier-1 drift when either side changes (e.g., DES-005 P0 lands server fixes); the harness runs by hand against a server, not in CI that must pass offline.
 3. `research/eval/envelope.rs` — the runtime-risk **preview** (fe's `RuntimeRiskEnvelope` mock, minus the theatre): honest constants (`max_risk_per_trade_pct`, kill-switch drawdown), computed from tantra-risk's published limits as **preview copy only** — a "would refuse" chip (server truth, listed in §8 R7).
 
