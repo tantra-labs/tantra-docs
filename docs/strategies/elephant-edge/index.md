@@ -4,18 +4,15 @@
 > option open-interest walls, dealer-gamma regime, max pain, Order Blocks — traded against
 > the Elephant two-support / two-resistance percentile zones on NSE index products.
 
-!!! warning "Implementation status"
-    The **EE+ strategy engine is planned, not shipped.** This guide documents the
-    *designed* behavior of the strategy (strategy spec: `tantra-strategies` plan 0001;
-    master plan: `docs/plans/0005`), grounded in the research basis
-    `docs/research/elephant-edge-strategy.md` (workspace root). What **is** shipped and
-    tested is the SDK surface behind it — `LevelMap`, `Level`, `OptionsSnapshot`,
-    `StrategySignal`, `StopProtection`, `StopUpdate` and friends in
-    `tantra_strategies/sdk/levels.py` and `tantra_strategies/sdk/stop_protection.py`
-    (gap 0006, closed 2026-11-14). The **Strategy Studio** (`tantra-ui` plan 0006) and the
-    **`level_map` / `oi_walls` chat tools** (`tantra-agent` plan 0011) are also planned.
-    Every code sample in this guide uses only the shipped SDK models; the strategy engine
-    itself is described in design/future tense.
+!!! info "Implementation status (Updated 2026-12-24)"
+    The **Elephant Edge (EE+ v4 Footprint & 1m-Club)** strategy engine, SDK primitives,
+    causal past option-chain integration, `/api/v2/studies/strategy-loop/*` evaluation &
+    parameter sweep pipeline, and the **Strategy Builder** web workbench (`tantra-ui-web`)
+    are **shipped & tested**. In addition, the modular **EE-Club-v2.0** reconstruction
+    (`tantra_strategies/ee_club_v2`: M1–M8 modules + walk-forward harness + Pine Script v5)
+    is shipped in `tantra-strategies`. When an instrument lacks an option chain (cash
+    equities, ETFs, forex, commodities), evaluation degrades honestly to price-action and
+    theoretical hedge synthesis.
 
 ## The idea in one paragraph
 
@@ -43,12 +40,12 @@ is squared off at the end-of-window exit.
 
 | Layer | Status | Reference |
 | :--- | :--- | :--- |
-| SDK primitives (`Level`, `LevelMap`, `OptionsSnapshot`, `StrategySignal`, `PositionIntent`, `StopProtection`, `StopUpdate`, ...) | **Shipped & tested** (gap 0006 closed 2026-11-14) | `tantra_strategies/sdk/levels.py`, `tantra_strategies/sdk/stop_protection.py` |
-| Strategy context & stop helpers (`StrategyContext.level_map()`, `Strategy.stop_loss()`, `on_stop_update`) | **Shipped & tested** | gap 0006 |
-| EE+ strategy engine (level scoring, signals, sizing, square-off) | **Planned** | `tantra-strategies` plan 0001 |
-| Strategy Studio | **Planned** | `tantra-ui` plan 0006 |
-| `level_map` / `oi_walls` chat tools | **Planned** | `tantra-agent` plan 0011 |
-| Research basis | Workspace root | `docs/research/elephant-edge-strategy.md` |
+| SDK primitives (`Level`, `LevelMap`, `OptionsSnapshot`, `ElephantFootprintExtractor`, `ElephantClub1mExtractor`, `StopPlan`, ...) | **Shipped & tested** | `tantra_strategies/sdk/` & `tantra-market-compute/.../pipeline/` |
+| Strategy context & causal option history (`SimulatedContext.seed_options_history`, `DatedOptionChainSnapshot`) | **Shipped & tested** | `tantra_strategies/sdk/context.py`, `pipeline/` |
+| EE+ strategy engine (`ElephantEdgeStrategy` v4 Footprint/1m-Club + `ee_club_v2` M1–M8 & Pine v5) | **Shipped & tested** | `tantra_strategies/strategies/elephant_edge.py`, `tantra_strategies/ee_club_v2/` |
+| Strategy Builder & Overlay workbench | **Shipped & tested** | `tantra-ui-web` (`StrategyBuilderPanel.tsx`, `elephant-edge-overlay.ts`) |
+| Strategy Loop REST API & agent MCP tools (`strategy_loop_eval`, `strategy_loop_sweep`, `strategy_hedge_recommend`) | **Shipped & tested** | `tantra-runtime-server`, `tantra-agent-mcp` |
+| Research basis & empirical ablations | Workspace root | `docs/research/elephant-edge-strategy.md` (§1–§11) |
 | Master plan | — | `docs/plans/0005` |
 
 ## Related guides

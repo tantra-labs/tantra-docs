@@ -1,14 +1,16 @@
 # EE+ Strategy Studio & Chat Tools
 
-!!! warning "Implementation status"
-    The **EE+ Strategy Studio and chat tools are planned, not shipped.** The Studio is
-    `tantra-ui` plan 0006 and the `level_map` / `oi_walls` chat tools are `tantra-agent`
-    plan 0011 (master plan: `docs/plans/0005`; strategy spec: `tantra-strategies` plan 0001;
-    research basis `docs/research/elephant-edge-strategy.md`, workspace root). Everything
-    on this page describes the **planned** product in design/future tense. What is real
-    today is the SDK surface it will render — `LevelMap`, `StrategySignal`,
-    `StopUpdate`, `PositionIntent` (see [The Level Map](level-map.md) and
-    [Signals](signals.md)) — plus the honest degradation paths below.
+!!! info "Implementation status (Updated 2026-12-24)"
+    The **Strategy Builder** (`tantra-ui-web/src/components/organisms/StrategyBuilderPanel.tsx`)
+    and **OverlayScene Chart Workbench** (`computeElephantFootprintOverlay` + `computeElephantEdgeOverlay`
+    in `elephant-edge-overlay.ts`) are **shipped & tested**. Strategy Builder exposes one
+    unified **`Elephant Edge (v4 Footprint / Club 1m)`** configuration with selectable
+    `zone_model` (`elephant_edge_v4`, `elephant_club_pdhl`, `elephant_club_ore`,
+    `elephant_club_percentile`, `elephant_edge_v3_zones`), `1m/5m/15m/1h/1d` timeframes,
+    `enable_plus_two_breakouts`, `trend_adx_min`, `min_opposing_rr`, and `use_option_chain`
+    (with an honest fallback banner on non-F&O instruments without option chains), plus
+    `Stop Px` and `Target Px` columns in simulated trade tables. Live broker routing remains
+    gated until broker execution adapters connect.
 
 ## What the Studio will be
 

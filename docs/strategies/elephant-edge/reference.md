@@ -1,17 +1,11 @@
 # Elephant Edge (EE+): Reference & Worked Example
 
-!!! warning "Implementation status"
-    The **EE+ strategy engine is planned, not shipped.** This guide documents the
-    *designed* behavior of the strategy (strategy spec: `tantra-strategies` plan 0001;
-    master plan: `docs/plans/0005`), grounded in the research basis
-    `docs/research/elephant-edge-strategy.md` (workspace root). What **is** shipped and
-    tested is the SDK surface behind it — `LevelMap`, `Level`, `OptionsSnapshot`,
-    `StrategySignal`, `StopProtection`, `StopUpdate` and friends in
-    `tantra_strategies/sdk/levels.py` and `tantra_strategies/sdk/stop_protection.py`
-    (gap 0006, closed 2026-11-14). The **Strategy Studio** (`tantra-ui` plan 0006) and the
-    **`level_map` / `oi_walls` chat tools** (`tantra-agent` plan 0011) are also planned.
-    Every code sample in this guide uses only the shipped SDK models; the strategy engine
-    itself is described in design/future tense.
+!!! info "Implementation status (Updated 2026-12-24)"
+    Both the v4 `ElephantEdgeStrategy` (`tantra_strategies/strategies/elephant_edge.py`) and the
+    8-module **EE-Club-v2.0** reconstruction (`tantra_strategies/ee_club_v2/`, including
+    `ee_club_v2.pine`) are **shipped & tested**. See [Strategy Builder & Loop](strategy-loop.md)
+    for Strategy Builder UI & REST evaluation parameters, and `docs/research/elephant-edge-strategy.md`
+    (§9–§11) for empirical NSE F&O ablation results.
 
 ## Parameter reference (design)
 

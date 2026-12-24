@@ -23,7 +23,11 @@ engine are unavailable the tool returns an explicit *unavailable* error rather t
 Requests are validated twice: the agent rejects unknown fields and out-of-range grids, and the runtime's
 own request types (`deny_unknown_fields`) remain the authority. Required fields for an evaluation are
 `strategy_id`, `instrument_id`, `asset_class` (`index`, `fno_stock`, `etf`, `equity`, `forex`,
-`commodity`), `start_date` and `end_date`.
+`commodity`), `start_date` and `end_date`. Optional EE v4 / 1m-Club fields include `timeframe`
+(`1m`, `5m`, `15m`, `1h`, `1d`), `enable_plus_two_breakouts`, `trend_adx_min` (`0..=60`),
+`min_opposing_rr` (`0..=10`), and `use_option_chain` (default `true`; when `true` on instruments
+without historical intraday chains, `load_historical_chain_snapshots` gracefully returns an empty
+history and falls back cleanly to price-action zones and `theoretical_model` hedges).
 
 ## Graphical layers (OverlayScene)
 
