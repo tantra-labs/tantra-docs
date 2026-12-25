@@ -4511,19 +4511,13 @@
 
 
 <h1 id="elephant-edge-ee-reference-worked-example">Elephant Edge (EE+): Reference &amp; Worked Example<a class="headerlink" href="#elephant-edge-ee-reference-worked-example" title="Permanent link">&para;</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Implementation status</p>
-<p>The <strong>EE+ strategy engine is planned, not shipped.</strong> This guide documents the
-<em>designed</em> behavior of the strategy (strategy spec: <code>tantra-strategies</code> plan 0001;
-master plan: <code>docs/plans/0005</code>), grounded in the research basis
-<code>docs/research/elephant-edge-strategy.md</code> (workspace root). What <strong>is</strong> shipped and
-tested is the SDK surface behind it — <code>LevelMap</code>, <code>Level</code>, <code>OptionsSnapshot</code>,
-<code>StrategySignal</code>, <code>StopProtection</code>, <code>StopUpdate</code> and friends in
-<code>tantra_strategies/sdk/levels.py</code> and <code>tantra_strategies/sdk/stop_protection.py</code>
-(gap 0006, closed 2026-11-14). The <strong>Strategy Studio</strong> (<code>tantra-ui</code> plan 0006) and the
-<strong><code>level_map</code> / <code>oi_walls</code> chat tools</strong> (<code>tantra-agent</code> plan 0011) are also planned.
-Every code sample in this guide uses only the shipped SDK models; the strategy engine
-itself is described in design/future tense.</p>
+<div class="admonition info">
+<p class="admonition-title">Implementation status (Updated 2026-12-24)</p>
+<p>Both the v4 <code>ElephantEdgeStrategy</code> (<code>tantra_strategies/strategies/elephant_edge.py</code>) and the
+8-module <strong>EE-Club-v2.0</strong> reconstruction (<code>tantra_strategies/ee_club_v2/</code>, including
+<code>ee_club_v2.pine</code>) are <strong>shipped &amp; tested</strong>. See <a href="../strategy-loop/">Strategy Builder &amp; Loop</a>
+for Strategy Builder UI &amp; REST evaluation parameters, and <code>docs/research/elephant-edge-strategy.md</code>
+(§9–§11) for empirical NSE F&amp;O ablation results.</p>
 </div>
 <h2 id="parameter-reference-design">Parameter reference (design)<a class="headerlink" href="#parameter-reference-design" title="Permanent link">&para;</a></h2>
 <table>

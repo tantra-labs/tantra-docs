@@ -4555,7 +4555,11 @@ engine are unavailable the tool returns an explicit <em>unavailable</em> error r
 <p>Requests are validated twice: the agent rejects unknown fields and out-of-range grids, and the runtime's
 own request types (<code>deny_unknown_fields</code>) remain the authority. Required fields for an evaluation are
 <code>strategy_id</code>, <code>instrument_id</code>, <code>asset_class</code> (<code>index</code>, <code>fno_stock</code>, <code>etf</code>, <code>equity</code>, <code>forex</code>,
-<code>commodity</code>), <code>start_date</code> and <code>end_date</code>.</p>
+<code>commodity</code>), <code>start_date</code> and <code>end_date</code>. Optional EE v4 / 1m-Club fields include <code>timeframe</code>
+(<code>1m</code>, <code>5m</code>, <code>15m</code>, <code>1h</code>, <code>1d</code>), <code>enable_plus_two_breakouts</code>, <code>trend_adx_min</code> (<code>0..=60</code>),
+<code>min_opposing_rr</code> (<code>0..=10</code>), and <code>use_option_chain</code> (default <code>true</code>; when <code>true</code> on instruments
+without historical intraday chains, <code>load_historical_chain_snapshots</code> gracefully returns an empty
+history and falls back cleanly to price-action zones and <code>theoretical_model</code> hedges).</p>
 <h2 id="graphical-layers-overlayscene">Graphical layers (OverlayScene)<a class="headerlink" href="#graphical-layers-overlayscene" title="Permanent link">&para;</a></h2>
 <p>A scene has six layer groups, each toggleable independently:</p>
 <ul>

@@ -4583,16 +4583,18 @@
 
 
 <h1 id="ee-strategy-studio-chat-tools">EE+ Strategy Studio &amp; Chat Tools<a class="headerlink" href="#ee-strategy-studio-chat-tools" title="Permanent link">&para;</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Implementation status</p>
-<p>The <strong>EE+ Strategy Studio and chat tools are planned, not shipped.</strong> The Studio is
-<code>tantra-ui</code> plan 0006 and the <code>level_map</code> / <code>oi_walls</code> chat tools are <code>tantra-agent</code>
-plan 0011 (master plan: <code>docs/plans/0005</code>; strategy spec: <code>tantra-strategies</code> plan 0001;
-research basis <code>docs/research/elephant-edge-strategy.md</code>, workspace root). Everything
-on this page describes the <strong>planned</strong> product in design/future tense. What is real
-today is the SDK surface it will render — <code>LevelMap</code>, <code>StrategySignal</code>,
-<code>StopUpdate</code>, <code>PositionIntent</code> (see <a href="../level-map/">The Level Map</a> and
-<a href="../signals/">Signals</a>) — plus the honest degradation paths below.</p>
+<div class="admonition info">
+<p class="admonition-title">Implementation status (Updated 2026-12-24)</p>
+<p>The <strong>Strategy Builder</strong> (<code>tantra-ui-web/src/components/organisms/StrategyBuilderPanel.tsx</code>)
+and <strong>OverlayScene Chart Workbench</strong> (<code>computeElephantFootprintOverlay</code> + <code>computeElephantEdgeOverlay</code>
+in <code>elephant-edge-overlay.ts</code>) are <strong>shipped &amp; tested</strong>. Strategy Builder exposes one
+unified <strong><code>Elephant Edge (v4 Footprint / Club 1m)</code></strong> configuration with selectable
+<code>zone_model</code> (<code>elephant_edge_v4</code>, <code>elephant_club_pdhl</code>, <code>elephant_club_ore</code>,
+<code>elephant_club_percentile</code>, <code>elephant_edge_v3_zones</code>), <code>1m/5m/15m/1h/1d</code> timeframes,
+<code>enable_plus_two_breakouts</code>, <code>trend_adx_min</code>, <code>min_opposing_rr</code>, and <code>use_option_chain</code>
+(with an honest fallback banner on non-F&amp;O instruments without option chains), plus
+<code>Stop Px</code> and <code>Target Px</code> columns in simulated trade tables. Live broker routing remains
+gated until broker execution adapters connect.</p>
 </div>
 <h2 id="what-the-studio-will-be">What the Studio will be<a class="headerlink" href="#what-the-studio-will-be" title="Permanent link">&para;</a></h2>
 <p>The EE+ Strategy Studio is a planned web workbench (Leptos/WASM, <code>tantra-ui</code> plan 0006)

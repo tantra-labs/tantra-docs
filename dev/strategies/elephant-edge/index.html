@@ -4440,19 +4440,16 @@
 option open-interest walls, dealer-gamma regime, max pain, Order Blocks — traded against
 the Elephant two-support / two-resistance percentile zones on NSE index products.</p>
 </blockquote>
-<div class="admonition warning">
-<p class="admonition-title">Implementation status</p>
-<p>The <strong>EE+ strategy engine is planned, not shipped.</strong> This guide documents the
-<em>designed</em> behavior of the strategy (strategy spec: <code>tantra-strategies</code> plan 0001;
-master plan: <code>docs/plans/0005</code>), grounded in the research basis
-<code>docs/research/elephant-edge-strategy.md</code> (workspace root). What <strong>is</strong> shipped and
-tested is the SDK surface behind it — <code>LevelMap</code>, <code>Level</code>, <code>OptionsSnapshot</code>,
-<code>StrategySignal</code>, <code>StopProtection</code>, <code>StopUpdate</code> and friends in
-<code>tantra_strategies/sdk/levels.py</code> and <code>tantra_strategies/sdk/stop_protection.py</code>
-(gap 0006, closed 2026-11-14). The <strong>Strategy Studio</strong> (<code>tantra-ui</code> plan 0006) and the
-<strong><code>level_map</code> / <code>oi_walls</code> chat tools</strong> (<code>tantra-agent</code> plan 0011) are also planned.
-Every code sample in this guide uses only the shipped SDK models; the strategy engine
-itself is described in design/future tense.</p>
+<div class="admonition info">
+<p class="admonition-title">Implementation status (Updated 2026-12-24)</p>
+<p>The <strong>Elephant Edge (EE+ v4 Footprint &amp; 1m-Club)</strong> strategy engine, SDK primitives,
+causal past option-chain integration, <code>/api/v2/studies/strategy-loop/*</code> evaluation &amp;
+parameter sweep pipeline, and the <strong>Strategy Builder</strong> web workbench (<code>tantra-ui-web</code>)
+are <strong>shipped &amp; tested</strong>. In addition, the modular <strong>EE-Club-v2.0</strong> reconstruction
+(<code>tantra_strategies/ee_club_v2</code>: M1–M8 modules + walk-forward harness + Pine Script v5)
+is shipped in <code>tantra-strategies</code>. When an instrument lacks an option chain (cash
+equities, ETFs, forex, commodities), evaluation degrades honestly to price-action and
+theoretical hedge synthesis.</p>
 </div>
 <h2 id="the-idea-in-one-paragraph">The idea in one paragraph<a class="headerlink" href="#the-idea-in-one-paragraph" title="Permanent link">&para;</a></h2>
 <p>Market makers and institutions leave footprints: where open interest walls up, where
@@ -4512,34 +4509,34 @@ is squared off at the end-of-window exit.</p>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">SDK primitives (<code>Level</code>, <code>LevelMap</code>, <code>OptionsSnapshot</code>, <code>StrategySignal</code>, <code>PositionIntent</code>, <code>StopProtection</code>, <code>StopUpdate</code>, ...)</td>
-<td style="text-align: left;"><strong>Shipped &amp; tested</strong> (gap 0006 closed 2026-11-14)</td>
-<td style="text-align: left;"><code>tantra_strategies/sdk/levels.py</code>, <code>tantra_strategies/sdk/stop_protection.py</code></td>
-</tr>
-<tr>
-<td style="text-align: left;">Strategy context &amp; stop helpers (<code>StrategyContext.level_map()</code>, <code>Strategy.stop_loss()</code>, <code>on_stop_update</code>)</td>
+<td style="text-align: left;">SDK primitives (<code>Level</code>, <code>LevelMap</code>, <code>OptionsSnapshot</code>, <code>ElephantFootprintExtractor</code>, <code>ElephantClub1mExtractor</code>, <code>StopPlan</code>, ...)</td>
 <td style="text-align: left;"><strong>Shipped &amp; tested</strong></td>
-<td style="text-align: left;">gap 0006</td>
+<td style="text-align: left;"><code>tantra_strategies/sdk/</code> &amp; <code>tantra-market-compute/.../pipeline/</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">EE+ strategy engine (level scoring, signals, sizing, square-off)</td>
-<td style="text-align: left;"><strong>Planned</strong></td>
-<td style="text-align: left;"><code>tantra-strategies</code> plan 0001</td>
+<td style="text-align: left;">Strategy context &amp; causal option history (<code>SimulatedContext.seed_options_history</code>, <code>DatedOptionChainSnapshot</code>)</td>
+<td style="text-align: left;"><strong>Shipped &amp; tested</strong></td>
+<td style="text-align: left;"><code>tantra_strategies/sdk/context.py</code>, <code>pipeline/</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">Strategy Studio</td>
-<td style="text-align: left;"><strong>Planned</strong></td>
-<td style="text-align: left;"><code>tantra-ui</code> plan 0006</td>
+<td style="text-align: left;">EE+ strategy engine (<code>ElephantEdgeStrategy</code> v4 Footprint/1m-Club + <code>ee_club_v2</code> M1–M8 &amp; Pine v5)</td>
+<td style="text-align: left;"><strong>Shipped &amp; tested</strong></td>
+<td style="text-align: left;"><code>tantra_strategies/strategies/elephant_edge.py</code>, <code>tantra_strategies/ee_club_v2/</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>level_map</code> / <code>oi_walls</code> chat tools</td>
-<td style="text-align: left;"><strong>Planned</strong></td>
-<td style="text-align: left;"><code>tantra-agent</code> plan 0011</td>
+<td style="text-align: left;">Strategy Builder &amp; Overlay workbench</td>
+<td style="text-align: left;"><strong>Shipped &amp; tested</strong></td>
+<td style="text-align: left;"><code>tantra-ui-web</code> (<code>StrategyBuilderPanel.tsx</code>, <code>elephant-edge-overlay.ts</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Research basis</td>
+<td style="text-align: left;">Strategy Loop REST API &amp; agent MCP tools (<code>strategy_loop_eval</code>, <code>strategy_loop_sweep</code>, <code>strategy_hedge_recommend</code>)</td>
+<td style="text-align: left;"><strong>Shipped &amp; tested</strong></td>
+<td style="text-align: left;"><code>tantra-runtime-server</code>, <code>tantra-agent-mcp</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Research basis &amp; empirical ablations</td>
 <td style="text-align: left;">Workspace root</td>
-<td style="text-align: left;"><code>docs/research/elephant-edge-strategy.md</code></td>
+<td style="text-align: left;"><code>docs/research/elephant-edge-strategy.md</code> (§1–§11)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Master plan</td>
