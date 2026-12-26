@@ -24,6 +24,12 @@
 | `POST` | `/approvals/{id}/approve` | admin | POST /approvals/{id}/approve | — | JSON (≤ 1024 KiB) | JSON |
 | `POST` | `/approvals/{id}/reject` | admin | POST /approvals/{id}/reject | — | JSON (≤ 1024 KiB) | JSON |
 
+## bars
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `POST` | `/bars/download` | research | POST /bars/download | — | JSON (≤ 4 KiB) | JSON |
+
 ## block-deals
 
 | Method | Path | Scope | Summary | Query | Request | Response |
@@ -87,9 +93,11 @@ Market data endpoints (instruments, quotes, bars, depth)
 | `POST` | `/bars` | trade | Ingest tick/bar data | — | JSON (≤ 16384 KiB) | JSON |
 | `GET` | `/bars/{id}` | read | Historical bars for an instrument | `from`?, `to`?, `timeframe`? | — | JSON |
 | `GET` | `/depth/{id}` | read | Order book depth for an instrument | — | — | JSON |
+| `GET` | `/futures/buildup-cycle` | read | Continuous futures 4-phase buildup, basis/carry and the LB-SB cycle regime | `symbol`, `from`?, `to`?, `sessions`? | — | `ResponseEnvelope_for_FuturesBuildupCycleResponse` |
 | `GET` | `/instruments` | read | List or fuzzy-search instruments | `exchange`?, `symbol`?, `q`?, `limit`? | — | array of `InstrumentId` |
 | `GET` | `/instruments/{id}` | read | Fetch a single instrument reference | — | — | JSON |
 | `GET` | `/options/chain` | read | Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain | `symbol`, `expiry`?, `as_of`? | — | `ResponseEnvelope_for_OptionsChainResponse` |
+| `GET` | `/options/oi-timeseries` | read | Intraday PE-CE OI, PCR, ATM straddle decay and Smart OI zones (expired-expiry replay) | `symbol`, `expiry`?, `as_of`?, `limit`? | — | `ResponseEnvelope_for_OptionsOiTimeseriesResponse` |
 | `GET` | `/quotes` | read | Get latest quotes | — | — | JSON |
 
 ## market-reference
@@ -153,6 +161,7 @@ Portfolio endpoints (holdings, accounts, trades)
 | `DELETE` | `/portfolios/{id}` | any token | DELETE /portfolios/{id} | — | — | JSON |
 | `GET` | `/portfolios/{id}/document` | read | GET /portfolios/{id}/document | — | — | JSON |
 | `POST` | `/portfolios/{id}/impact` | read | POST /portfolios/{id}/impact | — | JSON (≤ 1024 KiB) | JSON |
+| `POST` | `/portfolios/{id}/rebalance` | read | Read-only dry-run rebalance preview; places no orders and changes no state | — | `PortfolioRebalanceRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PortfolioRebalanceResponse` |
 | `GET` | `/portfolios/{id}/risk` | read | GET /portfolios/{id}/risk | — | — | JSON |
 
 ## profile
@@ -216,7 +225,7 @@ AST-filtered stock screening
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/screener/scans` | read | GET /screener/scans | — | — | JSON |
+| `GET` | `/screener/scans` | read | Scan a universe with structured filters; paged by limit and next_cursor | `filters`?, `universe`?, `tf`?, `as_of`?, `limit`?, `cursor`? | — | `ResponseEnvelope_for_ScreenerResponse` |
 
 ## strategies
 
@@ -268,10 +277,11 @@ Trading endpoints (orders, positions)
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/orders` | trade | List orders | — | — | JSON |
 | `POST` | `/orders` | trade | Place a new order | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/orders/events` | trade | Caller-scoped order row changes after a cursor (live gateway drain) | `after`?, `limit`? | — | JSON |
 | `GET` | `/orders/{id}/fills` | read | Fills for one order | — | — | JSON |
 | `POST` | `/positions/close` | trade | Close all open positions | — | JSON (≤ 1024 KiB) | JSON |
-| `GET` | `/trading-state` | admin | Read the operator trading state | — | — | JSON |
-| `PUT` | `/trading-state` | admin | Transition the operator trading state | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/trading-state` | admin | Read the operator trading state | — | — | `ResponseEnvelope_for_TradingStateResponse` |
+| `PUT` | `/trading-state` | admin | Transition the operator trading state | — | `TradingStateRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_TradingStateChange` |
 
 ## ws
 

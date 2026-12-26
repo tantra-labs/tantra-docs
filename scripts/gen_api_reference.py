@@ -2,7 +2,7 @@
 """Generate ``docs/api/api-reference.md`` from the runtime's OpenAPI document.
 
 The canonical source of truth is
-``tantra-runtime/crates/tantra-runtime-api-rest/schema/openapi.v2.json``
+``tantra-runtime/crates/tantra-runtime-server/schema/openapi.v2.json``
 (root design 0006 principle 5: docs are generated from ``openapi.v2.json``, never hand-listed).
 A synced copy lives at ``docs/api/openapi.v2.json`` so standalone ``tantra-docs``
 CI can verify provenance and serve interactive OpenAPI docs without a full
@@ -25,7 +25,7 @@ UPSTREAM_SPEC = (
     DOCS_ROOT.parent
     / "tantra-runtime"
     / "crates"
-    / "tantra-runtime-api-rest"
+    / "tantra-runtime-server"
     / "schema"
     / "openapi.v2.json"
 )
