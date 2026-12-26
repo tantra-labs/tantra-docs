@@ -4210,6 +4210,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      bars
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#block-deals" class="md-nav__link">
     <span class="md-ellipsis">
       block-deals
@@ -4680,6 +4689,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      bars
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#block-deals" class="md-nav__link">
     <span class="md-ellipsis">
       block-deals
@@ -5018,6 +5036,31 @@
 </tr>
 </tbody>
 </table>
+<h2 id="bars">bars<a class="headerlink" href="#bars" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/bars/download</code></td>
+<td>research</td>
+<td>POST /bars/download</td>
+<td>—</td>
+<td>JSON (≤ 4 KiB)</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
 <h2 id="block-deals">block-deals<a class="headerlink" href="#block-deals" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5340,6 +5383,15 @@
 </tr>
 <tr>
 <td><code>GET</code></td>
+<td><code>/futures/buildup-cycle</code></td>
+<td>read</td>
+<td>Continuous futures 4-phase buildup, basis/carry and the LB-SB cycle regime</td>
+<td><code>symbol</code>, <code>from</code>?, <code>to</code>?, <code>sessions</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_FuturesBuildupCycleResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
 <td><code>/instruments</code></td>
 <td>read</td>
 <td>List or fuzzy-search instruments</td>
@@ -5364,6 +5416,15 @@
 <td><code>symbol</code>, <code>expiry</code>?, <code>as_of</code>?</td>
 <td>—</td>
 <td><code>ResponseEnvelope_for_OptionsChainResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/options/oi-timeseries</code></td>
+<td>read</td>
+<td>Intraday PE-CE OI, PCR, ATM straddle decay and Smart OI zones (expired-expiry replay)</td>
+<td><code>symbol</code>, <code>expiry</code>?, <code>as_of</code>?, <code>limit</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_OptionsOiTimeseriesResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5677,6 +5738,15 @@
 <td>—</td>
 <td>JSON (≤ 1024 KiB)</td>
 <td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/portfolios/{id}/rebalance</code></td>
+<td>read</td>
+<td>Read-only dry-run rebalance preview; places no orders and changes no state</td>
+<td>—</td>
+<td><code>PortfolioRebalanceRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_PortfolioRebalanceResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6036,10 +6106,10 @@
 <td><code>GET</code></td>
 <td><code>/screener/scans</code></td>
 <td>read</td>
-<td>GET /screener/scans</td>
+<td>Scan a universe with structured filters; paged by limit and next_cursor</td>
+<td><code>filters</code>?, <code>universe</code>?, <code>tf</code>?, <code>as_of</code>?, <code>limit</code>?, <code>cursor</code>?</td>
 <td>—</td>
-<td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ScreenerResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -6289,6 +6359,15 @@
 </tr>
 <tr>
 <td><code>GET</code></td>
+<td><code>/orders/events</code></td>
+<td>trade</td>
+<td>Caller-scoped order row changes after a cursor (live gateway drain)</td>
+<td><code>after</code>?, <code>limit</code>?</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
 <td><code>/orders/{id}/fills</code></td>
 <td>read</td>
 <td>Fills for one order</td>
@@ -6312,7 +6391,7 @@
 <td>Read the operator trading state</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_TradingStateResponse</code></td>
 </tr>
 <tr>
 <td><code>PUT</code></td>
@@ -6320,8 +6399,8 @@
 <td>admin</td>
 <td>Transition the operator trading state</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>TradingStateRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_TradingStateChange</code></td>
 </tr>
 </tbody>
 </table>
