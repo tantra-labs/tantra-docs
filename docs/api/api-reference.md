@@ -136,6 +136,7 @@ Meta endpoints (schema, health, capabilities)
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/capabilities` | public | Platform capabilities and endpoint manifest | — | — | JSON |
 | `GET` | `/health` | public | Service health and runtime diagnostics | — | — | JSON |
+| `GET` | `/session` | public | Current broker session lease and outbound egress status | — | — | `ResponseEnvelope_for_SessionStatusDto` |
 
 ## openapi.json
 
