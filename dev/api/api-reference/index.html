@@ -4983,6 +4983,105 @@
 <td>JSON</td>
 </tr>
 <tr>
+<td><code>GET</code></td>
+<td><code>/alerts/digests</code></td>
+<td>any token</td>
+<td>List caller digest preferences and pending digest alert events</td>
+<td>—</td>
+<td>—</td>
+<td><code>AlertDigestsResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/digests/preferences</code></td>
+<td>any token</td>
+<td>Update caller notification digest preferences</td>
+<td>—</td>
+<td><code>DigestPreferencesDto</code> (≤ 1024 KiB)</td>
+<td><code>DigestPreferencesDto</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/evaluate</code></td>
+<td>any token</td>
+<td>Evaluate enabled, non-snoozed group alert rules for the caller</td>
+<td>—</td>
+<td>JSON (≤ 1024 KiB)</td>
+<td><code>AlertEventsResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/events</code></td>
+<td>any token</td>
+<td>List caller-scoped fired group alert events</td>
+<td>—</td>
+<td>—</td>
+<td><code>AlertEventsResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/presets</code></td>
+<td>read</td>
+<td>List built-in alpha-alert preset packs</td>
+<td>—</td>
+<td>—</td>
+<td><code>AlertPresetsResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/presets/subscribe</code></td>
+<td>any token</td>
+<td>Subscribe to a built-in alpha-alert preset pack</td>
+<td>—</td>
+<td><code>SubscribeAlertPackRequest</code> (≤ 1024 KiB)</td>
+<td><code>AlertRuleDto</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/rules</code></td>
+<td>any token</td>
+<td>List caller-scoped group alpha-alert rules</td>
+<td>—</td>
+<td>—</td>
+<td><code>AlertRulesResponse</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/rules</code></td>
+<td>any token</td>
+<td>Create a caller-scoped group alpha-alert rule</td>
+<td>—</td>
+<td><code>CreateAlertRuleRequest</code> (≤ 1024 KiB)</td>
+<td><code>AlertRuleDto</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/alerts/rules/{id}</code></td>
+<td>any token</td>
+<td>Partially update a caller-scoped group alpha-alert rule</td>
+<td>—</td>
+<td><code>UpdateAlertRuleRequest</code> (≤ 1024 KiB)</td>
+<td><code>AlertRuleDto</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/alerts/rules/{id}</code></td>
+<td>any token</td>
+<td>Delete a caller-scoped group alpha-alert rule</td>
+<td>—</td>
+<td>—</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/rules/{id}/snooze</code></td>
+<td>any token</td>
+<td>Snooze a caller-scoped group alpha-alert rule</td>
+<td>—</td>
+<td><code>SnoozeAlertRuleRequest</code> (≤ 1024 KiB)</td>
+<td><code>AlertRuleDto</code></td>
+</tr>
+<tr>
 <td><code>DELETE</code></td>
 <td><code>/alerts/{id}</code></td>
 <td>any token</td>
@@ -5389,6 +5488,15 @@
 <td><code>symbol</code>, <code>from</code>?, <code>to</code>?, <code>sessions</code>?</td>
 <td>—</td>
 <td><code>ResponseEnvelope_for_FuturesBuildupCycleResponse</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/futures/heatmap</code></td>
+<td>read</td>
+<td>Universe-wide futures buildup heatmap and sector aggregation</td>
+<td><code>as_of</code>?, <code>sector</code>?, <code>limit</code>?</td>
+<td>—</td>
+<td><code>FuturesHeatmapResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5986,6 +6094,15 @@
 <td>—</td>
 <td>JSON (≤ 1 KiB)</td>
 <td>JSON</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/trade-plan</code></td>
+<td>read</td>
+<td>Stateless trade-plan preview over recent daily bars; places no orders</td>
+<td>—</td>
+<td><code>TradePlanPreviewRequest</code> (≤ 1024 KiB)</td>
+<td><code>TradePlanPreviewResponse</code></td>
 </tr>
 </tbody>
 </table>

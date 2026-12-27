@@ -111,6 +111,1137 @@
       "patch": null,
       "delete": null
     },
+    "/alerts/digests": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "List caller digest preferences and pending digest alert events",
+        "operationId": "listAlertDigests",
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "description": "Digest preferences and pending alert events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertDigestsResponse",
+                  "description": "Response wrapper for digest preferences and pending digest items.",
+                  "type": "object",
+                  "required": [
+                    "pending",
+                    "preferences"
+                  ],
+                  "properties": {
+                    "pending": {
+                      "description": "Pending alert events queued for digest delivery.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/AlertEventDto"
+                      }
+                    },
+                    "preferences": {
+                      "description": "User's digest notification preferences.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/DigestPreferencesDto"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": null,
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/alerts/digests/preferences": {
+      "get": null,
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Update caller notification digest preferences",
+        "operationId": "updateDigestPreferences",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "DigestPreferencesDto",
+                "description": "User-level notification digest preferences.",
+                "type": "object",
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "channels": {
+                    "description": "Configured notification channels.",
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/NotificationChannel"
+                    }
+                  },
+                  "mode": {
+                    "description": "Default digest delivery mode.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/DeliveryMode"
+                      }
+                    ]
+                  },
+                  "quiet_end_ist": {
+                    "description": "Optional quiet-hours end in IST (`HH:MM`).",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quiet_start_ist": {
+                    "description": "Optional quiet-hours start in IST (`HH:MM`).",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated digest preferences",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DigestPreferencesDto",
+                  "description": "User-level notification digest preferences.",
+                  "type": "object",
+                  "required": [
+                    "mode"
+                  ],
+                  "properties": {
+                    "channels": {
+                      "description": "Configured notification channels.",
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/NotificationChannel"
+                      }
+                    },
+                    "mode": {
+                      "description": "Default digest delivery mode.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/DeliveryMode"
+                        }
+                      ]
+                    },
+                    "quiet_end_ist": {
+                      "description": "Optional quiet-hours end in IST (`HH:MM`).",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "quiet_start_ist": {
+                      "description": "Optional quiet-hours start in IST (`HH:MM`).",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      },
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/alerts/evaluate": {
+      "get": null,
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Evaluate enabled, non-snoozed group alert rules for the caller",
+        "operationId": "evaluateAlerts",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "AnyValue"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Newly fired group alert events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertEventsResponse",
+                  "description": "Response wrapper for listing alert events.",
+                  "type": "object",
+                  "required": [
+                    "events"
+                  ],
+                  "properties": {
+                    "events": {
+                      "description": "Matching alert events.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/AlertEventDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      },
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/alerts/events": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "List caller-scoped fired group alert events",
+        "operationId": "listAlertEvents",
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "description": "Caller-scoped fired group alert events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertEventsResponse",
+                  "description": "Response wrapper for listing alert events.",
+                  "type": "object",
+                  "required": [
+                    "events"
+                  ],
+                  "properties": {
+                    "events": {
+                      "description": "Matching alert events.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/AlertEventDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": null,
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/alerts/presets": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "List built-in alpha-alert preset packs",
+        "operationId": "listAlertPresets",
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "description": "Built-in alpha-alert preset packs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertPresetsResponse",
+                  "description": "Response wrapper for listing built-in alpha alert presets.",
+                  "type": "object",
+                  "required": [
+                    "presets"
+                  ],
+                  "properties": {
+                    "presets": {
+                      "description": "Available alpha alert presets.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/AlphaAlertPresetDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ]
+      },
+      "post": null,
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/alerts/presets/subscribe": {
+      "get": null,
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Subscribe to a built-in alpha-alert preset pack",
+        "operationId": "subscribeAlertPack",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "SubscribeAlertPackRequest",
+                "description": "Request payload to subscribe to a built-in alpha alert pack.",
+                "type": "object",
+                "required": [
+                  "pack_id",
+                  "universes"
+                ],
+                "properties": {
+                  "delivery": {
+                    "description": "Optional delivery policy override.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/DeliveryPolicy"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "pack_id": {
+                    "description": "Alert pack identifier.",
+                    "type": "string"
+                  },
+                  "universes": {
+                    "description": "Target universes to apply the pack's rules to.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/UniverseTarget"
+                    }
+                  },
+                  "workspace_id": {
+                    "description": "Optional workspace scope.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created alert rule from preset pack",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertRuleDto",
+                  "description": "Persisted group alert rule DTO.",
+                  "type": "object",
+                  "required": [
+                    "condition",
+                    "created_at",
+                    "delivery",
+                    "enabled",
+                    "frequency",
+                    "id",
+                    "name",
+                    "owner",
+                    "universes",
+                    "updated_at"
+                  ],
+                  "properties": {
+                    "condition": {
+                      "description": "Trigger condition.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertCondition"
+                        }
+                      ]
+                    },
+                    "created_at": {
+                      "description": "Creation timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "delivery": {
+                      "description": "Delivery policy.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/DeliveryPolicy"
+                        }
+                      ]
+                    },
+                    "enabled": {
+                      "description": "Whether the rule is currently active.",
+                      "type": "boolean"
+                    },
+                    "frequency": {
+                      "description": "Evaluation frequency.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertFrequency"
+                        }
+                      ]
+                    },
+                    "id": {
+                      "description": "Unique rule identifier.",
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Human-readable rule name.",
+                      "type": "string"
+                    },
+                    "owner": {
+                      "description": "Owning caller/user identifier.",
+                      "type": "string"
+                    },
+                    "snoozed_until": {
+                      "description": "Optional snooze expiry timestamp (UTC).",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "universes": {
+                      "description": "Target universes evaluated by this rule.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/UniverseTarget"
+                      }
+                    },
+                    "updated_at": {
+                      "description": "Last update timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "workspace_id": {
+                      "description": "Optional workspace scope.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      },
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/alerts/rules": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "List caller-scoped group alpha-alert rules",
+        "operationId": "listAlertRules",
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "description": "Caller-scoped group alpha-alert rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertRulesResponse",
+                  "description": "Response wrapper for listing alert rules.",
+                  "type": "object",
+                  "required": [
+                    "rules"
+                  ],
+                  "properties": {
+                    "rules": {
+                      "description": "Matching alert rules.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/AlertRuleDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Create a caller-scoped group alpha-alert rule",
+        "operationId": "createAlertRule",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "CreateAlertRuleRequest",
+                "description": "Request payload to create a new alert rule.",
+                "type": "object",
+                "required": [
+                  "condition",
+                  "delivery",
+                  "frequency",
+                  "name",
+                  "universes"
+                ],
+                "properties": {
+                  "condition": {
+                    "description": "Trigger condition.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/AlertCondition"
+                      }
+                    ]
+                  },
+                  "delivery": {
+                    "description": "Delivery policy.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/DeliveryPolicy"
+                      }
+                    ]
+                  },
+                  "enabled": {
+                    "description": "Whether the rule starts enabled (defaults to `true`).",
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "frequency": {
+                    "description": "Evaluation frequency.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/AlertFrequency"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "description": "Human-readable rule name.",
+                    "type": "string"
+                  },
+                  "universes": {
+                    "description": "Target universes evaluated by this rule.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/UniverseTarget"
+                    }
+                  },
+                  "workspace_id": {
+                    "description": "Optional workspace scope.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created group alpha-alert rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertRuleDto",
+                  "description": "Persisted group alert rule DTO.",
+                  "type": "object",
+                  "required": [
+                    "condition",
+                    "created_at",
+                    "delivery",
+                    "enabled",
+                    "frequency",
+                    "id",
+                    "name",
+                    "owner",
+                    "universes",
+                    "updated_at"
+                  ],
+                  "properties": {
+                    "condition": {
+                      "description": "Trigger condition.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertCondition"
+                        }
+                      ]
+                    },
+                    "created_at": {
+                      "description": "Creation timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "delivery": {
+                      "description": "Delivery policy.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/DeliveryPolicy"
+                        }
+                      ]
+                    },
+                    "enabled": {
+                      "description": "Whether the rule is currently active.",
+                      "type": "boolean"
+                    },
+                    "frequency": {
+                      "description": "Evaluation frequency.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertFrequency"
+                        }
+                      ]
+                    },
+                    "id": {
+                      "description": "Unique rule identifier.",
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Human-readable rule name.",
+                      "type": "string"
+                    },
+                    "owner": {
+                      "description": "Owning caller/user identifier.",
+                      "type": "string"
+                    },
+                    "snoozed_until": {
+                      "description": "Optional snooze expiry timestamp (UTC).",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "universes": {
+                      "description": "Target universes evaluated by this rule.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/UniverseTarget"
+                      }
+                    },
+                    "updated_at": {
+                      "description": "Last update timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "workspace_id": {
+                      "description": "Optional workspace scope.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      },
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/alerts/rules/{id}": {
+      "get": null,
+      "post": null,
+      "put": null,
+      "patch": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Partially update a caller-scoped group alpha-alert rule",
+        "operationId": "updateAlertRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "String",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "UpdateAlertRuleRequest",
+                "description": "Request payload to partially update an existing alert rule.",
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "description": "Updated trigger condition.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/AlertCondition"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "delivery": {
+                    "description": "Updated delivery policy.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/DeliveryPolicy"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "enabled": {
+                    "description": "Updated enabled state.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "frequency": {
+                    "description": "Updated evaluation frequency.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/AlertFrequency"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "description": "Updated rule name.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "snoozed_until": {
+                    "description": "Updated snooze expiry timestamp (UTC).",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "universes": {
+                    "description": "Updated target universes.",
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "$ref": "#/definitions/UniverseTarget"
+                    }
+                  },
+                  "workspace_id": {
+                    "description": "Updated workspace scope.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated group alpha-alert rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertRuleDto",
+                  "description": "Persisted group alert rule DTO.",
+                  "type": "object",
+                  "required": [
+                    "condition",
+                    "created_at",
+                    "delivery",
+                    "enabled",
+                    "frequency",
+                    "id",
+                    "name",
+                    "owner",
+                    "universes",
+                    "updated_at"
+                  ],
+                  "properties": {
+                    "condition": {
+                      "description": "Trigger condition.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertCondition"
+                        }
+                      ]
+                    },
+                    "created_at": {
+                      "description": "Creation timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "delivery": {
+                      "description": "Delivery policy.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/DeliveryPolicy"
+                        }
+                      ]
+                    },
+                    "enabled": {
+                      "description": "Whether the rule is currently active.",
+                      "type": "boolean"
+                    },
+                    "frequency": {
+                      "description": "Evaluation frequency.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertFrequency"
+                        }
+                      ]
+                    },
+                    "id": {
+                      "description": "Unique rule identifier.",
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Human-readable rule name.",
+                      "type": "string"
+                    },
+                    "owner": {
+                      "description": "Owning caller/user identifier.",
+                      "type": "string"
+                    },
+                    "snoozed_until": {
+                      "description": "Optional snooze expiry timestamp (UTC).",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "universes": {
+                      "description": "Target universes evaluated by this rule.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/UniverseTarget"
+                      }
+                    },
+                    "updated_at": {
+                      "description": "Last update timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "workspace_id": {
+                      "description": "Optional workspace scope.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      },
+      "delete": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Delete a caller-scoped group alpha-alert rule",
+        "operationId": "deleteAlertRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "String",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AnyValue"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/alerts/rules/{id}/snooze": {
+      "get": null,
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Snooze a caller-scoped group alpha-alert rule",
+        "operationId": "snoozeAlertRule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "String",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "SnoozeAlertRuleRequest",
+                "description": "Request payload to snooze an alert rule until a timestamp or for N minutes.",
+                "type": "object",
+                "properties": {
+                  "minutes": {
+                    "description": "Relative snooze duration in minutes from request time.",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "format": "uint32",
+                    "minimum": 0.0
+                  },
+                  "until": {
+                    "description": "Explicit snooze expiry timestamp (UTC).",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Snoozed group alpha-alert rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AlertRuleDto",
+                  "description": "Persisted group alert rule DTO.",
+                  "type": "object",
+                  "required": [
+                    "condition",
+                    "created_at",
+                    "delivery",
+                    "enabled",
+                    "frequency",
+                    "id",
+                    "name",
+                    "owner",
+                    "universes",
+                    "updated_at"
+                  ],
+                  "properties": {
+                    "condition": {
+                      "description": "Trigger condition.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertCondition"
+                        }
+                      ]
+                    },
+                    "created_at": {
+                      "description": "Creation timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "delivery": {
+                      "description": "Delivery policy.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/DeliveryPolicy"
+                        }
+                      ]
+                    },
+                    "enabled": {
+                      "description": "Whether the rule is currently active.",
+                      "type": "boolean"
+                    },
+                    "frequency": {
+                      "description": "Evaluation frequency.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/AlertFrequency"
+                        }
+                      ]
+                    },
+                    "id": {
+                      "description": "Unique rule identifier.",
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Human-readable rule name.",
+                      "type": "string"
+                    },
+                    "owner": {
+                      "description": "Owning caller/user identifier.",
+                      "type": "string"
+                    },
+                    "snoozed_until": {
+                      "description": "Optional snooze expiry timestamp (UTC).",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "universes": {
+                      "description": "Target universes evaluated by this rule.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/UniverseTarget"
+                      }
+                    },
+                    "updated_at": {
+                      "description": "Last update timestamp (UTC).",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "workspace_id": {
+                      "description": "Optional workspace scope.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      },
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
     "/alerts/{id}": {
       "get": null,
       "post": null,
@@ -1368,6 +2499,99 @@
                       "type": "string"
                     }
                   }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ]
+      },
+      "post": null,
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
+    "/futures/heatmap": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "Universe-wide futures buildup heatmap and sector aggregation",
+        "operationId": "getFuturesHeatmap",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "String",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "String",
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "String",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "description": "Universe-wide futures buildup heatmap inside the v2 envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "FuturesHeatmapResponse",
+                  "description": "Response of `GET /api/v2/futures/heatmap`.",
+                  "type": "object",
+                  "required": [
+                    "entries",
+                    "sectors"
+                  ],
+                  "properties": {
+                    "as_of": {
+                      "description": "Effective session date (`as_of` when given, else latest observed trade date).",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    },
+                    "entries": {
+                      "description": "Per-underlying heatmap entries.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/FuturesHeatmapEntryDto"
+                      }
+                    },
+                    "sectors": {
+                      "description": "Aggregated buildup counts per sector.",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/definitions/SectorBuildupSummaryDto"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
                 }
               }
             }
@@ -2743,6 +3967,11 @@
                 "description": "`POST /portfolios/{id}/rebalance` request.",
                 "type": "object",
                 "properties": {
+                  "execute": {
+                    "description": "When true, execute the generated rebalance orders instead of only previewing.",
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "ignore_unaffordable": {
                     "description": "Drop universe names that one equal-weight target cannot afford one share of, unless held.",
                     "default": false,
@@ -5629,6 +6858,17 @@
                     ],
                     "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                   },
+                  "partial_ladder": {
+                    "description": "Optional partial entry/exit scaling ladder (`E1/E2` + `3R/5R/7R`).",
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/PartialLadderSpec"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "partial_r": {
                     "description": "Partial target R for `PartialAndTrail` mode (default `2`).",
                     "type": [
@@ -5692,6 +6932,17 @@
                     "description": "Inclusive study start date (`YYYY-MM-DD`).",
                     "type": "string"
                   },
+                  "stop_invalidation_mode": {
+                    "description": "Optional stop invalidation mode override (used by `SweepShield` stop policy).",
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/StopInvalidationMode"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "stop_policy_mode": {
                     "description": "Stop/exit management policy mode.",
                     "default": "outer_atr_buffer",
@@ -5702,8 +6953,17 @@
                     ]
                   },
                   "strategy_id": {
-                    "description": "Registered strategy identifier (`\"elephant_edge_v3\"`, `\"elephant_edge\"`, `\"orb_15\"`, `\"orb15\"`).",
+                    "description": "Registered strategy identifier (`\"elephant_edge_v3\"`, `\"elephant_edge\"`, `\"mammoth_footprint\"`, `\"orb_15\"`, `\"orb15\"`).",
                     "type": "string"
+                  },
+                  "sweep_probation_bars": {
+                    "description": "Optional probation bars for `SweepShield` mild-poke invalidation (defaults to `1`).",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "format": "uint8",
+                    "minimum": 0.0
                   },
                   "target_r": {
                     "description": "Primary reward target R multiple (`>= 1`, default `3`).",
@@ -6765,6 +8025,121 @@
       },
       "delete": null
     },
+    "/trade-plan": {
+      "get": null,
+      "post": {
+        "tags": [
+          "research"
+        ],
+        "summary": "Stateless trade-plan preview over recent daily bars; places no orders",
+        "operationId": "postTradePlan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "TradePlanPreviewRequest",
+                "description": "`POST /api/v2/trade-plan` request body.",
+                "type": "object",
+                "required": [
+                  "capital",
+                  "preset",
+                  "symbol"
+                ],
+                "properties": {
+                  "capital": {
+                    "description": "Deployed capital in the instrument's settlement currency.",
+                    "type": "string",
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "overrides": {
+                    "description": "Optional strict overrides for the preset specification."
+                  },
+                  "preset": {
+                    "description": "Canonical trade-plan preset identifier (e.g. `\"ee_plus\"`, `\"qullamaggie\"`, `\"atr_swing\"`).",
+                    "type": "string"
+                  },
+                  "risk_pct": {
+                    "description": "Optional per-trade risk fraction (e.g. `0.01` for 1%).",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "symbol": {
+                    "description": "Target instrument identifier (e.g. `\"NSE:RELIANCE-EQ\"`).",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/InstrumentId"
+                      }
+                    ]
+                  },
+                  "use_pattern": {
+                    "description": "Whether to anchor on the latest detected chart pattern when available.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Quantized, risk-sized trade plan and optional detected chart pattern",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "TradePlanPreviewResponse",
+                  "description": "`POST /api/v2/trade-plan` response body.",
+                  "type": "object",
+                  "required": [
+                    "plan"
+                  ],
+                  "properties": {
+                    "pattern": {
+                      "description": "Detected chart pattern used to anchor the plan, if `use_pattern` was enabled and one was found.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ChartPattern"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "plan": {
+                      "description": "Quantized, risk-sized trade plan.",
+                      "allOf": [
+                        {
+                          "$ref": "#/definitions/TradePlan"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      },
+      "put": null,
+      "patch": null,
+      "delete": null
+    },
     "/trading-state": {
       "get": {
         "tags": [
@@ -7157,6 +8532,472 @@
   },
   "components": {
     "schemas": {
+      "AlertCondition": {
+        "description": "Trigger condition evaluated against the rule's target universes.",
+        "oneOf": [
+          {
+            "description": "Screener membership edge or level condition.",
+            "type": "object",
+            "required": [
+              "kind",
+              "screen",
+              "trigger"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "screen_edge"
+                ]
+              },
+              "screen": {
+                "description": "Screener preset or inline filter definition.",
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/ScreenSource"
+                  }
+                ]
+              },
+              "trigger": {
+                "description": "Edge/level trigger mode.",
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/EdgeTrigger"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "description": "Corporate/fundamental event stream match.",
+            "type": "object",
+            "required": [
+              "event_kinds",
+              "kind"
+            ],
+            "properties": {
+              "event_kinds": {
+                "description": "Event kinds to match.",
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/AlertEventKind"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "event_match"
+                ]
+              },
+              "symbol_filter": {
+                "description": "Optional subset of instruments to restrict matching to.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/definitions/InstrumentId"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AlertDigestsResponse": {
+        "title": "AlertDigestsResponse",
+        "description": "Response wrapper for digest preferences and pending digest items.",
+        "type": "object",
+        "required": [
+          "pending",
+          "preferences"
+        ],
+        "properties": {
+          "pending": {
+            "description": "Pending alert events queued for digest delivery.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/AlertEventDto"
+            }
+          },
+          "preferences": {
+            "description": "User's digest notification preferences.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/DigestPreferencesDto"
+              }
+            ]
+          }
+        }
+      },
+      "AlertEventDto": {
+        "description": "Recorded alert firing event DTO.",
+        "type": "object",
+        "required": [
+          "id",
+          "instrument",
+          "matched_universes",
+          "observed_at",
+          "owner",
+          "rule_id",
+          "summary",
+          "trigger_kind"
+        ],
+        "properties": {
+          "delivered_at": {
+            "description": "Delivery timestamp (UTC), if already dispatched.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "description": "Unique event identifier.",
+            "type": "string"
+          },
+          "instrument": {
+            "description": "Matched instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "matched_universes": {
+            "description": "Universe labels that matched the instrument.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metrics": {
+            "description": "Exact numeric metrics captured at observation time.",
+            "default": {},
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            }
+          },
+          "observed_at": {
+            "description": "Observation timestamp (UTC).",
+            "type": "string",
+            "format": "date-time"
+          },
+          "owner": {
+            "description": "Owning caller/user identifier.",
+            "type": "string"
+          },
+          "rule_id": {
+            "description": "Rule identifier that produced this event.",
+            "type": "string"
+          },
+          "summary": {
+            "description": "Human-readable alert summary.",
+            "type": "string"
+          },
+          "trigger_kind": {
+            "description": "Trigger kind label (e.g. `enter`, `exit`, `results_declared`).",
+            "type": "string"
+          },
+          "workspace_id": {
+            "description": "Optional workspace scope.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AlertEventKind": {
+        "description": "Fundamental / corporate event kinds monitored by [`AlertCondition::EventMatch`].",
+        "oneOf": [
+          {
+            "description": "Quarterly/annual financial results declared.",
+            "type": "string",
+            "enum": [
+              "results_declared"
+            ]
+          },
+          {
+            "description": "Upcoming results calendar notice.",
+            "type": "string",
+            "enum": [
+              "upcoming_results"
+            ]
+          },
+          {
+            "description": "Dividend, split, bonus, or rights issue corporate action.",
+            "type": "string",
+            "enum": [
+              "corporate_action"
+            ]
+          },
+          {
+            "description": "Exchange corporate filing / announcement.",
+            "type": "string",
+            "enum": [
+              "corporate_announcement"
+            ]
+          },
+          {
+            "description": "Earnings conference call scheduled or transcript published.",
+            "type": "string",
+            "enum": [
+              "earnings_call"
+            ]
+          },
+          {
+            "description": "New research report or dossier published.",
+            "type": "string",
+            "enum": [
+              "research_report"
+            ]
+          },
+          {
+            "description": "Exchange block or bulk deal reported.",
+            "type": "string",
+            "enum": [
+              "block_bulk_deal"
+            ]
+          },
+          {
+            "description": "Insider / SAST disclosure reported.",
+            "type": "string",
+            "enum": [
+              "insider_sast_deal"
+            ]
+          },
+          {
+            "description": "Quality-Value-Momentum regime transition.",
+            "type": "string",
+            "enum": [
+              "qvm_transition"
+            ]
+          }
+        ]
+      },
+      "AlertEventsResponse": {
+        "title": "AlertEventsResponse",
+        "description": "Response wrapper for listing alert events.",
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "properties": {
+          "events": {
+            "description": "Matching alert events.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/AlertEventDto"
+            }
+          }
+        }
+      },
+      "AlertFrequency": {
+        "description": "Evaluation cadence for an alert rule.",
+        "oneOf": [
+          {
+            "description": "Every 15 minutes.",
+            "type": "string",
+            "enum": [
+              "m15"
+            ]
+          },
+          {
+            "description": "Every 30 minutes.",
+            "type": "string",
+            "enum": [
+              "m30"
+            ]
+          },
+          {
+            "description": "Every hour.",
+            "type": "string",
+            "enum": [
+              "h1"
+            ]
+          },
+          {
+            "description": "Once per trading day.",
+            "type": "string",
+            "enum": [
+              "daily"
+            ]
+          }
+        ]
+      },
+      "AlertPresetsResponse": {
+        "title": "AlertPresetsResponse",
+        "description": "Response wrapper for listing built-in alpha alert presets.",
+        "type": "object",
+        "required": [
+          "presets"
+        ],
+        "properties": {
+          "presets": {
+            "description": "Available alpha alert presets.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/AlphaAlertPresetDto"
+            }
+          }
+        }
+      },
+      "AlertRuleDto": {
+        "title": "AlertRuleDto",
+        "description": "Persisted group alert rule DTO.",
+        "type": "object",
+        "required": [
+          "condition",
+          "created_at",
+          "delivery",
+          "enabled",
+          "frequency",
+          "id",
+          "name",
+          "owner",
+          "universes",
+          "updated_at"
+        ],
+        "properties": {
+          "condition": {
+            "description": "Trigger condition.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/AlertCondition"
+              }
+            ]
+          },
+          "created_at": {
+            "description": "Creation timestamp (UTC).",
+            "type": "string",
+            "format": "date-time"
+          },
+          "delivery": {
+            "description": "Delivery policy.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/DeliveryPolicy"
+              }
+            ]
+          },
+          "enabled": {
+            "description": "Whether the rule is currently active.",
+            "type": "boolean"
+          },
+          "frequency": {
+            "description": "Evaluation frequency.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/AlertFrequency"
+              }
+            ]
+          },
+          "id": {
+            "description": "Unique rule identifier.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Human-readable rule name.",
+            "type": "string"
+          },
+          "owner": {
+            "description": "Owning caller/user identifier.",
+            "type": "string"
+          },
+          "snoozed_until": {
+            "description": "Optional snooze expiry timestamp (UTC).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "universes": {
+            "description": "Target universes evaluated by this rule.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/UniverseTarget"
+            }
+          },
+          "updated_at": {
+            "description": "Last update timestamp (UTC).",
+            "type": "string",
+            "format": "date-time"
+          },
+          "workspace_id": {
+            "description": "Optional workspace scope.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AlertRulesResponse": {
+        "title": "AlertRulesResponse",
+        "description": "Response wrapper for listing alert rules.",
+        "type": "object",
+        "required": [
+          "rules"
+        ],
+        "properties": {
+          "rules": {
+            "description": "Matching alert rules.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/AlertRuleDto"
+            }
+          }
+        }
+      },
+      "AlphaAlertPresetDto": {
+        "description": "Built-in alpha alert preset definition.",
+        "type": "object",
+        "required": [
+          "category",
+          "condition",
+          "default_frequency",
+          "description",
+          "id",
+          "name"
+        ],
+        "properties": {
+          "category": {
+            "description": "Preset category (e.g. `momentum`, `fundamental`, `events`).",
+            "type": "string"
+          },
+          "condition": {
+            "description": "Preconfigured alert condition.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/AlertCondition"
+              }
+            ]
+          },
+          "default_frequency": {
+            "description": "Recommended evaluation frequency.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/AlertFrequency"
+              }
+            ]
+          },
+          "description": {
+            "description": "Short explanation of what the preset detects.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique preset identifier.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Human-readable preset name.",
+            "type": "string"
+          }
+        }
+      },
       "AnalogEpisode": {
         "description": "Historical analog episode matching active Markov + Volatility state.",
         "type": "object",
@@ -7288,12 +9129,55 @@
           "equity"
         ],
         "properties": {
+          "cash": {
+            "description": "Settled cash at the session's last mark, when breakdown is available.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
           "date": {
             "description": "IST session date, `YYYY-MM-DD`.",
             "type": "string"
           },
           "equity": {
             "description": "Mark-to-market equity at the session's last mark (settled cash plus open positions).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "invested": {
+            "description": "Market value of invested positions at the session's last mark, when breakdown is available.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
+      "BacktestHoldingDto": {
+        "description": "Holding snapshot at the end of a backtest.",
+        "type": "object",
+        "required": [
+          "avg_price",
+          "instrument",
+          "market_value",
+          "quantity"
+        ],
+        "properties": {
+          "avg_price": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "instrument": {
+            "$ref": "#/definitions/InstrumentId"
+          },
+          "market_value": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "quantity": {
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           }
@@ -7318,6 +9202,20 @@
               "$ref": "#/definitions/BacktestEquityPoint"
             }
           },
+          "final_holdings": {
+            "description": "Final holdings at the end of the backtest.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/BacktestHoldingDto"
+            }
+          },
+          "ignored_unaffordable": {
+            "description": "Universe instruments ignored because one share was unaffordable.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/InstrumentId"
+            }
+          },
           "max_drawdown": {
             "description": "Maximum peak-to-trough drawdown, as a positive fraction.",
             "type": "string",
@@ -7327,6 +9225,20 @@
             "description": "Net profit across the run.",
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "never_held": {
+            "description": "Instruments that were never held during the backtest.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/InstrumentId"
+            }
+          },
+          "rebalances": {
+            "description": "Rebalance events executed during the backtest.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/BacktestRebalanceDto"
+            }
           },
           "sharpe": {
             "description": "Annualized Sharpe ratio.",
@@ -7378,6 +9290,43 @@
           }
         }
       },
+      "BacktestRebalanceDto": {
+        "description": "Rebalance event recorded during a backtest.",
+        "type": "object",
+        "required": [
+          "buys_value",
+          "cash_after",
+          "date",
+          "fees",
+          "injected_sip",
+          "sells_value"
+        ],
+        "properties": {
+          "buys_value": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "cash_after": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "date": {
+            "type": "string"
+          },
+          "fees": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "injected_sip": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "sells_value": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
       "BarAggregation": {
         "title": "BarAggregation",
         "description": "Bar length unit of a [`BarSpecification`].",
@@ -7423,6 +9372,70 @@
             "enum": [
               "month"
             ]
+          }
+        ]
+      },
+      "BreakevenTrigger": {
+        "description": "Trigger that moves the stop to breakeven.",
+        "oneOf": [
+          {
+            "description": "Move to breakeven once the trade is `R` multiples in profit.",
+            "type": "object",
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "at_r"
+                ]
+              },
+              "params": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Move to breakeven after `N` sessions.",
+            "type": "object",
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "after_sessions"
+                ]
+              },
+              "params": {
+                "type": "integer",
+                "format": "uint32",
+                "minimum": 0.0
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Move to breakeven after the first target fills.",
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "after_first_target"
+                ]
+              }
+            },
+            "additionalProperties": false
           }
         ]
       },
@@ -7522,6 +9535,105 @@
             "description": "Tick increment.",
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
+      "ChartPattern": {
+        "description": "A validated chart pattern with consistent breakout geometry.",
+        "type": "object",
+        "required": [
+          "armed_at",
+          "breakout_level",
+          "direction",
+          "formed_from",
+          "invalidation_level",
+          "kind",
+          "pivots",
+          "quality",
+          "stage",
+          "timeframe"
+        ],
+        "properties": {
+          "armed_at": {
+            "description": "When the pattern was armed for a breakout entry.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "breakout_level": {
+            "description": "Price that must be taken out to confirm the pattern.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "confirmed_at": {
+            "description": "When the breakout confirmed on a close, if it has.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "direction": {
+            "description": "Direction the pattern resolves in.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/SignalDirection"
+              }
+            ]
+          },
+          "formed_from": {
+            "description": "When the pattern first formed.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "invalidation_level": {
+            "description": "Price that, if taken out first, invalidates the pattern (always on the losing side of [`ChartPattern::breakout_level`]).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "kind": {
+            "description": "Pattern kind.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/PatternKind"
+              }
+            ]
+          },
+          "measured_target": {
+            "description": "Price target implied by the pattern's measured height, when known (always on the winning side of [`ChartPattern::breakout_level`]).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "pivots": {
+            "description": "Swing pivots composing the pattern.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/PatternPivot"
+            }
+          },
+          "quality": {
+            "description": "Pattern quality in `0..=100`.",
+            "type": "integer",
+            "format": "uint8",
+            "minimum": 0.0
+          },
+          "stage": {
+            "description": "Lifecycle stage.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/PatternStage"
+              }
+            ]
+          },
+          "timeframe": {
+            "description": "Bar interval the pattern was detected on.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Timeframe"
+              }
+            ]
           }
         }
       },
@@ -7705,6 +9817,68 @@
             }
           }
         }
+      },
+      "CreateAlertRuleRequest": {
+        "title": "CreateAlertRuleRequest",
+        "description": "Request payload to create a new alert rule.",
+        "type": "object",
+        "required": [
+          "condition",
+          "delivery",
+          "frequency",
+          "name",
+          "universes"
+        ],
+        "properties": {
+          "condition": {
+            "description": "Trigger condition.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/AlertCondition"
+              }
+            ]
+          },
+          "delivery": {
+            "description": "Delivery policy.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/DeliveryPolicy"
+              }
+            ]
+          },
+          "enabled": {
+            "description": "Whether the rule starts enabled (defaults to `true`).",
+            "default": true,
+            "type": "boolean"
+          },
+          "frequency": {
+            "description": "Evaluation frequency.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/AlertFrequency"
+              }
+            ]
+          },
+          "name": {
+            "description": "Human-readable rule name.",
+            "type": "string"
+          },
+          "universes": {
+            "description": "Target universes evaluated by this rule.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/UniverseTarget"
+            }
+          },
+          "workspace_id": {
+            "description": "Optional workspace scope.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
       },
       "CreateChatThreadRequest": {
         "title": "CreateChatThreadRequest",
@@ -8027,6 +10201,71 @@
           }
         }
       },
+      "DeliveryMode": {
+        "description": "Delivery cadence for triggered alerts.",
+        "oneOf": [
+          {
+            "description": "Deliver immediately as events occur.",
+            "type": "string",
+            "enum": [
+              "live"
+            ]
+          },
+          {
+            "description": "Batch into an hourly digest.",
+            "type": "string",
+            "enum": [
+              "hourly_digest"
+            ]
+          },
+          {
+            "description": "Batch into a daily digest.",
+            "type": "string",
+            "enum": [
+              "daily_digest"
+            ]
+          },
+          {
+            "description": "Batch into an end-of-day summary.",
+            "type": "string",
+            "enum": [
+              "eod_summary"
+            ]
+          }
+        ]
+      },
+      "DeliveryPolicy": {
+        "description": "Delivery policy attached to an alert rule.",
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "channels": {
+            "description": "Target notification channels.",
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/NotificationChannel"
+            }
+          },
+          "cooldown_secs": {
+            "description": "Minimum cooldown between repeated alerts for the same instrument, in seconds.",
+            "default": 0,
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0.0
+          },
+          "mode": {
+            "description": "Live vs digest delivery mode.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/DeliveryMode"
+              }
+            ]
+          }
+        }
+      },
       "DerivativesSource": {
         "title": "DerivativesSource",
         "description": "Where the points were read from.",
@@ -8043,6 +10282,78 @@
             "type": "string",
             "enum": [
               "live_buffer"
+            ]
+          }
+        ]
+      },
+      "DigestPreferencesDto": {
+        "description": "User-level notification digest preferences.",
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "channels": {
+            "description": "Configured notification channels.",
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/NotificationChannel"
+            }
+          },
+          "mode": {
+            "description": "Default digest delivery mode.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/DeliveryMode"
+              }
+            ]
+          },
+          "quiet_end_ist": {
+            "description": "Optional quiet-hours end in IST (`HH:MM`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quiet_start_ist": {
+            "description": "Optional quiet-hours start in IST (`HH:MM`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "EdgeTrigger": {
+        "description": "Edge transition semantics for screen-based alerts.",
+        "oneOf": [
+          {
+            "description": "Fire when an instrument enters the screen match set.",
+            "type": "string",
+            "enum": [
+              "enter"
+            ]
+          },
+          {
+            "description": "Fire when an instrument exits the screen match set.",
+            "type": "string",
+            "enum": [
+              "exit"
+            ]
+          },
+          {
+            "description": "Fire on both entry and exit transitions.",
+            "type": "string",
+            "enum": [
+              "both"
+            ]
+          },
+          {
+            "description": "Fire for every instrument currently matching the screen.",
+            "type": "string",
+            "enum": [
+              "level"
             ]
           }
         ]
@@ -10646,6 +12957,109 @@
           }
         ]
       },
+      "FuturesHeatmapEntryDto": {
+        "title": "FuturesHeatmapEntryDto",
+        "description": "One underlying's latest futures buildup entry in `GET /api/v2/futures/heatmap`.",
+        "type": "object",
+        "required": [
+          "oi",
+          "oi_change",
+          "regime",
+          "trade_date",
+          "underlying"
+        ],
+        "properties": {
+          "annualized_carry_pct": {
+            "description": "Annualized cost-of-carry (%).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "basis": {
+            "description": "Futures-vs-spot basis (%).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "oi": {
+            "description": "End-of-session open interest (contracts).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "oi_change": {
+            "description": "Session-over-session open-interest change (contracts).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "price_change_pct": {
+            "description": "Session-over-session price change (%).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "regime": {
+            "description": "Four-quadrant buildup regime (`long_buildup`, `short_buildup`, `short_covering`, `long_unwinding`, `neutral`).",
+            "type": "string"
+          },
+          "sector": {
+            "description": "Sector classification when known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trade_date": {
+            "description": "Latest trading date evaluated.",
+            "type": "string",
+            "format": "date"
+          },
+          "underlying": {
+            "description": "F&O underlying root (e.g. `\"NIFTY\"`, `\"RELIANCE\"`).",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FuturesHeatmapResponse": {
+        "title": "FuturesHeatmapResponse",
+        "description": "Response of `GET /api/v2/futures/heatmap`.",
+        "type": "object",
+        "required": [
+          "entries",
+          "sectors"
+        ],
+        "properties": {
+          "as_of": {
+            "description": "Effective session date (`as_of` when given, else latest observed trade date).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "entries": {
+            "description": "Per-underlying heatmap entries.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/FuturesHeatmapEntryDto"
+            }
+          },
+          "sectors": {
+            "description": "Aggregated buildup counts per sector.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/SectorBuildupSummaryDto"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "FuturesSessionDto": {
         "title": "FuturesSessionDto",
         "description": "One continuous near-month futures session.",
@@ -11828,6 +14242,13 @@
             "enum": [
               "orb_breakout"
             ]
+          },
+          {
+            "description": "Mammoth-Footprint 4-pattern candle classifier (`CandlePatternClassifier`).",
+            "type": "string",
+            "enum": [
+              "mammoth_footprint"
+            ]
           }
         ]
       },
@@ -12108,6 +14529,13 @@
             "enum": [
               "time_stop"
             ]
+          },
+          {
+            "description": "Mammoth-Footprint underlying-close sweep shield with 1-bar probation & `E1/E2` + `3R/5R/7R` scaling.",
+            "type": "string",
+            "enum": [
+              "sweep_shield"
+            ]
           }
         ]
       },
@@ -12147,6 +14575,25 @@
             "type": "string",
             "enum": [
               "1d"
+            ]
+          }
+        ]
+      },
+      "MaKind": {
+        "description": "Moving-average kind used by close-based trailing exits.",
+        "oneOf": [
+          {
+            "description": "Simple moving average.",
+            "type": "string",
+            "enum": [
+              "sma"
+            ]
+          },
+          {
+            "description": "Exponential moving average.",
+            "type": "string",
+            "enum": [
+              "ema"
             ]
           }
         ]
@@ -12552,6 +14999,66 @@
             ]
           }
         }
+      },
+      "NotificationChannel": {
+        "description": "Notification transport channel.",
+        "oneOf": [
+          {
+            "description": "In-app WebSocket stream.",
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "in_app_ws"
+                ]
+              }
+            }
+          },
+          {
+            "description": "Outbound HTTP webhook URL.",
+            "type": "object",
+            "required": [
+              "kind",
+              "url"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "webhook"
+                ]
+              },
+              "url": {
+                "description": "Destination webhook URL.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Outbound email address.",
+            "type": "object",
+            "required": [
+              "address",
+              "kind"
+            ],
+            "properties": {
+              "address": {
+                "description": "Destination email address.",
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "email"
+                ]
+              }
+            }
+          }
+        ]
       },
       "OptionChainRowDto": {
         "title": "OptionChainRowDto",
@@ -13935,6 +16442,57 @@
           }
         }
       },
+      "PartialLadderSpec": {
+        "description": "Multi-tranche entry and exit ladder specification.",
+        "type": "object",
+        "required": [
+          "entry_tranches",
+          "exit_tranches"
+        ],
+        "properties": {
+          "entry_tranches": {
+            "description": "Entry tranches (sum of `allocation_fraction` <= 1).",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/PartialTranche"
+            }
+          },
+          "exit_tranches": {
+            "description": "Exit tranches (sum of `allocation_fraction` <= 1, `r_multiple` strictly increasing).",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/PartialTranche"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "PartialTranche": {
+        "description": "A single entry or exit tranche in a partial execution ladder.",
+        "type": "object",
+        "required": [
+          "allocation_fraction",
+          "label"
+        ],
+        "properties": {
+          "allocation_fraction": {
+            "description": "Fraction of total position allocated to this tranche, in `(0, 1]`.",
+            "type": "string"
+          },
+          "label": {
+            "description": "Human-readable tranche label (e.g. `\"E1\"`, `\"T1\"`).",
+            "type": "string"
+          },
+          "r_multiple": {
+            "description": "Optional target R-multiple (strictly positive when present).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "PatchChatThreadRequest": {
         "title": "PatchChatThreadRequest",
         "description": "Request body for `PATCH /api/v2/chat/threads/:id`.",
@@ -13966,6 +16524,160 @@
           }
         },
         "additionalProperties": false
+      },
+      "PatternKind": {
+        "description": "Kind of a chart pattern.",
+        "oneOf": [
+          {
+            "description": "Flag continuation pattern.",
+            "type": "string",
+            "enum": [
+              "flag"
+            ]
+          },
+          {
+            "description": "Pennant continuation pattern.",
+            "type": "string",
+            "enum": [
+              "pennant"
+            ]
+          },
+          {
+            "description": "Ascending triangle.",
+            "type": "string",
+            "enum": [
+              "triangle_ascending"
+            ]
+          },
+          {
+            "description": "Descending triangle.",
+            "type": "string",
+            "enum": [
+              "triangle_descending"
+            ]
+          },
+          {
+            "description": "Symmetric triangle.",
+            "type": "string",
+            "enum": [
+              "triangle_symmetric"
+            ]
+          },
+          {
+            "description": "Rectangle consolidation.",
+            "type": "string",
+            "enum": [
+              "rectangle"
+            ]
+          },
+          {
+            "description": "Darvas box breakout.",
+            "type": "string",
+            "enum": [
+              "darvas_box"
+            ]
+          },
+          {
+            "description": "Double top reversal.",
+            "type": "string",
+            "enum": [
+              "double_top"
+            ]
+          },
+          {
+            "description": "Double bottom reversal.",
+            "type": "string",
+            "enum": [
+              "double_bottom"
+            ]
+          },
+          {
+            "description": "Head-and-shoulders top.",
+            "type": "string",
+            "enum": [
+              "head_and_shoulders"
+            ]
+          },
+          {
+            "description": "Inverse head-and-shoulders bottom.",
+            "type": "string",
+            "enum": [
+              "inverse_head_and_shoulders"
+            ]
+          },
+          {
+            "description": "Wedge (rising or falling).",
+            "type": "string",
+            "enum": [
+              "wedge"
+            ]
+          },
+          {
+            "description": "Cup-and-handle continuation.",
+            "type": "string",
+            "enum": [
+              "cup_and_handle"
+            ]
+          },
+          {
+            "description": "Volatility Contraction Pattern (VCP).",
+            "type": "string",
+            "enum": [
+              "vcp"
+            ]
+          },
+          {
+            "description": "Multi-bar candlestick setup.",
+            "type": "string",
+            "enum": [
+              "multi_bar_candlestick"
+            ]
+          }
+        ]
+      },
+      "PatternPivot": {
+        "description": "A single swing pivot used to describe a pattern's geometry.",
+        "type": "object",
+        "required": [
+          "bar_ts",
+          "kind",
+          "price"
+        ],
+        "properties": {
+          "bar_ts": {
+            "description": "Bar timestamp the pivot printed on (injected — zero wall clock).",
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "description": "Pivot kind label (`\"high\"`, `\"low\"`, `\"close\"`, ...).",
+            "type": "string"
+          },
+          "price": {
+            "description": "Pivot price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
+      "PatternStage": {
+        "description": "Lifecycle stage of a chart pattern.",
+        "oneOf": [
+          {
+            "description": "Pattern is fully formed but the breakout has not yet confirmed on a close; the planner enters with a resting breakout trigger.",
+            "type": "string",
+            "enum": [
+              "forming_armed"
+            ]
+          },
+          {
+            "description": "The breakout has confirmed on a close; the planner enters at market or on a pullback limit.",
+            "type": "string",
+            "enum": [
+              "breakout_confirmed"
+            ]
+          }
+        ]
       },
       "PenetrationDistributionDto": {
         "description": "Empirical excursion percentiles beyond zone outer edges (expressed in ATR units).",
@@ -14147,6 +16859,31 @@
           }
         ]
       },
+      "PlannedTarget": {
+        "description": "A single scale-out target in a [`TradePlan`].",
+        "type": "object",
+        "required": [
+          "price",
+          "qty",
+          "reason"
+        ],
+        "properties": {
+          "price": {
+            "description": "Limit price for this leg, snapped toward the entry.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "qty": {
+            "description": "Quantity to exit at this leg (lot-rounded down).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "reason": {
+            "description": "Human-readable reason (`\"target 1 at 2R\"`, `\"measured move\"`, ...).",
+            "type": "string"
+          }
+        }
+      },
       "PolarityStats": {
         "description": "Descriptive stats for Green (`r > 0`) or Red (`r < 0`) periods.",
         "type": "object",
@@ -14326,6 +17063,11 @@
         "description": "`POST /portfolios/{id}/rebalance` request.",
         "type": "object",
         "properties": {
+          "execute": {
+            "description": "When true, execute the generated rebalance orders instead of only previewing.",
+            "default": false,
+            "type": "boolean"
+          },
           "ignore_unaffordable": {
             "description": "Drop universe names that one equal-weight target cannot afford one share of, unless held.",
             "default": false,
@@ -14396,6 +17138,13 @@
           "dry_run": {
             "description": "Always true: the preview trades nothing.",
             "type": "boolean"
+          },
+          "executed_orders": {
+            "description": "Executed order outcomes when `execute` was true.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/RebalanceOrderResultDto"
+            }
           },
           "fees": {
             "description": "Estimated fees across all trades.",
@@ -14873,6 +17622,57 @@
             "description": "Whole shares.",
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
+      "RebalanceOrderResultDto": {
+        "description": "Outcome of one executed rebalance order.",
+        "type": "object",
+        "required": [
+          "instrument",
+          "quantity",
+          "side",
+          "status"
+        ],
+        "properties": {
+          "error": {
+            "description": "Error message, if the order failed.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instrument": {
+            "description": "The instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "order_id": {
+            "description": "Broker or OMS order id, when accepted.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantity": {
+            "description": "Order quantity.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "side": {
+            "description": "Order side (buy or sell).",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderSide"
+              }
+            ]
+          },
+          "status": {
+            "description": "Execution status.",
+            "type": "string"
           }
         }
       },
@@ -16906,6 +19706,50 @@
           }
         }
       },
+      "ScreenSource": {
+        "description": "Screen definition referenced by a [`AlertCondition::ScreenEdge`].",
+        "oneOf": [
+          {
+            "description": "Named built-in or saved screener preset.",
+            "type": "object",
+            "required": [
+              "kind",
+              "preset_id"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "preset"
+                ]
+              },
+              "preset_id": {
+                "description": "Preset identifier.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Inline screener filter specification.",
+            "type": "object",
+            "required": [
+              "filters",
+              "kind"
+            ],
+            "properties": {
+              "filters": {
+                "description": "Opaque filter JSON payload validated by the screener engine."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "inline"
+                ]
+              }
+            }
+          }
+        ]
+      },
       "ScreenerQuery": {
         "title": "ScreenerQuery",
         "description": "`GET /screener/scans` query parameters.\n\nThe structured values are JSON text inside the query string, so the whole request is one flat string map on every transport.",
@@ -16919,7 +19763,7 @@
             ]
           },
           "cursor": {
-            "description": "Resume after this instrument id (a previous response's `next_cursor`); rows are in canonical instrument-id order, so the next page holds only ids sorting after it.",
+            "description": "Resume after this instrument id (a previous response's `next_cursor`); rows are in canonical instrument-id order (or `sort_by` order when `sort_by` is set), so the next page holds only rows sorting after it.",
             "type": [
               "string",
               "null"
@@ -16940,6 +19784,20 @@
             ],
             "format": "uint32",
             "minimum": 0.0
+          },
+          "sort_by": {
+            "description": "Metric key to sort matching rows by (e.g. `\"RSI\"`, `\"SMA20\"`, `\"close\"`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sort_dir": {
+            "description": "Sort direction: `\"asc\"` or `\"desc\"` (defaults to `\"desc\"` when `sort_by` is set).",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "tf": {
             "description": "Timeframe of the bars evaluated (default `1d`).",
@@ -17017,6 +19875,56 @@
           }
         }
       },
+      "SectorBuildupSummaryDto": {
+        "title": "SectorBuildupSummaryDto",
+        "description": "Per-sector buildup count summary in `GET /api/v2/futures/heatmap`.",
+        "type": "object",
+        "required": [
+          "count",
+          "long_buildup",
+          "long_unwinding",
+          "sector",
+          "short_buildup",
+          "short_covering"
+        ],
+        "properties": {
+          "count": {
+            "description": "Total underlyings in this sector.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0.0
+          },
+          "long_buildup": {
+            "description": "Underlyings in `long_buildup`.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0.0
+          },
+          "long_unwinding": {
+            "description": "Underlyings in `long_unwinding`.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0.0
+          },
+          "sector": {
+            "description": "Sector name (or `\"Unclassified\"` when unknown).",
+            "type": "string"
+          },
+          "short_buildup": {
+            "description": "Underlyings in `short_buildup`.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0.0
+          },
+          "short_covering": {
+            "description": "Underlyings in `short_covering`.",
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0.0
+          }
+        },
+        "additionalProperties": false
+      },
       "SideStreakStats": {
         "description": "Descriptive distribution stats for one streak polarity side.",
         "type": "object",
@@ -17050,6 +19958,32 @@
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           }
         }
+      },
+      "SignalDirection": {
+        "description": "The directional bias a signal expresses.",
+        "oneOf": [
+          {
+            "description": "Expects price to rise.",
+            "type": "string",
+            "enum": [
+              "bullish"
+            ]
+          },
+          {
+            "description": "Expects price to fall.",
+            "type": "string",
+            "enum": [
+              "bearish"
+            ]
+          },
+          {
+            "description": "No directional edge.",
+            "type": "string",
+            "enum": [
+              "neutral"
+            ]
+          }
+        ]
       },
       "SignalDirectionDto": {
         "description": "Directional bias of a signal or hedge lookup.",
@@ -17281,6 +20215,31 @@
         },
         "additionalProperties": false
       },
+      "SnoozeAlertRuleRequest": {
+        "title": "SnoozeAlertRuleRequest",
+        "description": "Request payload to snooze an alert rule until a timestamp or for N minutes.",
+        "type": "object",
+        "properties": {
+          "minutes": {
+            "description": "Relative snooze duration in minutes from request time.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint32",
+            "minimum": 0.0
+          },
+          "until": {
+            "description": "Explicit snooze expiry timestamp (UTC).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "Source": {
         "title": "Source",
         "description": "A source feeding a [`Module`], for example a broker adapter or a symbol list.",
@@ -17411,6 +20370,66 @@
             "type": "string"
           }
         }
+      },
+      "StopInvalidationMode": {
+        "description": "How a stop-loss level is evaluated for invalidation.",
+        "oneOf": [
+          {
+            "description": "Stop triggers immediately when price touches the stop level.",
+            "type": "object",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "touch"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Stop triggers only on bar close beyond the stop level.",
+            "type": "object",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "close"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Stop is shielded against intrabar sweeps for `probation_bars` bars.",
+            "type": "object",
+            "required": [
+              "mode",
+              "probation_bars"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "sweep_shield"
+                ]
+              },
+              "probation_bars": {
+                "description": "Number of probation bars (must be >= 1).",
+                "type": "integer",
+                "format": "uint8",
+                "minimum": 0.0
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
       },
       "StopKindDto": {
         "description": "Kind of stop or target line.",
@@ -17703,6 +20722,17 @@
             ],
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
+          "partial_ladder": {
+            "description": "Optional partial entry/exit scaling ladder (`E1/E2` + `3R/5R/7R`).",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/PartialLadderSpec"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "partial_r": {
             "description": "Partial target R for `PartialAndTrail` mode (default `2`).",
             "type": [
@@ -17766,6 +20796,17 @@
             "description": "Inclusive study start date (`YYYY-MM-DD`).",
             "type": "string"
           },
+          "stop_invalidation_mode": {
+            "description": "Optional stop invalidation mode override (used by `SweepShield` stop policy).",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/StopInvalidationMode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "stop_policy_mode": {
             "description": "Stop/exit management policy mode.",
             "default": "outer_atr_buffer",
@@ -17776,8 +20817,17 @@
             ]
           },
           "strategy_id": {
-            "description": "Registered strategy identifier (`\"elephant_edge_v3\"`, `\"elephant_edge\"`, `\"orb_15\"`, `\"orb15\"`).",
+            "description": "Registered strategy identifier (`\"elephant_edge_v3\"`, `\"elephant_edge\"`, `\"mammoth_footprint\"`, `\"orb_15\"`, `\"orb15\"`).",
             "type": "string"
+          },
+          "sweep_probation_bars": {
+            "description": "Optional probation bars for `SweepShield` mild-poke invalidation (defaults to `1`).",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint8",
+            "minimum": 0.0
           },
           "target_r": {
             "description": "Primary reward target R multiple (`>= 1`, default `3`).",
@@ -18765,6 +21815,47 @@
           }
         ]
       },
+      "SubscribeAlertPackRequest": {
+        "title": "SubscribeAlertPackRequest",
+        "description": "Request payload to subscribe to a built-in alpha alert pack.",
+        "type": "object",
+        "required": [
+          "pack_id",
+          "universes"
+        ],
+        "properties": {
+          "delivery": {
+            "description": "Optional delivery policy override.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DeliveryPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pack_id": {
+            "description": "Alert pack identifier.",
+            "type": "string"
+          },
+          "universes": {
+            "description": "Target universes to apply the pack's rules to.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/UniverseTarget"
+            }
+          },
+          "workspace_id": {
+            "description": "Optional workspace scope.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "SuitabilityReason": {
         "description": "A reason with human-readable detail.",
         "type": "object",
@@ -19016,6 +22107,110 @@
           }
         ]
       },
+      "TimeStop": {
+        "description": "Time-stop configuration: exit if the trade has not reached `min_progress_r` within `bars` bars of `timeframe`.",
+        "type": "object",
+        "required": [
+          "bars",
+          "min_progress_r",
+          "timeframe"
+        ],
+        "properties": {
+          "bars": {
+            "description": "Number of bars to allow for progress.",
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0.0
+          },
+          "min_progress_r": {
+            "description": "Minimum progress (in R) required before the time stop expires.",
+            "type": "string"
+          },
+          "timeframe": {
+            "description": "Bar interval the time stop counts in.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Timeframe"
+              }
+            ]
+          }
+        }
+      },
+      "Timeframe": {
+        "description": "Standard bar/candle interval shared across signals, bars, and screener predicates.",
+        "oneOf": [
+          {
+            "description": "1 minute.",
+            "type": "string",
+            "enum": [
+              "m1"
+            ]
+          },
+          {
+            "description": "5 minutes.",
+            "type": "string",
+            "enum": [
+              "m5"
+            ]
+          },
+          {
+            "description": "15 minutes.",
+            "type": "string",
+            "enum": [
+              "m15"
+            ]
+          },
+          {
+            "description": "30 minutes.",
+            "type": "string",
+            "enum": [
+              "m30"
+            ]
+          },
+          {
+            "description": "1 hour.",
+            "type": "string",
+            "enum": [
+              "h1"
+            ]
+          },
+          {
+            "description": "2 hours.",
+            "type": "string",
+            "enum": [
+              "h2"
+            ]
+          },
+          {
+            "description": "4 hours.",
+            "type": "string",
+            "enum": [
+              "h4"
+            ]
+          },
+          {
+            "description": "1 day.",
+            "type": "string",
+            "enum": [
+              "d1"
+            ]
+          },
+          {
+            "description": "1 week.",
+            "type": "string",
+            "enum": [
+              "w1"
+            ]
+          },
+          {
+            "description": "1 calendar month.",
+            "type": "string",
+            "enum": [
+              "month1"
+            ]
+          }
+        ]
+      },
       "TraceContext": {
         "description": "Zero-dependency W3C trace context carrier.\n\nImplements the W3C Trace Context Level 1 specification (`traceparent` header). Enables end-to-end distributed tracing across microservices, asynchronous actor hops, audit logs, and external bridges with zero external crate dependencies.",
         "type": "object",
@@ -19238,6 +22433,175 @@
           }
         }
       },
+      "TradePlan": {
+        "description": "A fully-quantized, risk-sized trade plan.",
+        "type": "object",
+        "required": [
+          "entry",
+          "initial_stop",
+          "instrument",
+          "quantity",
+          "rationale",
+          "reward_risk",
+          "risk_at_stake",
+          "risk_per_unit",
+          "side",
+          "spec_version",
+          "targets",
+          "trail"
+        ],
+        "properties": {
+          "entry": {
+            "description": "Conservative (tick-snapped) entry price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "initial_stop": {
+            "description": "Conservative (tick-snapped) initial stop price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "instrument": {
+            "description": "The instrument to trade.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "quantity": {
+            "description": "Sized quantity (lot-rounded).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "rationale": {
+            "description": "Human-readable rationale documenting the stop rule and sizing path.",
+            "type": "string"
+          },
+          "reward_risk": {
+            "description": "Reward/risk of the first target.",
+            "type": "string"
+          },
+          "risk_at_stake": {
+            "description": "`risk_per_unit × quantity`, the total capital at stake.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Money"
+              }
+            ]
+          },
+          "risk_per_unit": {
+            "description": "`|entry - initial_stop|`, the per-unit risk.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Trade side.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderSide"
+              }
+            ]
+          },
+          "spec_version": {
+            "description": "Spec version this plan was built from.",
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0.0
+          },
+          "targets": {
+            "description": "Scale-out targets, in order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/PlannedTarget"
+            }
+          },
+          "trail": {
+            "description": "Trailing-stop configuration.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/TrailSpec"
+              }
+            ]
+          }
+        }
+      },
+      "TradePlanPreviewRequest": {
+        "title": "TradePlanPreviewRequest",
+        "description": "`POST /api/v2/trade-plan` request body.",
+        "type": "object",
+        "required": [
+          "capital",
+          "preset",
+          "symbol"
+        ],
+        "properties": {
+          "capital": {
+            "description": "Deployed capital in the instrument's settlement currency.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "overrides": {
+            "description": "Optional strict overrides for the preset specification."
+          },
+          "preset": {
+            "description": "Canonical trade-plan preset identifier (e.g. `\"ee_plus\"`, `\"qullamaggie\"`, `\"atr_swing\"`).",
+            "type": "string"
+          },
+          "risk_pct": {
+            "description": "Optional per-trade risk fraction (e.g. `0.01` for 1%).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "symbol": {
+            "description": "Target instrument identifier (e.g. `\"NSE:RELIANCE-EQ\"`).",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "use_pattern": {
+            "description": "Whether to anchor on the latest detected chart pattern when available.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "TradePlanPreviewResponse": {
+        "title": "TradePlanPreviewResponse",
+        "description": "`POST /api/v2/trade-plan` response body.",
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "pattern": {
+            "description": "Detected chart pattern used to anchor the plan, if `use_pattern` was enabled and one was found.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ChartPattern"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plan": {
+            "description": "Quantized, risk-sized trade plan.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/TradePlan"
+              }
+            ]
+          }
+        }
+      },
       "TradingState": {
         "title": "TradingState",
         "description": "The operator trading state every write route evaluates against (ADR 0018).",
@@ -19333,6 +22697,218 @@
             "allOf": [
               {
                 "$ref": "#/definitions/TradingState"
+              }
+            ]
+          }
+        }
+      },
+      "TrailRule": {
+        "description": "How the stop trails the position after activation.",
+        "oneOf": [
+          {
+            "description": "No trailing.",
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "off"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Trail `mult × atr` from the highest high (long) / lowest low (short).",
+            "type": "object",
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "atr"
+                ]
+              },
+              "params": {
+                "type": "object",
+                "required": [
+                  "mult"
+                ],
+                "properties": {
+                  "mult": {
+                    "description": "ATR multiple.",
+                    "type": "string",
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Trail on swing structure.",
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "swing"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Chandelier trail.",
+            "type": "object",
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "chandelier"
+                ]
+              },
+              "params": {
+                "type": "object",
+                "required": [
+                  "mult",
+                  "period"
+                ],
+                "properties": {
+                  "mult": {
+                    "description": "ATR multiple.",
+                    "type": "string",
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "period": {
+                    "description": "Lookback periods.",
+                    "type": "integer",
+                    "format": "uint32",
+                    "minimum": 0.0
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Exit on a close beyond the moving average (long exits on a close below, short on a close above).",
+            "type": "object",
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "close_ma"
+                ]
+              },
+              "params": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "period"
+                ],
+                "properties": {
+                  "kind": {
+                    "description": "Moving-average kind.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/MaKind"
+                      }
+                    ]
+                  },
+                  "period": {
+                    "description": "Moving-average period.",
+                    "type": "integer",
+                    "format": "uint32",
+                    "minimum": 0.0
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Trail a fixed percentage from the running extreme.",
+            "type": "object",
+            "required": [
+              "kind",
+              "params"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "percent"
+                ]
+              },
+              "params": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "TrailSpec": {
+        "description": "Full trailing-stop configuration carried into a [`TradePlan`].",
+        "type": "object",
+        "required": [
+          "activation_after_r",
+          "rule"
+        ],
+        "properties": {
+          "activation_after_r": {
+            "description": "Trailing activates once the trade is `activation_after_r` multiples in profit.",
+            "type": "string"
+          },
+          "breakeven_after": {
+            "description": "Optional breakeven trigger.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/BreakevenTrigger"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rule": {
+            "description": "The trailing rule applied after activation.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/TrailRule"
+              }
+            ]
+          },
+          "time_stop": {
+            "description": "Optional time stop.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/TimeStop"
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -19528,6 +23104,114 @@
           }
         }
       },
+      "UniverseTarget": {
+        "description": "Target universe evaluated by an alert rule.",
+        "oneOf": [
+          {
+            "description": "Instruments held in a user portfolio.",
+            "type": "object",
+            "required": [
+              "id",
+              "kind"
+            ],
+            "properties": {
+              "id": {
+                "description": "Portfolio identifier.",
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "portfolio"
+                ]
+              }
+            }
+          },
+          {
+            "description": "Instruments tracked in a user watchlist.",
+            "type": "object",
+            "required": [
+              "id",
+              "kind"
+            ],
+            "properties": {
+              "id": {
+                "description": "Watchlist identifier.",
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "watchlist"
+                ]
+              }
+            }
+          },
+          {
+            "description": "Constituents of a named index (e.g. `nifty50`).",
+            "type": "object",
+            "required": [
+              "index_id",
+              "kind"
+            ],
+            "properties": {
+              "index_id": {
+                "description": "Canonical index identifier.",
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "index"
+                ]
+              }
+            }
+          },
+          {
+            "description": "Constituents of a named sector.",
+            "type": "object",
+            "required": [
+              "kind",
+              "sector"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "sector"
+                ]
+              },
+              "sector": {
+                "description": "Sector name or identifier.",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Explicit list of instruments.",
+            "type": "object",
+            "required": [
+              "instruments",
+              "kind"
+            ],
+            "properties": {
+              "instruments": {
+                "description": "Instruments to monitor.",
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/InstrumentId"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "explicit"
+                ]
+              }
+            }
+          }
+        ]
+      },
       "UniversesResponse": {
         "title": "UniversesResponse",
         "description": "`GET /universes` response body.",
@@ -19559,6 +23243,86 @@
             }
           }
         }
+      },
+      "UpdateAlertRuleRequest": {
+        "title": "UpdateAlertRuleRequest",
+        "description": "Request payload to partially update an existing alert rule.",
+        "type": "object",
+        "properties": {
+          "condition": {
+            "description": "Updated trigger condition.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AlertCondition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delivery": {
+            "description": "Updated delivery policy.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DeliveryPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "description": "Updated enabled state.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "frequency": {
+            "description": "Updated evaluation frequency.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AlertFrequency"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "description": "Updated rule name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snoozed_until": {
+            "description": "Updated snooze expiry timestamp (UTC).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "universes": {
+            "description": "Updated target universes.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/definitions/UniverseTarget"
+            }
+          },
+          "workspace_id": {
+            "description": "Updated workspace scope.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
       },
       "VolatilityRegime": {
         "description": "Trailing volatility regime classification (empirical terciles).",
