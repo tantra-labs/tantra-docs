@@ -203,6 +203,7 @@ Ledger, tax, fees, audit, concentration, WAC and equity-curve reports
 | `POST` | `/research/dossiers` | any token | POST /research/dossiers | — | JSON (≤ 2048 KiB) | JSON |
 | `GET` | `/research/dossiers/{id}` | read | GET /research/dossiers/{id} | — | — | JSON |
 | `POST` | `/research/dossiers/{id}/verify` | any token | POST /research/dossiers/{id}/verify | — | JSON (≤ 1 KiB) | JSON |
+| `POST` | `/trade-plan` | read | Stateless trade-plan preview over recent daily bars; places no orders | — | `TradePlanPreviewRequest` (≤ 1024 KiB) | `TradePlanPreviewResponse` |
 
 ## runs
 
