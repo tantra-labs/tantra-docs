@@ -14,6 +14,17 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/alerts` | any token | GET /alerts | — | — | JSON |
 | `POST` | `/alerts` | any token | POST /alerts | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/alerts/digests` | any token | List caller digest preferences and pending digest alert events | — | — | `AlertDigestsResponse` |
+| `POST` | `/alerts/digests/preferences` | any token | Update caller notification digest preferences | — | `DigestPreferencesDto` (≤ 1024 KiB) | `DigestPreferencesDto` |
+| `POST` | `/alerts/evaluate` | any token | Evaluate enabled, non-snoozed group alert rules for the caller | — | JSON (≤ 1024 KiB) | `AlertEventsResponse` |
+| `GET` | `/alerts/events` | any token | List caller-scoped fired group alert events | — | — | `AlertEventsResponse` |
+| `GET` | `/alerts/presets` | read | List built-in alpha-alert preset packs | — | — | `AlertPresetsResponse` |
+| `POST` | `/alerts/presets/subscribe` | any token | Subscribe to a built-in alpha-alert preset pack | — | `SubscribeAlertPackRequest` (≤ 1024 KiB) | `AlertRuleDto` |
+| `GET` | `/alerts/rules` | any token | List caller-scoped group alpha-alert rules | — | — | `AlertRulesResponse` |
+| `POST` | `/alerts/rules` | any token | Create a caller-scoped group alpha-alert rule | — | `CreateAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
+| `PATCH` | `/alerts/rules/{id}` | any token | Partially update a caller-scoped group alpha-alert rule | — | `UpdateAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
+| `DELETE` | `/alerts/rules/{id}` | any token | Delete a caller-scoped group alpha-alert rule | — | — | JSON |
+| `POST` | `/alerts/rules/{id}/snooze` | any token | Snooze a caller-scoped group alpha-alert rule | — | `SnoozeAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
 | `DELETE` | `/alerts/{id}` | any token | DELETE /alerts/{id} | — | — | JSON |
 
 ## approvals
