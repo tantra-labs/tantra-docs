@@ -94,6 +94,7 @@ Market data endpoints (instruments, quotes, bars, depth)
 | `GET` | `/bars/{id}` | read | Historical bars for an instrument | `from`?, `to`?, `timeframe`? | — | JSON |
 | `GET` | `/depth/{id}` | read | Order book depth for an instrument | — | — | JSON |
 | `GET` | `/futures/buildup-cycle` | read | Continuous futures 4-phase buildup, basis/carry and the LB-SB cycle regime | `symbol`, `from`?, `to`?, `sessions`? | — | `ResponseEnvelope_for_FuturesBuildupCycleResponse` |
+| `GET` | `/futures/heatmap` | read | Universe-wide futures buildup heatmap and sector aggregation | `as_of`?, `sector`?, `limit`? | — | `FuturesHeatmapResponse` |
 | `GET` | `/instruments` | read | List or fuzzy-search instruments | `exchange`?, `symbol`?, `q`?, `limit`? | — | array of `InstrumentId` |
 | `GET` | `/instruments/{id}` | read | Fetch a single instrument reference | — | — | JSON |
 | `GET` | `/options/chain` | read | Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain | `symbol`, `expiry`?, `as_of`? | — | `ResponseEnvelope_for_OptionsChainResponse` |
