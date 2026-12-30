@@ -80,6 +80,12 @@ Multi-asset statistical & event study workbench
 | `POST` | `/studies/experimental-analysis/outlier-news` | read | Retrieve dated archival news, macro releases & filings for outlier windows | — | `ExperimentalOutlierNewsRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_ExperimentalOutlierNewsResponse` |
 | `POST` | `/studies/experimental-analysis/returns` | read | Evaluate period returns, streaks, Markov, distribution, and outlier study | — | `ExperimentalReturnsRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_ExperimentalReturnsResponse` |
 
+## fees
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `POST` | `/fees/estimate` | read | Estimate delivery-equity fees per leg | — | `FeeEstimateRequestDto` (≤ 1024 KiB) | `ResponseEnvelope_for_FeeEstimateResponse` |
+
 ## instruments
 
 | Method | Path | Scope | Summary | Query | Request | Response |
