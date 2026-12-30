@@ -169,6 +169,7 @@ Portfolio endpoints (holdings, accounts, trades)
 | `GET` | `/portfolio/holdings` | read | Current holdings | — | — | JSON |
 | `GET` | `/portfolio/positions` | read | Current open positions | — | — | JSON |
 | `GET` | `/portfolio/trades` | read | Portfolio trade history | — | — | JSON |
+| `GET` | `/portfolios/{id}/capital-gains` | read | Realized FIFO capital gains of a stored portfolio for one financial year | `fy`? | — | `ResponseEnvelope_for_PortfolioCapitalGainsResponse` |
 
 ## portfolios
 
