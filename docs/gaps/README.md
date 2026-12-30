@@ -4,7 +4,9 @@ Per workspace rule `.agents/rules/gap-tracking.md`: each gap is an individual mi
 
 ## Open Gaps
 
-*(none)*
+| # | Title | Scope | Plan |
+|---|---|---|---|
+| [0008](0008-document-12-category-api-surface-stream-acp-and-broker-quirks.md) | `api-reference.md` renders 89 `AnyValue` schemas without `C1`–`C12` categorization and lacks `/stream`, `/acp`, `/postbacks`, and Dhan/Zerodha/AngelOne ACL specs | `docs/api/`, `docs/india/`, `scripts/gen_api_reference.py` | [0008](../plans/0008-categorized-api-reference-broker-acl-guides-and-schema-gates.md) (root `0037`) |
 
 ## Closed Gaps
 
