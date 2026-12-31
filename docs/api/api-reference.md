@@ -12,8 +12,8 @@
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/alerts` | any token | GET /alerts | — | — | JSON |
-| `POST` | `/alerts` | any token | POST /alerts | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/alerts` | any token | GET /alerts | — | — | `ResponseEnvelope_for_PriceAlertsResponse` |
+| `POST` | `/alerts` | any token | POST /alerts | — | `CreateAlertRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PriceAlertDto` |
 | `GET` | `/alerts/digests` | any token | List caller digest preferences and pending digest alert events | — | — | `AlertDigestsResponse` |
 | `POST` | `/alerts/digests/preferences` | any token | Update caller notification digest preferences | — | `DigestPreferencesDto` (≤ 1024 KiB) | `DigestPreferencesDto` |
 | `POST` | `/alerts/evaluate` | any token | Evaluate enabled, non-snoozed group alert rules for the caller | — | JSON (≤ 1024 KiB) | `AlertEventsResponse` |
@@ -23,35 +23,35 @@
 | `GET` | `/alerts/rules` | any token | List caller-scoped group alpha-alert rules | — | — | `AlertRulesResponse` |
 | `POST` | `/alerts/rules` | any token | Create a caller-scoped group alpha-alert rule | — | `CreateAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
 | `PATCH` | `/alerts/rules/{id}` | any token | Partially update a caller-scoped group alpha-alert rule | — | `UpdateAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
-| `DELETE` | `/alerts/rules/{id}` | any token | Delete a caller-scoped group alpha-alert rule | — | — | JSON |
+| `DELETE` | `/alerts/rules/{id}` | any token | Delete a caller-scoped group alpha-alert rule | — | — | `ResponseEnvelope_for_AlertRuleDeletedResponse` |
 | `POST` | `/alerts/rules/{id}/snooze` | any token | Snooze a caller-scoped group alpha-alert rule | — | `SnoozeAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
-| `DELETE` | `/alerts/{id}` | any token | DELETE /alerts/{id} | — | — | JSON |
+| `DELETE` | `/alerts/{id}` | any token | DELETE /alerts/{id} | — | — | `ResponseEnvelope_for_PriceAlertDto` |
 
 ## approvals
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/approvals` | admin | GET /approvals | — | — | JSON |
-| `POST` | `/approvals/{id}/approve` | admin | POST /approvals/{id}/approve | — | JSON (≤ 1024 KiB) | JSON |
-| `POST` | `/approvals/{id}/reject` | admin | POST /approvals/{id}/reject | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/approvals` | admin | GET /approvals | — | — | `ResponseEnvelope_for_ApprovalQueueResponse` |
+| `POST` | `/approvals/{id}/approve` | admin | POST /approvals/{id}/approve | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_LedgerOrderDto` |
+| `POST` | `/approvals/{id}/reject` | admin | POST /approvals/{id}/reject | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_ApprovalRejectResponse` |
 
 ## bars
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `POST` | `/bars/download` | research | POST /bars/download | — | JSON (≤ 4 KiB) | JSON |
+| `POST` | `/bars/download` | research | POST /bars/download | — | `BarsDownloadRequest` (≤ 4 KiB) | `ResponseEnvelope_for_BarsDownloadResponse` |
 
 ## block-deals
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/block-deals` | read | GET /block-deals | — | — | JSON |
+| `GET` | `/block-deals` | read | GET /block-deals | — | — | `ResponseEnvelope_for_BlockDealsResponse` |
 
 ## calendar
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/calendar` | read | GET /calendar | — | — | JSON |
+| `GET` | `/calendar` | read | GET /calendar | — | — | `ResponseEnvelope_for_MarketCalendarResponse` |
 
 ## chat
 
@@ -90,7 +90,7 @@ Multi-asset statistical & event study workbench
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/instruments/{id}/profile` | read | GET /instruments/{id}/profile | — | — | JSON |
+| `GET` | `/instruments/{id}/profile` | read | GET /instruments/{id}/profile | — | — | `ResponseEnvelope_for_SymbolProfileDto` |
 
 ## library
 
@@ -107,16 +107,16 @@ Market data endpoints (instruments, quotes, bars, depth)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `POST` | `/bars` | trade | Ingest tick/bar data | — | JSON (≤ 16384 KiB) | JSON |
-| `GET` | `/bars/{id}` | read | Historical bars for an instrument | `from`?, `to`?, `timeframe`? | — | JSON |
-| `GET` | `/depth/{id}` | read | Order book depth for an instrument | — | — | JSON |
+| `POST` | `/bars` | trade | Ingest tick/bar data | — | `BarsIngestRequest` (≤ 16384 KiB) | `ResponseEnvelope_for_BarsIngestResponse` |
+| `GET` | `/bars/{id}` | read | Historical bars for an instrument | `from`?, `to`?, `timeframe`? | — | `ResponseEnvelope_for_BarsResponse` |
+| `GET` | `/depth/{id}` | read | Order book depth for an instrument | — | — | `ResponseEnvelope_for_DepthResponse` |
 | `GET` | `/futures/buildup-cycle` | read | Continuous futures 4-phase buildup, basis/carry and the LB-SB cycle regime | `symbol`, `from`?, `to`?, `sessions`? | — | `ResponseEnvelope_for_FuturesBuildupCycleResponse` |
 | `GET` | `/futures/heatmap` | read | Universe-wide futures buildup heatmap and sector aggregation | `as_of`?, `sector`?, `limit`? | — | `FuturesHeatmapResponse` |
 | `GET` | `/instruments` | read | List or fuzzy-search instruments | `exchange`?, `symbol`?, `q`?, `limit`? | — | array of `InstrumentId` |
-| `GET` | `/instruments/{id}` | read | Fetch a single instrument reference | — | — | JSON |
+| `GET` | `/instruments/{id}` | read | Fetch a single instrument reference | — | — | `ResponseEnvelope_for_InstrumentDto` |
 | `GET` | `/options/chain` | read | Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain | `symbol`, `expiry`?, `as_of`? | — | `ResponseEnvelope_for_OptionsChainResponse` |
 | `GET` | `/options/oi-timeseries` | read | Intraday PE-CE OI, PCR, ATM straddle decay and Smart OI zones (expired-expiry replay) | `symbol`, `expiry`?, `as_of`?, `limit`? | — | `ResponseEnvelope_for_OptionsOiTimeseriesResponse` |
-| `GET` | `/quotes` | read | Get latest quotes | — | — | JSON |
+| `GET` | `/quotes` | read | Get latest quotes | — | — | `ResponseEnvelope_for_QuotesResponse` |
 
 ## market-reference
 
@@ -154,9 +154,9 @@ Meta endpoints (schema, health, capabilities)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `POST` | `/orders/basket` | trade | POST /orders/basket | — | JSON (≤ 256 KiB) | JSON |
-| `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | JSON |
-| `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | JSON (≤ 1024 KiB) | JSON |
+| `POST` | `/orders/basket` | trade | POST /orders/basket | — | `OrdersBasketRequest` (≤ 256 KiB) | `ResponseEnvelope_for_BasketQueuedResponse` |
+| `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | `ResponseEnvelope_for_LedgerOrderDto` |
+| `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_OrderCancelResponse` |
 
 ## portfolio
 
@@ -296,11 +296,11 @@ Trading endpoints (orders, positions)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/orders` | trade | List orders | — | — | JSON |
-| `POST` | `/orders` | trade | Place a new order | — | JSON (≤ 1024 KiB) | JSON |
-| `GET` | `/orders/events` | trade | Caller-scoped order row changes after a cursor (live gateway drain) | `after`?, `limit`? | — | JSON |
-| `GET` | `/orders/{id}/fills` | read | Fills for one order | — | — | JSON |
-| `POST` | `/positions/close` | trade | Close all open positions | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/orders` | trade | List orders | — | — | `ResponseEnvelope_for_LedgerOrdersResponse` |
+| `POST` | `/orders` | trade | Place a new order | — | `OrdersRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PlaceOrderResponse` |
+| `GET` | `/orders/events` | trade | Caller-scoped order row changes after a cursor (live gateway drain) | `after`?, `limit`? | — | `ResponseEnvelope_for_OrderEventsPageDto` |
+| `GET` | `/orders/{id}/fills` | read | Fills for one order | — | — | `ResponseEnvelope_for_OrderFillsResponse` |
+| `POST` | `/positions/close` | trade | Close all open positions | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_PositionsCloseResponse` |
 | `GET` | `/trading-state` | admin | Read the operator trading state | — | — | `ResponseEnvelope_for_TradingStateResponse` |
 | `PUT` | `/trading-state` | admin | Transition the operator trading state | — | `TradingStateRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_TradingStateChange` |
 
