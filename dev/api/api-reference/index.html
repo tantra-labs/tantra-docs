@@ -4255,6 +4255,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      fees
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#instruments" class="md-nav__link">
     <span class="md-ellipsis">
       instruments
@@ -4734,6 +4743,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fees" class="md-nav__link">
+    <span class="md-ellipsis">
+      fees
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#instruments" class="md-nav__link">
     <span class="md-ellipsis">
       instruments
@@ -4971,7 +4989,7 @@
 <td>GET /alerts</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PriceAlertsResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -4979,8 +4997,8 @@
 <td>any token</td>
 <td>POST /alerts</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>CreateAlertRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_PriceAlertDto</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5070,7 +5088,7 @@
 <td>Delete a caller-scoped group alpha-alert rule</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_AlertRuleDeletedResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5088,7 +5106,7 @@
 <td>DELETE /alerts/{id}</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PriceAlertDto</code></td>
 </tr>
 </tbody>
 </table>
@@ -5113,7 +5131,7 @@
 <td>GET /approvals</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ApprovalQueueResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5122,7 +5140,7 @@
 <td>POST /approvals/{id}/approve</td>
 <td>—</td>
 <td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_LedgerOrderDto</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5131,7 +5149,7 @@
 <td>POST /approvals/{id}/reject</td>
 <td>—</td>
 <td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ApprovalRejectResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -5155,8 +5173,8 @@
 <td>research</td>
 <td>POST /bars/download</td>
 <td>—</td>
-<td>JSON (≤ 4 KiB)</td>
-<td>JSON</td>
+<td><code>BarsDownloadRequest</code> (≤ 4 KiB)</td>
+<td><code>ResponseEnvelope_for_BarsDownloadResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -5181,7 +5199,7 @@
 <td>GET /block-deals</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_BlockDealsResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -5206,7 +5224,7 @@
 <td>GET /calendar</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_MarketCalendarResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -5361,6 +5379,31 @@
 </tr>
 </tbody>
 </table>
+<h2 id="fees">fees<a class="headerlink" href="#fees" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Summary</th>
+<th>Query</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/fees/estimate</code></td>
+<td>read</td>
+<td>Estimate delivery-equity fees per leg</td>
+<td>—</td>
+<td><code>FeeEstimateRequestDto</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_FeeEstimateResponse</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="instruments">instruments<a class="headerlink" href="#instruments" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5382,7 +5425,7 @@
 <td>GET /instruments/{id}/profile</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_SymbolProfileDto</code></td>
 </tr>
 </tbody>
 </table>
@@ -5459,8 +5502,8 @@
 <td>trade</td>
 <td>Ingest tick/bar data</td>
 <td>—</td>
-<td>JSON (≤ 16384 KiB)</td>
-<td>JSON</td>
+<td><code>BarsIngestRequest</code> (≤ 16384 KiB)</td>
+<td><code>ResponseEnvelope_for_BarsIngestResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5469,7 +5512,7 @@
 <td>Historical bars for an instrument</td>
 <td><code>from</code>?, <code>to</code>?, <code>timeframe</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_BarsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5478,7 +5521,7 @@
 <td>Order book depth for an instrument</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_DepthResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5514,7 +5557,7 @@
 <td>Fetch a single instrument reference</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_InstrumentDto</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5541,7 +5584,7 @@
 <td>Get latest quotes</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_QuotesResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -5703,8 +5746,8 @@
 <td>trade</td>
 <td>POST /orders/basket</td>
 <td>—</td>
-<td>JSON (≤ 256 KiB)</td>
-<td>JSON</td>
+<td><code>OrdersBasketRequest</code> (≤ 256 KiB)</td>
+<td><code>ResponseEnvelope_for_BasketQueuedResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5713,7 +5756,7 @@
 <td>GET /orders/{id}</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_LedgerOrderDto</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5722,7 +5765,7 @@
 <td>POST /orders/{id}/cancel</td>
 <td>—</td>
 <td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_OrderCancelResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -5785,6 +5828,15 @@
 <td>—</td>
 <td>—</td>
 <td>JSON</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/portfolios/{id}/capital-gains</code></td>
+<td>read</td>
+<td>Realized FIFO capital gains of a stored portfolio for one financial year</td>
+<td><code>fy</code>?</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_PortfolioCapitalGainsResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -6472,7 +6524,7 @@
 <td>List orders</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_LedgerOrdersResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6480,8 +6532,8 @@
 <td>trade</td>
 <td>Place a new order</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>OrdersRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_PlaceOrderResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6490,7 +6542,7 @@
 <td>Caller-scoped order row changes after a cursor (live gateway drain)</td>
 <td><code>after</code>?, <code>limit</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_OrderEventsPageDto</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6499,7 +6551,7 @@
 <td>Fills for one order</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_OrderFillsResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6508,7 +6560,7 @@
 <td>Close all open positions</td>
 <td>—</td>
 <td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PositionsCloseResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
