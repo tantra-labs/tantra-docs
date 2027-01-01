@@ -32,7 +32,7 @@
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/approvals` | admin | GET /approvals | — | — | `ResponseEnvelope_for_ApprovalQueueResponse` |
-| `POST` | `/approvals/{id}/approve` | admin | POST /approvals/{id}/approve | — | — | `ResponseEnvelope_for_LedgerOrderDto` |
+| `POST` | `/approvals/{id}/approve` | admin | POST /approvals/{id}/approve | — | — | `ResponseEnvelope_for_OrderDto` |
 | `POST` | `/approvals/{id}/reject` | admin | POST /approvals/{id}/reject | — | — | `ResponseEnvelope_for_ApprovalRejectResponse` |
 
 ## bars
@@ -155,7 +155,7 @@ Meta endpoints (schema, health, capabilities)
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
 | `POST` | `/orders/basket` | trade | POST /orders/basket | — | `OrdersBasketRequest` (≤ 256 KiB) | `ResponseEnvelope_for_BasketQueuedResponse` |
-| `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | `ResponseEnvelope_for_LedgerOrderDto` |
+| `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | `ResponseEnvelope_for_OrderDto` |
 | `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | — | `ResponseEnvelope_for_OrderCancelResponse` |
 
 ## portfolio
@@ -296,7 +296,7 @@ Trading endpoints (orders, positions)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/orders` | trade | List orders | — | — | `ResponseEnvelope_for_LedgerOrdersResponse` |
+| `GET` | `/orders` | trade | List orders | — | — | `ResponseEnvelope_for_OrdersResponse` |
 | `POST` | `/orders` | trade | Place a new order | — | `OrdersRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PlaceOrderResponse` |
 | `GET` | `/orders/events` | trade | Caller-scoped order row changes after a cursor (live gateway drain) | `after`?, `limit`? | — | `ResponseEnvelope_for_OrderEventsPageDto` |
 | `GET` | `/orders/{id}/fills` | read | Fills for one order | — | — | `ResponseEnvelope_for_OrderFillsResponse` |
