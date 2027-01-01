@@ -6912,6 +6912,148 @@
         "x-tantra-max-body-bytes": 1048576
       }
     },
+    "/positions/convert": {
+      "post": {
+        "tags": [
+          "positions"
+        ],
+        "summary": "POST /positions/convert",
+        "operationId": "postPositionsConvert",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "PositionConvertRequestDto",
+                "description": "Body of `POST /positions/convert`.",
+                "type": "object",
+                "required": [
+                  "from",
+                  "instrument_id",
+                  "quantity",
+                  "side",
+                  "to"
+                ],
+                "properties": {
+                  "client_id": {
+                    "description": "Optional client reference.",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "from": {
+                    "description": "Source product.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/Product"
+                      }
+                    ]
+                  },
+                  "instrument_id": {
+                    "description": "Instrument of the position to convert.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/InstrumentId"
+                      }
+                    ]
+                  },
+                  "quantity": {
+                    "description": "Quantity to convert (decimal string).",
+                    "type": "string"
+                  },
+                  "side": {
+                    "description": "Side of the position: `buy` converts a long, `sell` a short.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/OrderSideDto"
+                      }
+                    ]
+                  },
+                  "to": {
+                    "description": "Target product.",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/Product"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Positions after the conversion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_BookPositionsResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/BookPositionsResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "trade"
+            ]
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      }
+    },
     "/profile": {
       "get": {
         "tags": [
@@ -29051,6 +29193,64 @@
             "type": "integer",
             "format": "uint64",
             "minimum": 0.0
+          }
+        }
+      },
+      "PositionConvertRequestDto": {
+        "title": "PositionConvertRequestDto",
+        "description": "Body of `POST /positions/convert`.",
+        "type": "object",
+        "required": [
+          "from",
+          "instrument_id",
+          "quantity",
+          "side",
+          "to"
+        ],
+        "properties": {
+          "client_id": {
+            "description": "Optional client reference.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from": {
+            "description": "Source product.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Product"
+              }
+            ]
+          },
+          "instrument_id": {
+            "description": "Instrument of the position to convert.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "quantity": {
+            "description": "Quantity to convert (decimal string).",
+            "type": "string"
+          },
+          "side": {
+            "description": "Side of the position: `buy` converts a long, `sell` a short.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderSideDto"
+              }
+            ]
+          },
+          "to": {
+            "description": "Target product.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Product"
+              }
+            ]
           }
         }
       },

@@ -203,6 +203,7 @@ Portfolio endpoints (holdings, accounts, trades)
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/positions` | read | GET /positions | — | — | `ResponseEnvelope_for_BookPositionsResponse` |
+| `POST` | `/positions/convert` | trade | POST /positions/convert | — | `PositionConvertRequestDto` (≤ 1024 KiB) | `ResponseEnvelope_for_BookPositionsResponse` |
 
 ## profile
 
