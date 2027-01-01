@@ -165,24 +165,24 @@ Portfolio endpoints (holdings, accounts, trades)
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/portfolio` | read | Get portfolio | — | — | `PortfolioSummaryResponse` |
-| `GET` | `/portfolio/accounts` | read | List portfolio accounts | — | — | JSON |
-| `GET` | `/portfolio/holdings` | read | Current holdings | — | — | JSON |
-| `GET` | `/portfolio/positions` | read | Current open positions | — | — | JSON |
-| `GET` | `/portfolio/trades` | read | Portfolio trade history | — | — | JSON |
+| `GET` | `/portfolio/accounts` | read | List portfolio accounts | — | — | `ResponseEnvelope_for_PortfolioAccountsResponse` |
+| `GET` | `/portfolio/holdings` | read | Current holdings | — | — | `ResponseEnvelope_for_PortfolioHoldingsResponse` |
+| `GET` | `/portfolio/positions` | read | Current open positions | — | — | `ResponseEnvelope_for_PortfolioPositionsResponse` |
+| `GET` | `/portfolio/trades` | read | Portfolio trade history | — | — | `ResponseEnvelope_for_TradesResponse` |
 | `GET` | `/portfolios/{id}/capital-gains` | read | Realized FIFO capital gains of a stored portfolio for one financial year | `fy`? | — | `ResponseEnvelope_for_PortfolioCapitalGainsResponse` |
 
 ## portfolios
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/portfolios` | read | GET /portfolios | — | — | JSON |
-| `GET` | `/portfolios/{id}` | read | GET /portfolios/{id} | — | — | JSON |
-| `PUT` | `/portfolios/{id}` | any token | PUT /portfolios/{id} | — | JSON (≤ 2048 KiB) | JSON |
-| `DELETE` | `/portfolios/{id}` | any token | DELETE /portfolios/{id} | — | — | JSON |
-| `GET` | `/portfolios/{id}/document` | read | GET /portfolios/{id}/document | — | — | JSON |
-| `POST` | `/portfolios/{id}/impact` | read | POST /portfolios/{id}/impact | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/portfolios` | read | GET /portfolios | — | — | `ResponseEnvelope_for_PortfoliosListResponse` |
+| `GET` | `/portfolios/{id}` | read | GET /portfolios/{id} | — | — | `ResponseEnvelope_for_PortfolioSummaryResponse` |
+| `PUT` | `/portfolios/{id}` | any token | PUT /portfolios/{id} | — | `PortfolioDocumentDto` (≤ 2048 KiB) | `ResponseEnvelope_for_PortfolioDocumentDto` |
+| `DELETE` | `/portfolios/{id}` | any token | DELETE /portfolios/{id} | — | — | `ResponseEnvelope_for_PortfolioDeletedResponse` |
+| `GET` | `/portfolios/{id}/document` | read | GET /portfolios/{id}/document | — | — | `ResponseEnvelope_for_PortfolioDocumentDto` |
+| `POST` | `/portfolios/{id}/impact` | read | POST /portfolios/{id}/impact | — | `PortfolioImpactRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PortfolioImpactResponse` |
 | `POST` | `/portfolios/{id}/rebalance` | read | Read-only dry-run rebalance preview; places no orders and changes no state | — | `PortfolioRebalanceRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PortfolioRebalanceResponse` |
-| `GET` | `/portfolios/{id}/risk` | read | GET /portfolios/{id}/risk | — | — | JSON |
+| `GET` | `/portfolios/{id}/risk` | read | GET /portfolios/{id}/risk | — | — | `ResponseEnvelope_for_PortfolioRiskResponse` |
 
 ## profile
 
@@ -190,14 +190,14 @@ User profile (layouts, modules, watchlists)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/profile` | any token | Get the user profile | — | — | JSON |
-| `PUT` | `/profile` | any token | Replace the user profile | — | JSON (≤ 1024 KiB) | JSON |
-| `GET` | `/profile/layouts` | any token | List named workbench layouts | — | — | JSON |
-| `PUT` | `/profile/layouts/{name}` | any token | Create or replace a named layout | — | JSON (≤ 1024 KiB) | JSON |
-| `DELETE` | `/profile/layouts/{name}` | any token | Delete a named layout | — | — | JSON |
-| `GET` | `/profile/modules` | any token | List profile modules | — | — | JSON |
-| `PUT` | `/profile/modules/{id}` | any token | Create or replace a profile module | — | JSON (≤ 1024 KiB) | JSON |
-| `DELETE` | `/profile/modules/{id}` | any token | Delete a profile module | — | — | JSON |
+| `GET` | `/profile` | any token | Get the user profile | — | — | `ResponseEnvelope_for_Profile` |
+| `PUT` | `/profile` | any token | Replace the user profile | — | `Profile` (≤ 1024 KiB) | `ResponseEnvelope_for_Profile` |
+| `GET` | `/profile/layouts` | any token | List named workbench layouts | — | — | `ResponseEnvelope_for_LayoutsResponse` |
+| `PUT` | `/profile/layouts/{name}` | any token | Create or replace a named layout | — | `LayoutDocument` (≤ 1024 KiB) | `ResponseEnvelope_for_ProfileRevision` |
+| `DELETE` | `/profile/layouts/{name}` | any token | Delete a named layout | — | — | `ResponseEnvelope_for_ProfileRevision` |
+| `GET` | `/profile/modules` | any token | List profile modules | — | — | `ResponseEnvelope_for_ModulesResponse` |
+| `PUT` | `/profile/modules/{id}` | any token | Create or replace a profile module | — | `Module` (≤ 1024 KiB) | `ResponseEnvelope_for_ProfileRevision` |
+| `DELETE` | `/profile/modules/{id}` | any token | Delete a profile module | — | — | `ResponseEnvelope_for_ProfileRevision` |
 
 ## reports
 
@@ -205,14 +205,14 @@ Ledger, tax, fees, audit, concentration, WAC and equity-curve reports
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/reports/audit` | read | Order and execution audit trail | — | — | JSON |
-| `GET` | `/reports/concentration` | read | Portfolio concentration report | — | — | JSON |
-| `GET` | `/reports/equity-curve` | read | Equity curve report | — | — | JSON |
-| `GET` | `/reports/fees` | read | Fees report | — | — | JSON |
-| `GET` | `/reports/ledger` | read | General ledger report | — | — | JSON |
-| `GET` | `/reports/snapshots` | read | Portfolio snapshots | — | — | JSON |
-| `GET` | `/reports/tax` | read | Tax report | — | — | JSON |
-| `GET` | `/reports/wac` | read | Weighted average cost report | — | — | JSON |
+| `GET` | `/reports/audit` | read | Order and execution audit trail | — | — | `ResponseEnvelope_for_PositionAuditTrailResponse` |
+| `GET` | `/reports/concentration` | read | Portfolio concentration report | — | — | `ResponseEnvelope_for_ConcentrationRiskResponse` |
+| `GET` | `/reports/equity-curve` | read | Equity curve report | — | — | `ResponseEnvelope_for_PortfolioValueChartResponse` |
+| `GET` | `/reports/fees` | read | Fees report | — | — | `ResponseEnvelope_for_FeesReportResponse` |
+| `GET` | `/reports/ledger` | read | General ledger report | — | — | `ResponseEnvelope_for_LedgerHistoryResponse` |
+| `GET` | `/reports/snapshots` | read | Portfolio snapshots | — | — | `ResponseEnvelope_for_PortfolioSnapshotsResponse` |
+| `GET` | `/reports/tax` | read | Tax report | — | — | `ResponseEnvelope_for_TaxReportResponse` |
+| `GET` | `/reports/wac` | read | Weighted average cost report | — | — | `ResponseEnvelope_for_WeightedAverageCostResponse` |
 
 ## research
 
