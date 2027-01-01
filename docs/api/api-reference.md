@@ -155,7 +155,9 @@ Meta endpoints (schema, health, capabilities)
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
 | `POST` | `/orders/basket` | trade | POST /orders/basket | — | `OrdersBasketRequest` (≤ 256 KiB) | `ResponseEnvelope_for_BasketQueuedResponse` |
+| `POST` | `/orders/cancel-all` | trade | POST /orders/cancel-all | — | — | `ResponseEnvelope_for_OrdersCancelAllResponse` |
 | `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | `ResponseEnvelope_for_OrderDto` |
+| `PATCH` | `/orders/{id}` | trade | PATCH /orders/{id} | — | `OrderModifyRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OrderDto` |
 | `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | — | `ResponseEnvelope_for_OrderCancelResponse` |
 
 ## portfolio
