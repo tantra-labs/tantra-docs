@@ -96,10 +96,10 @@ Multi-asset statistical & event study workbench
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `POST` | `/studies/indicators/compute` | read | Compute a library indicator over bars | — | `IndicatorComputeRequest` (≤ 4096 KiB) | JSON |
-| `GET` | `/studies/library/entries` | read | Search the indicator/study library | `query`?, `kind`?, `family`?, `limit`? | — | JSON |
-| `GET` | `/studies/library/entries/{id}` | read | Describe one library entry (markdown or json) | `format`? | — | JSON |
-| `POST` | `/studies/signal-study` | read | Run a signal event study | — | `SignalStudyRequest` (≤ 4096 KiB) | JSON |
+| `POST` | `/studies/indicators/compute` | read | Compute a library indicator over bars | — | `IndicatorComputeRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_FreeFormJson` |
+| `GET` | `/studies/library/entries` | read | Search the indicator/study library | `query`?, `kind`?, `family`?, `limit`? | — | `ResponseEnvelope_for_FreeFormJson` |
+| `GET` | `/studies/library/entries/{id}` | read | Describe one library entry (markdown or json) | `format`? | — | `ResponseEnvelope_for_FreeFormJson` |
+| `POST` | `/studies/signal-study` | read | Run a signal event study | — | `SignalStudyRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_FreeFormJson` |
 
 ## market
 
@@ -140,8 +140,8 @@ Meta endpoints (schema, health, capabilities)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/capabilities` | public | Platform capabilities and endpoint manifest | — | — | JSON |
-| `GET` | `/health` | public | Service health and runtime diagnostics | — | — | JSON |
+| `GET` | `/capabilities` | public | Platform capabilities and endpoint manifest | — | — | `ResponseEnvelope_for_Capabilities` |
+| `GET` | `/health` | public | Service health and runtime diagnostics | — | — | `ResponseEnvelope_for_HealthResponse` |
 | `GET` | `/session` | public | Current broker session lease and outbound egress status | — | — | `ResponseEnvelope_for_SessionStatusDto` |
 
 ## openapi.json
@@ -218,10 +218,10 @@ Ledger, tax, fees, audit, concentration, WAC and equity-curve reports
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/research/dossiers` | read | GET /research/dossiers | — | — | JSON |
-| `POST` | `/research/dossiers` | any token | POST /research/dossiers | — | JSON (≤ 2048 KiB) | JSON |
-| `GET` | `/research/dossiers/{id}` | read | GET /research/dossiers/{id} | — | — | JSON |
-| `POST` | `/research/dossiers/{id}/verify` | any token | POST /research/dossiers/{id}/verify | — | JSON (≤ 1 KiB) | JSON |
+| `GET` | `/research/dossiers` | read | GET /research/dossiers | — | — | `ResponseEnvelope_for_ResearchDossiersListResponse` |
+| `POST` | `/research/dossiers` | any token | POST /research/dossiers | — | `ResearchDossier` (≤ 2048 KiB) | `ResponseEnvelope_for_ResearchDossierResponse` |
+| `GET` | `/research/dossiers/{id}` | read | GET /research/dossiers/{id} | — | — | `ResponseEnvelope_for_ResearchDossierResponse` |
+| `POST` | `/research/dossiers/{id}/verify` | any token | POST /research/dossiers/{id}/verify | — | JSON (≤ 1 KiB) | `ResponseEnvelope_for_ResearchDossierResponse` |
 | `POST` | `/trade-plan` | read | Stateless trade-plan preview over recent daily bars; places no orders | — | `TradePlanPreviewRequest` (≤ 1024 KiB) | `TradePlanPreviewResponse` |
 
 ## runs
@@ -230,15 +230,15 @@ Backtest and parameter sweep runs, journals
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/backtests` | research | List backtest runs | — | — | JSON |
-| `POST` | `/backtests` | research | Start a backtest run | — | JSON (≤ 4096 KiB) | JSON |
-| `GET` | `/backtests/{id}` | research | Backtest run detail | — | — | JSON |
+| `GET` | `/backtests` | research | List backtest runs | — | — | `ResponseEnvelope_for_Array_of_RunManifest` |
+| `POST` | `/backtests` | research | Start a backtest run | — | `BacktestRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_BacktestResponse` |
+| `GET` | `/backtests/{id}` | research | Backtest run detail | — | — | `ResponseEnvelope_for_BacktestResponse` |
 | `GET` | `/backtests/{id}/events` | research | Backtest run events | — | — | JSON |
-| `GET` | `/backtests/{id}/journal` | research | Backtest run journal | — | — | JSON |
-| `GET` | `/sweeps` | research | List sweep runs | — | — | JSON |
-| `POST` | `/sweeps` | research | Start a parameter sweep run | — | JSON (≤ 4096 KiB) | JSON |
-| `GET` | `/sweeps/{id}` | research | Sweep run detail | — | — | JSON |
-| `GET` | `/sweeps/{id}/journal` | research | Sweep run journal | — | — | JSON |
+| `GET` | `/backtests/{id}/journal` | research | Backtest run journal | — | — | `ResponseEnvelope_for_TradesResponse` |
+| `GET` | `/sweeps` | research | List sweep runs | — | — | `ResponseEnvelope_for_Array_of_RunManifest` |
+| `POST` | `/sweeps` | research | Start a parameter sweep run | — | `SweepRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_SweepResponse` |
+| `GET` | `/sweeps/{id}` | research | Sweep run detail | — | — | `ResponseEnvelope_for_SweepResponse` |
+| `GET` | `/sweeps/{id}/journal` | research | Sweep run journal | — | — | `ResponseEnvelope_for_Null` |
 
 ## screener
 
@@ -254,9 +254,9 @@ Strategy authoring (catalog, compile, verify)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/strategies` | research | List compiled strategies | — | — | JSON |
-| `POST` | `/strategies` | research | Compile a strategy manifest | — | JSON (≤ 4096 KiB) | JSON |
-| `POST` | `/strategies/verify` | research | Verify a strategy manifest | — | JSON (≤ 4096 KiB) | JSON |
+| `GET` | `/strategies` | research | List compiled strategies | — | — | `ResponseEnvelope_for_StrategiesResponse` |
+| `POST` | `/strategies` | research | Compile a strategy manifest | — | `StrategiesRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_CompiledStrategy` |
+| `POST` | `/strategies/verify` | research | Verify a strategy manifest | — | `StrategyManifest` (≤ 4096 KiB) | `ResponseEnvelope_for_StrategyIr` |
 
 ## strategy-loop
 
@@ -280,15 +280,15 @@ Trade-performance journal (annotations, metrics, calendar, comparison)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/trade-journal/accounts` | read | List journal accounts | — | — | JSON |
-| `POST` | `/trade-journal/accounts` | trade | Create a journal account | — | JSON (≤ 1024 KiB) | JSON |
-| `GET` | `/trade-journal/calendar` | read | Daily P&L heatmap for a month | `month`? | — | JSON |
-| `GET` | `/trade-journal/compare` | read | Compare two performances | `accountA`?, `accountB`?, `account`?, `mode`? | — | JSON |
-| `GET` | `/trade-journal/notes` | read | List day-keyed journal notes | `account`?, `limit`? | — | JSON |
-| `POST` | `/trade-journal/notes` | trade | Create or replace a journal note | — | JSON (≤ 1024 KiB) | JSON |
-| `GET` | `/trade-journal/overview` | read | Performance metrics and edge score | `from`?, `to`?, `compare`? | — | JSON |
-| `GET` | `/trade-journal/trades` | read | List closed trades with annotations | `from`?, `to`?, `limit`?, `cursor`? | — | JSON |
-| `PATCH` | `/trade-journal/trades/{id}` | trade | Set a trade's annotation | — | JSON (≤ 1024 KiB) | JSON |
+| `GET` | `/trade-journal/accounts` | read | List journal accounts | — | — | `ResponseEnvelope_for_JournalAccountsResponse` |
+| `POST` | `/trade-journal/accounts` | trade | Create a journal account | — | `CreateAccountRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_JournalAccountCreatedDto` |
+| `GET` | `/trade-journal/calendar` | read | Daily P&L heatmap for a month | `month`? | — | `ResponseEnvelope_for_CalendarResponse` |
+| `GET` | `/trade-journal/compare` | read | Compare two performances | `accountA`?, `accountB`?, `account`?, `mode`? | — | `ResponseEnvelope_for_CompareResponse` |
+| `GET` | `/trade-journal/notes` | read | List day-keyed journal notes | `account`?, `limit`? | — | `ResponseEnvelope_for_NotesListResponse` |
+| `POST` | `/trade-journal/notes` | trade | Create or replace a journal note | — | `CreateNoteRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_JournalNoteSavedResponse` |
+| `GET` | `/trade-journal/overview` | read | Performance metrics and edge score | `from`?, `to`?, `compare`? | — | `ResponseEnvelope_for_OverviewResponse` |
+| `GET` | `/trade-journal/trades` | read | List closed trades with annotations | `from`?, `to`?, `limit`?, `cursor`? | — | `ResponseEnvelope_for_TradesListResponse` |
+| `PATCH` | `/trade-journal/trades/{id}` | trade | Set a trade's annotation | — | `PatchTradeRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_TradeAnnotationDto` |
 
 ## trading
 
