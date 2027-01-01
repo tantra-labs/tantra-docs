@@ -5007,7 +5007,7 @@
 <td>List caller digest preferences and pending digest alert events</td>
 <td>—</td>
 <td>—</td>
-<td><code>AlertDigestsResponse</code></td>
+<td><code>ResponseEnvelope_for_AlertDigestsResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5016,7 +5016,7 @@
 <td>Update caller notification digest preferences</td>
 <td>—</td>
 <td><code>DigestPreferencesDto</code> (≤ 1024 KiB)</td>
-<td><code>DigestPreferencesDto</code></td>
+<td><code>ResponseEnvelope_for_DigestPreferencesDto</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5024,8 +5024,8 @@
 <td>any token</td>
 <td>Evaluate enabled, non-snoozed group alert rules for the caller</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td><code>AlertEventsResponse</code></td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_AlertEventsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5034,7 +5034,7 @@
 <td>List caller-scoped fired group alert events</td>
 <td>—</td>
 <td>—</td>
-<td><code>AlertEventsResponse</code></td>
+<td><code>ResponseEnvelope_for_AlertEventsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5043,7 +5043,7 @@
 <td>List built-in alpha-alert preset packs</td>
 <td>—</td>
 <td>—</td>
-<td><code>AlertPresetsResponse</code></td>
+<td><code>ResponseEnvelope_for_AlertPresetsResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5052,7 +5052,7 @@
 <td>Subscribe to a built-in alpha-alert preset pack</td>
 <td>—</td>
 <td><code>SubscribeAlertPackRequest</code> (≤ 1024 KiB)</td>
-<td><code>AlertRuleDto</code></td>
+<td><code>ResponseEnvelope_for_AlertRuleDto</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5061,7 +5061,7 @@
 <td>List caller-scoped group alpha-alert rules</td>
 <td>—</td>
 <td>—</td>
-<td><code>AlertRulesResponse</code></td>
+<td><code>ResponseEnvelope_for_AlertRulesResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5070,7 +5070,7 @@
 <td>Create a caller-scoped group alpha-alert rule</td>
 <td>—</td>
 <td><code>CreateAlertRuleRequest</code> (≤ 1024 KiB)</td>
-<td><code>AlertRuleDto</code></td>
+<td><code>ResponseEnvelope_for_AlertRuleDto</code></td>
 </tr>
 <tr>
 <td><code>PATCH</code></td>
@@ -5079,7 +5079,7 @@
 <td>Partially update a caller-scoped group alpha-alert rule</td>
 <td>—</td>
 <td><code>UpdateAlertRuleRequest</code> (≤ 1024 KiB)</td>
-<td><code>AlertRuleDto</code></td>
+<td><code>ResponseEnvelope_for_AlertRuleDto</code></td>
 </tr>
 <tr>
 <td><code>DELETE</code></td>
@@ -5097,7 +5097,7 @@
 <td>Snooze a caller-scoped group alpha-alert rule</td>
 <td>—</td>
 <td><code>SnoozeAlertRuleRequest</code> (≤ 1024 KiB)</td>
-<td><code>AlertRuleDto</code></td>
+<td><code>ResponseEnvelope_for_AlertRuleDto</code></td>
 </tr>
 <tr>
 <td><code>DELETE</code></td>
@@ -5139,8 +5139,8 @@
 <td>admin</td>
 <td>POST /approvals/{id}/approve</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td><code>ResponseEnvelope_for_LedgerOrderDto</code></td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_OrderDto</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5148,7 +5148,7 @@
 <td>admin</td>
 <td>POST /approvals/{id}/reject</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
+<td>—</td>
 <td><code>ResponseEnvelope_for_ApprovalRejectResponse</code></td>
 </tr>
 </tbody>
@@ -5450,7 +5450,7 @@
 <td>Compute a library indicator over bars</td>
 <td>—</td>
 <td><code>IndicatorComputeRequest</code> (≤ 4096 KiB)</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_FreeFormJson</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5459,7 +5459,7 @@
 <td>Search the indicator/study library</td>
 <td><code>query</code>?, <code>kind</code>?, <code>family</code>?, <code>limit</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_FreeFormJson</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5468,7 +5468,7 @@
 <td>Describe one library entry (markdown or json)</td>
 <td><code>format</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_FreeFormJson</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5477,7 +5477,7 @@
 <td>Run a signal event study</td>
 <td>—</td>
 <td><code>SignalStudyRequest</code> (≤ 4096 KiB)</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_FreeFormJson</code></td>
 </tr>
 </tbody>
 </table>
@@ -5539,7 +5539,7 @@
 <td>Universe-wide futures buildup heatmap and sector aggregation</td>
 <td><code>as_of</code>?, <code>sector</code>?, <code>limit</code>?</td>
 <td>—</td>
-<td><code>FuturesHeatmapResponse</code></td>
+<td><code>ResponseEnvelope_for_FuturesHeatmapResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5548,7 +5548,7 @@
 <td>List or fuzzy-search instruments</td>
 <td><code>exchange</code>?, <code>symbol</code>?, <code>q</code>?, <code>limit</code>?</td>
 <td>—</td>
-<td>array of <code>InstrumentId</code></td>
+<td><code>ResponseEnvelope_for_InstrumentsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5643,8 +5643,8 @@
 <td>any token</td>
 <td>MCP Streamable-HTTP JSON-RPC (initialize returns Mcp-Session-Id; later calls send it)</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>FreeFormJson</code> (≤ 1024 KiB)</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>DELETE</code></td>
@@ -5653,7 +5653,7 @@
 <td>Close an MCP session (Mcp-Session-Id header)</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -5679,7 +5679,7 @@
 <td>Platform capabilities and endpoint manifest</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_Capabilities</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5688,7 +5688,7 @@
 <td>Service health and runtime diagnostics</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_HealthResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5722,7 +5722,7 @@
 <td>GET /openapi.json</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>FreeFormJson</code></td>
 </tr>
 </tbody>
 </table>
@@ -5750,13 +5750,31 @@
 <td><code>ResponseEnvelope_for_BasketQueuedResponse</code></td>
 </tr>
 <tr>
+<td><code>POST</code></td>
+<td><code>/orders/cancel-all</code></td>
+<td>trade</td>
+<td>POST /orders/cancel-all</td>
+<td>—</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_OrdersCancelAllResponse</code></td>
+</tr>
+<tr>
 <td><code>GET</code></td>
 <td><code>/orders/{id}</code></td>
 <td>trade</td>
 <td>GET /orders/{id}</td>
 <td>—</td>
 <td>—</td>
-<td><code>ResponseEnvelope_for_LedgerOrderDto</code></td>
+<td><code>ResponseEnvelope_for_OrderDto</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/orders/{id}</code></td>
+<td>trade</td>
+<td>PATCH /orders/{id}</td>
+<td>—</td>
+<td><code>OrderModifyRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_OrderDto</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5764,7 +5782,7 @@
 <td>trade</td>
 <td>POST /orders/{id}/cancel</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
+<td>—</td>
 <td><code>ResponseEnvelope_for_OrderCancelResponse</code></td>
 </tr>
 </tbody>
@@ -5791,7 +5809,7 @@
 <td>Get portfolio</td>
 <td>—</td>
 <td>—</td>
-<td><code>PortfolioSummaryResponse</code></td>
+<td><code>ResponseEnvelope_for_PortfolioSummaryResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5800,7 +5818,7 @@
 <td>List portfolio accounts</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioAccountsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5809,7 +5827,7 @@
 <td>Current holdings</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioHoldingsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5818,7 +5836,7 @@
 <td>Current open positions</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioPositionsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5827,7 +5845,7 @@
 <td>Portfolio trade history</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_TradesResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5861,7 +5879,7 @@
 <td>GET /portfolios</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfoliosListResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5870,7 +5888,7 @@
 <td>GET /portfolios/{id}</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioSummaryResponse</code></td>
 </tr>
 <tr>
 <td><code>PUT</code></td>
@@ -5878,8 +5896,8 @@
 <td>any token</td>
 <td>PUT /portfolios/{id}</td>
 <td>—</td>
-<td>JSON (≤ 2048 KiB)</td>
-<td>JSON</td>
+<td><code>PortfolioDocumentDto</code> (≤ 2048 KiB)</td>
+<td><code>ResponseEnvelope_for_PortfolioDocumentDto</code></td>
 </tr>
 <tr>
 <td><code>DELETE</code></td>
@@ -5888,7 +5906,7 @@
 <td>DELETE /portfolios/{id}</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioDeletedResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5897,7 +5915,7 @@
 <td>GET /portfolios/{id}/document</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioDocumentDto</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5905,8 +5923,8 @@
 <td>read</td>
 <td>POST /portfolios/{id}/impact</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>PortfolioImpactRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_PortfolioImpactResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -5924,7 +5942,7 @@
 <td>GET /portfolios/{id}/risk</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioRiskResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -5950,7 +5968,7 @@
 <td>Get the user profile</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_Profile</code></td>
 </tr>
 <tr>
 <td><code>PUT</code></td>
@@ -5958,8 +5976,8 @@
 <td>any token</td>
 <td>Replace the user profile</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>Profile</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_Profile</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5968,7 +5986,7 @@
 <td>List named workbench layouts</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_LayoutsResponse</code></td>
 </tr>
 <tr>
 <td><code>PUT</code></td>
@@ -5976,8 +5994,8 @@
 <td>any token</td>
 <td>Create or replace a named layout</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>LayoutDocument</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_ProfileRevision</code></td>
 </tr>
 <tr>
 <td><code>DELETE</code></td>
@@ -5986,7 +6004,7 @@
 <td>Delete a named layout</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ProfileRevision</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -5995,7 +6013,7 @@
 <td>List profile modules</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ModulesResponse</code></td>
 </tr>
 <tr>
 <td><code>PUT</code></td>
@@ -6003,8 +6021,8 @@
 <td>any token</td>
 <td>Create or replace a profile module</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>Module</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_ProfileRevision</code></td>
 </tr>
 <tr>
 <td><code>DELETE</code></td>
@@ -6013,7 +6031,7 @@
 <td>Delete a profile module</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ProfileRevision</code></td>
 </tr>
 </tbody>
 </table>
@@ -6039,7 +6057,7 @@
 <td>Order and execution audit trail</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PositionAuditTrailResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6048,7 +6066,7 @@
 <td>Portfolio concentration report</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ConcentrationRiskResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6057,7 +6075,7 @@
 <td>Equity curve report</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioValueChartResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6066,7 +6084,7 @@
 <td>Fees report</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_FeesReportResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6075,7 +6093,7 @@
 <td>General ledger report</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_LedgerHistoryResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6084,7 +6102,7 @@
 <td>Portfolio snapshots</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_PortfolioSnapshotsResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6093,7 +6111,7 @@
 <td>Tax report</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_TaxReportResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6102,7 +6120,7 @@
 <td>Weighted average cost report</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_WeightedAverageCostResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -6127,7 +6145,7 @@
 <td>GET /research/dossiers</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ResearchDossiersListResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6135,8 +6153,8 @@
 <td>any token</td>
 <td>POST /research/dossiers</td>
 <td>—</td>
-<td>JSON (≤ 2048 KiB)</td>
-<td>JSON</td>
+<td><code>ResearchDossier</code> (≤ 2048 KiB)</td>
+<td><code>ResponseEnvelope_for_ResearchDossierResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6145,7 +6163,7 @@
 <td>GET /research/dossiers/{id}</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_ResearchDossierResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6153,8 +6171,8 @@
 <td>any token</td>
 <td>POST /research/dossiers/{id}/verify</td>
 <td>—</td>
-<td>JSON (≤ 1 KiB)</td>
-<td>JSON</td>
+<td>—</td>
+<td><code>ResponseEnvelope_for_ResearchDossierResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6163,7 +6181,7 @@
 <td>Stateless trade-plan preview over recent daily bars; places no orders</td>
 <td>—</td>
 <td><code>TradePlanPreviewRequest</code> (≤ 1024 KiB)</td>
-<td><code>TradePlanPreviewResponse</code></td>
+<td><code>ResponseEnvelope_for_TradePlanPreviewResponse</code></td>
 </tr>
 </tbody>
 </table>
@@ -6189,7 +6207,7 @@
 <td>List backtest runs</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_Array_of_RunManifest</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6197,8 +6215,8 @@
 <td>research</td>
 <td>Start a backtest run</td>
 <td>—</td>
-<td>JSON (≤ 4096 KiB)</td>
-<td>JSON</td>
+<td><code>BacktestRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_BacktestResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6207,7 +6225,7 @@
 <td>Backtest run detail</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_BacktestResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6216,7 +6234,7 @@
 <td>Backtest run events</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6225,7 +6243,7 @@
 <td>Backtest run journal</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_TradesResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6234,7 +6252,7 @@
 <td>List sweep runs</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_Array_of_RunManifest</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6242,8 +6260,8 @@
 <td>research</td>
 <td>Start a parameter sweep run</td>
 <td>—</td>
-<td>JSON (≤ 4096 KiB)</td>
-<td>JSON</td>
+<td><code>SweepRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_SweepResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6252,7 +6270,7 @@
 <td>Sweep run detail</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_SweepResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6261,7 +6279,7 @@
 <td>Sweep run journal</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_Null</code></td>
 </tr>
 </tbody>
 </table>
@@ -6313,7 +6331,7 @@
 <td>List compiled strategies</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_StrategiesResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6321,8 +6339,8 @@
 <td>research</td>
 <td>Compile a strategy manifest</td>
 <td>—</td>
-<td>JSON (≤ 4096 KiB)</td>
-<td>JSON</td>
+<td><code>StrategiesRequest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_CompiledStrategy</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6330,8 +6348,8 @@
 <td>research</td>
 <td>Verify a strategy manifest</td>
 <td>—</td>
-<td>JSON (≤ 4096 KiB)</td>
-<td>JSON</td>
+<td><code>StrategyManifest</code> (≤ 4096 KiB)</td>
+<td><code>ResponseEnvelope_for_StrategyIr</code></td>
 </tr>
 </tbody>
 </table>
@@ -6400,7 +6418,7 @@
 <td>GET /stream</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -6426,7 +6444,7 @@
 <td>List journal accounts</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_JournalAccountsResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6434,8 +6452,8 @@
 <td>trade</td>
 <td>Create a journal account</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>CreateAccountRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_JournalAccountCreatedDto</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6444,7 +6462,7 @@
 <td>Daily P&amp;L heatmap for a month</td>
 <td><code>month</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_CalendarResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6453,7 +6471,7 @@
 <td>Compare two performances</td>
 <td><code>accountA</code>?, <code>accountB</code>?, <code>account</code>?, <code>mode</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_CompareResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6462,7 +6480,7 @@
 <td>List day-keyed journal notes</td>
 <td><code>account</code>?, <code>limit</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_NotesListResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6470,8 +6488,8 @@
 <td>trade</td>
 <td>Create or replace a journal note</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>CreateNoteRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_JournalNoteSavedResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6480,7 +6498,7 @@
 <td>Performance metrics and edge score</td>
 <td><code>from</code>?, <code>to</code>?, <code>compare</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_OverviewResponse</code></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6489,7 +6507,7 @@
 <td>List closed trades with annotations</td>
 <td><code>from</code>?, <code>to</code>?, <code>limit</code>?, <code>cursor</code>?</td>
 <td>—</td>
-<td>JSON</td>
+<td><code>ResponseEnvelope_for_TradesListResponse</code></td>
 </tr>
 <tr>
 <td><code>PATCH</code></td>
@@ -6497,8 +6515,8 @@
 <td>trade</td>
 <td>Set a trade's annotation</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
-<td>JSON</td>
+<td><code>PatchTradeRequest</code> (≤ 1024 KiB)</td>
+<td><code>ResponseEnvelope_for_TradeAnnotationDto</code></td>
 </tr>
 </tbody>
 </table>
@@ -6524,7 +6542,7 @@
 <td>List orders</td>
 <td>—</td>
 <td>—</td>
-<td><code>ResponseEnvelope_for_LedgerOrdersResponse</code></td>
+<td><code>ResponseEnvelope_for_OrdersResponse</code></td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -6559,7 +6577,7 @@
 <td>trade</td>
 <td>Close all open positions</td>
 <td>—</td>
-<td>JSON (≤ 1024 KiB)</td>
+<td>—</td>
 <td><code>ResponseEnvelope_for_PositionsCloseResponse</code></td>
 </tr>
 <tr>
@@ -6604,7 +6622,7 @@
 <td>ACP agent WebSocket (newline-delimited JSON-RPC, one message per text frame)</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -6613,7 +6631,7 @@
 <td>WebSocket chat stream</td>
 <td>—</td>
 <td>—</td>
-<td>JSON</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
