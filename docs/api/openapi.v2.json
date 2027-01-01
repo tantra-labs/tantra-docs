@@ -3439,6 +3439,82 @@
         "x-tantra-max-body-bytes": 1048576
       }
     },
+    "/funds": {
+      "get": {
+        "tags": [
+          "funds"
+        ],
+        "summary": "GET /funds",
+        "operationId": "getFunds",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Paper account cash and margin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_FundsResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/FundsResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ]
+      }
+    },
     "/futures/buildup-cycle": {
       "get": {
         "tags": [
@@ -3724,6 +3800,82 @@
           }
         },
         "security": []
+      }
+    },
+    "/holdings": {
+      "get": {
+        "tags": [
+          "holdings"
+        ],
+        "summary": "GET /holdings",
+        "operationId": "getHoldings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Delivery holdings carried from before today",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_BookHoldingsResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/BookHoldingsResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ]
       }
     },
     "/instruments": {
@@ -6559,6 +6711,82 @@
                       "anyOf": [
                         {
                           "$ref": "#/definitions/PortfolioRiskResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ]
+      }
+    },
+    "/positions": {
+      "get": {
+        "tags": [
+          "positions"
+        ],
+        "summary": "GET /positions",
+        "operationId": "getPositions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Today's positions per instrument and product",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_BookPositionsResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/BookPositionsResponse"
                         },
                         {
                           "type": "null"
@@ -12999,6 +13227,82 @@
         "x-tantra-max-body-bytes": 1048576
       }
     },
+    "/trades": {
+      "get": {
+        "tags": [
+          "trades"
+        ],
+        "summary": "GET /trades",
+        "operationId": "getTrades",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Day tradebook",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_DayTradesResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/DayTradesResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ]
+      }
+    },
     "/trading-state": {
       "get": {
         "tags": [
@@ -15055,6 +15359,209 @@
           }
         }
       },
+      "BookHoldingDto": {
+        "description": "One delivery holding carried from before the current session.",
+        "type": "object",
+        "required": [
+          "avg_cost",
+          "instrument_id",
+          "qty"
+        ],
+        "properties": {
+          "avg_cost": {
+            "description": "FIFO average cost of the remaining lots (decimal string).",
+            "type": "string"
+          },
+          "instrument_id": {
+            "description": "Held instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "qty": {
+            "description": "Quantity held (decimal string).",
+            "type": "string"
+          }
+        }
+      },
+      "BookHoldingsResponse": {
+        "description": "Delivery holdings carried into the current session.",
+        "type": "object",
+        "required": [
+          "as_of_session",
+          "holdings"
+        ],
+        "properties": {
+          "as_of_session": {
+            "description": "The IST session date the holdings are carried into.",
+            "type": "string",
+            "format": "date"
+          },
+          "holdings": {
+            "description": "Holdings sorted by instrument.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/BookHoldingDto"
+            }
+          }
+        }
+      },
+      "BookPositionDto": {
+        "description": "One instrument and product traded in the current IST session.",
+        "type": "object",
+        "required": [
+          "buy_qty",
+          "instrument_id",
+          "net_qty",
+          "product",
+          "realized_fees",
+          "sell_qty"
+        ],
+        "properties": {
+          "buy_avg_price": {
+            "description": "Volume-weighted average buy price, absent when nothing was bought (decimal string).",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "buy_qty": {
+            "description": "Bought quantity today (decimal string).",
+            "type": "string"
+          },
+          "instrument_id": {
+            "description": "Traded instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "net_qty": {
+            "description": "Signed net quantity, `buy_qty - sell_qty` (decimal string).",
+            "type": "string"
+          },
+          "product": {
+            "description": "Product the fills were booked under.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Product"
+              }
+            ]
+          },
+          "realized_fees": {
+            "description": "Sum of fees charged on these fills (decimal string).",
+            "type": "string"
+          },
+          "sell_avg_price": {
+            "description": "Volume-weighted average sell price, absent when nothing was sold (decimal string).",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sell_qty": {
+            "description": "Sold quantity today (decimal string).",
+            "type": "string"
+          }
+        }
+      },
+      "BookPositionsResponse": {
+        "description": "Today's positions per (instrument, product).",
+        "type": "object",
+        "required": [
+          "positions",
+          "session_date"
+        ],
+        "properties": {
+          "positions": {
+            "description": "Positions sorted by instrument then product.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/BookPositionDto"
+            }
+          },
+          "session_date": {
+            "description": "The IST session date the positions cover.",
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "BookTradeDto": {
+        "description": "One executed trade.",
+        "type": "object",
+        "required": [
+          "fee",
+          "fill_id",
+          "instrument_id",
+          "order_id",
+          "price",
+          "product",
+          "qty",
+          "side",
+          "timestamp"
+        ],
+        "properties": {
+          "fee": {
+            "description": "Fee charged on the fill.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Money"
+              }
+            ]
+          },
+          "fill_id": {
+            "description": "Fill identifier.",
+            "type": "string"
+          },
+          "instrument_id": {
+            "description": "Traded instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "order_id": {
+            "description": "Order the fill belongs to.",
+            "type": "string"
+          },
+          "price": {
+            "description": "Fill price (decimal string).",
+            "type": "string"
+          },
+          "product": {
+            "description": "Product the fill was booked under.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Product"
+              }
+            ]
+          },
+          "qty": {
+            "description": "Filled quantity (decimal string).",
+            "type": "string"
+          },
+          "side": {
+            "description": "Side of the fill.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderSideDto"
+              }
+            ]
+          },
+          "timestamp": {
+            "description": "Execution time.",
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "BreakevenTrigger": {
         "description": "Trigger that moves the stop to breakeven.",
         "oneOf": [
@@ -17097,6 +17604,33 @@
             "type": "integer",
             "format": "uint64",
             "minimum": 0.0
+          }
+        }
+      },
+      "DayTradesResponse": {
+        "description": "The day tradebook.",
+        "type": "object",
+        "required": [
+          "session_date",
+          "trades",
+          "truncated"
+        ],
+        "properties": {
+          "session_date": {
+            "description": "The IST date the trades cover.",
+            "type": "string",
+            "format": "date"
+          },
+          "trades": {
+            "description": "Trades oldest first, at most [`MAX_DAY_TRADES`].",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/BookTradeDto"
+            }
+          },
+          "truncated": {
+            "description": "True when more trades existed than were returned.",
+            "type": "boolean"
           }
         }
       },
@@ -20636,6 +21170,53 @@
             "description": "Round-trip statutory derivative turnover charge per period (bps).",
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
+      "FundsResponse": {
+        "description": "Paper account cash and margin.",
+        "type": "object",
+        "required": [
+          "as_of",
+          "available",
+          "cash",
+          "currency",
+          "total_deposits",
+          "used_margin"
+        ],
+        "properties": {
+          "as_of": {
+            "description": "Server time the snapshot was taken.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "available": {
+            "description": "Cash available for new orders: `max(cash - used_margin, 0)` (decimal string).",
+            "type": "string"
+          },
+          "cash": {
+            "description": "Cash balance (decimal string).",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Account currency.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Currency"
+              }
+            ]
+          },
+          "total_deposits": {
+            "description": "Total cash ever deposited into the account.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Money"
+              }
+            ]
+          },
+          "used_margin": {
+            "description": "Margin currently blocked by open positions and working orders (decimal string).",
+            "type": "string"
           }
         }
       },
@@ -30513,6 +31094,106 @@
           }
         }
       },
+      "ResponseEnvelope_for_BookHoldingsResponse": {
+        "title": "ResponseEnvelope_for_BookHoldingsResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/BookHoldingsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
+      "ResponseEnvelope_for_BookPositionsResponse": {
+        "title": "ResponseEnvelope_for_BookPositionsResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/BookPositionsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
       "ResponseEnvelope_for_CalendarResponse": {
         "title": "ResponseEnvelope_for_CalendarResponse",
         "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
@@ -30763,6 +31444,56 @@
           }
         }
       },
+      "ResponseEnvelope_for_DayTradesResponse": {
+        "title": "ResponseEnvelope_for_DayTradesResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DayTradesResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
       "ResponseEnvelope_for_DepthResponse": {
         "title": "ResponseEnvelope_for_DepthResponse",
         "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
@@ -30928,6 +31659,56 @@
             "anyOf": [
               {
                 "$ref": "#/definitions/FreeFormJson"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
+      "ResponseEnvelope_for_FundsResponse": {
+        "title": "ResponseEnvelope_for_FundsResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/FundsResponse"
               },
               {
                 "type": "null"

@@ -86,6 +86,18 @@ Multi-asset statistical & event study workbench
 | --- | --- | --- | --- | --- | --- | --- |
 | `POST` | `/fees/estimate` | read | Estimate delivery-equity fees per leg | — | `FeeEstimateRequestDto` (≤ 1024 KiB) | `ResponseEnvelope_for_FeeEstimateResponse` |
 
+## funds
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/funds` | read | GET /funds | — | — | `ResponseEnvelope_for_FundsResponse` |
+
+## holdings
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/holdings` | read | GET /holdings | — | — | `ResponseEnvelope_for_BookHoldingsResponse` |
+
 ## instruments
 
 | Method | Path | Scope | Summary | Query | Request | Response |
@@ -185,6 +197,12 @@ Portfolio endpoints (holdings, accounts, trades)
 | `POST` | `/portfolios/{id}/impact` | read | POST /portfolios/{id}/impact | — | `PortfolioImpactRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PortfolioImpactResponse` |
 | `POST` | `/portfolios/{id}/rebalance` | read | Read-only dry-run rebalance preview; places no orders and changes no state | — | `PortfolioRebalanceRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PortfolioRebalanceResponse` |
 | `GET` | `/portfolios/{id}/risk` | read | GET /portfolios/{id}/risk | — | — | `ResponseEnvelope_for_PortfolioRiskResponse` |
+
+## positions
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/positions` | read | GET /positions | — | — | `ResponseEnvelope_for_BookPositionsResponse` |
 
 ## profile
 
@@ -291,6 +309,12 @@ Trade-performance journal (annotations, metrics, calendar, comparison)
 | `GET` | `/trade-journal/overview` | read | Performance metrics and edge score | `from`?, `to`?, `compare`? | — | `ResponseEnvelope_for_OverviewResponse` |
 | `GET` | `/trade-journal/trades` | read | List closed trades with annotations | `from`?, `to`?, `limit`?, `cursor`? | — | `ResponseEnvelope_for_TradesListResponse` |
 | `PATCH` | `/trade-journal/trades/{id}` | trade | Set a trade's annotation | — | `PatchTradeRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_TradeAnnotationDto` |
+
+## trades
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/trades` | read | GET /trades | — | — | `ResponseEnvelope_for_DayTradesResponse` |
 
 ## trading
 
