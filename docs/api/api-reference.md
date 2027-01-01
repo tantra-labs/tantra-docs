@@ -14,17 +14,17 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/alerts` | any token | GET /alerts | — | — | `ResponseEnvelope_for_PriceAlertsResponse` |
 | `POST` | `/alerts` | any token | POST /alerts | — | `CreateAlertRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PriceAlertDto` |
-| `GET` | `/alerts/digests` | any token | List caller digest preferences and pending digest alert events | — | — | `AlertDigestsResponse` |
-| `POST` | `/alerts/digests/preferences` | any token | Update caller notification digest preferences | — | `DigestPreferencesDto` (≤ 1024 KiB) | `DigestPreferencesDto` |
-| `POST` | `/alerts/evaluate` | any token | Evaluate enabled, non-snoozed group alert rules for the caller | — | JSON (≤ 1024 KiB) | `AlertEventsResponse` |
-| `GET` | `/alerts/events` | any token | List caller-scoped fired group alert events | — | — | `AlertEventsResponse` |
-| `GET` | `/alerts/presets` | read | List built-in alpha-alert preset packs | — | — | `AlertPresetsResponse` |
-| `POST` | `/alerts/presets/subscribe` | any token | Subscribe to a built-in alpha-alert preset pack | — | `SubscribeAlertPackRequest` (≤ 1024 KiB) | `AlertRuleDto` |
-| `GET` | `/alerts/rules` | any token | List caller-scoped group alpha-alert rules | — | — | `AlertRulesResponse` |
-| `POST` | `/alerts/rules` | any token | Create a caller-scoped group alpha-alert rule | — | `CreateAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
-| `PATCH` | `/alerts/rules/{id}` | any token | Partially update a caller-scoped group alpha-alert rule | — | `UpdateAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
+| `GET` | `/alerts/digests` | any token | List caller digest preferences and pending digest alert events | — | — | `ResponseEnvelope_for_AlertDigestsResponse` |
+| `POST` | `/alerts/digests/preferences` | any token | Update caller notification digest preferences | — | `DigestPreferencesDto` (≤ 1024 KiB) | `ResponseEnvelope_for_DigestPreferencesDto` |
+| `POST` | `/alerts/evaluate` | any token | Evaluate enabled, non-snoozed group alert rules for the caller | — | — | `ResponseEnvelope_for_AlertEventsResponse` |
+| `GET` | `/alerts/events` | any token | List caller-scoped fired group alert events | — | — | `ResponseEnvelope_for_AlertEventsResponse` |
+| `GET` | `/alerts/presets` | read | List built-in alpha-alert preset packs | — | — | `ResponseEnvelope_for_AlertPresetsResponse` |
+| `POST` | `/alerts/presets/subscribe` | any token | Subscribe to a built-in alpha-alert preset pack | — | `SubscribeAlertPackRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_AlertRuleDto` |
+| `GET` | `/alerts/rules` | any token | List caller-scoped group alpha-alert rules | — | — | `ResponseEnvelope_for_AlertRulesResponse` |
+| `POST` | `/alerts/rules` | any token | Create a caller-scoped group alpha-alert rule | — | `CreateAlertRuleRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_AlertRuleDto` |
+| `PATCH` | `/alerts/rules/{id}` | any token | Partially update a caller-scoped group alpha-alert rule | — | `UpdateAlertRuleRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_AlertRuleDto` |
 | `DELETE` | `/alerts/rules/{id}` | any token | Delete a caller-scoped group alpha-alert rule | — | — | `ResponseEnvelope_for_AlertRuleDeletedResponse` |
-| `POST` | `/alerts/rules/{id}/snooze` | any token | Snooze a caller-scoped group alpha-alert rule | — | `SnoozeAlertRuleRequest` (≤ 1024 KiB) | `AlertRuleDto` |
+| `POST` | `/alerts/rules/{id}/snooze` | any token | Snooze a caller-scoped group alpha-alert rule | — | `SnoozeAlertRuleRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_AlertRuleDto` |
 | `DELETE` | `/alerts/{id}` | any token | DELETE /alerts/{id} | — | — | `ResponseEnvelope_for_PriceAlertDto` |
 
 ## approvals
@@ -32,8 +32,8 @@
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/approvals` | admin | GET /approvals | — | — | `ResponseEnvelope_for_ApprovalQueueResponse` |
-| `POST` | `/approvals/{id}/approve` | admin | POST /approvals/{id}/approve | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_LedgerOrderDto` |
-| `POST` | `/approvals/{id}/reject` | admin | POST /approvals/{id}/reject | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_ApprovalRejectResponse` |
+| `POST` | `/approvals/{id}/approve` | admin | POST /approvals/{id}/approve | — | — | `ResponseEnvelope_for_LedgerOrderDto` |
+| `POST` | `/approvals/{id}/reject` | admin | POST /approvals/{id}/reject | — | — | `ResponseEnvelope_for_ApprovalRejectResponse` |
 
 ## bars
 
@@ -111,8 +111,8 @@ Market data endpoints (instruments, quotes, bars, depth)
 | `GET` | `/bars/{id}` | read | Historical bars for an instrument | `from`?, `to`?, `timeframe`? | — | `ResponseEnvelope_for_BarsResponse` |
 | `GET` | `/depth/{id}` | read | Order book depth for an instrument | — | — | `ResponseEnvelope_for_DepthResponse` |
 | `GET` | `/futures/buildup-cycle` | read | Continuous futures 4-phase buildup, basis/carry and the LB-SB cycle regime | `symbol`, `from`?, `to`?, `sessions`? | — | `ResponseEnvelope_for_FuturesBuildupCycleResponse` |
-| `GET` | `/futures/heatmap` | read | Universe-wide futures buildup heatmap and sector aggregation | `as_of`?, `sector`?, `limit`? | — | `FuturesHeatmapResponse` |
-| `GET` | `/instruments` | read | List or fuzzy-search instruments | `exchange`?, `symbol`?, `q`?, `limit`? | — | array of `InstrumentId` |
+| `GET` | `/futures/heatmap` | read | Universe-wide futures buildup heatmap and sector aggregation | `as_of`?, `sector`?, `limit`? | — | `ResponseEnvelope_for_FuturesHeatmapResponse` |
+| `GET` | `/instruments` | read | List or fuzzy-search instruments | `exchange`?, `symbol`?, `q`?, `limit`? | — | `ResponseEnvelope_for_InstrumentsResponse` |
 | `GET` | `/instruments/{id}` | read | Fetch a single instrument reference | — | — | `ResponseEnvelope_for_InstrumentDto` |
 | `GET` | `/options/chain` | read | Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain | `symbol`, `expiry`?, `as_of`? | — | `ResponseEnvelope_for_OptionsChainResponse` |
 | `GET` | `/options/oi-timeseries` | read | Intraday PE-CE OI, PCR, ATM straddle decay and Smart OI zones (expired-expiry replay) | `symbol`, `expiry`?, `as_of`?, `limit`? | — | `ResponseEnvelope_for_OptionsOiTimeseriesResponse` |
@@ -131,8 +131,8 @@ Market reference data (symbol profile, economic calendar)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `POST` | `/mcp` | any token | MCP Streamable-HTTP JSON-RPC (initialize returns Mcp-Session-Id; later calls send it) | — | JSON (≤ 1024 KiB) | JSON |
-| `DELETE` | `/mcp` | any token | Close an MCP session (Mcp-Session-Id header) | — | — | JSON |
+| `POST` | `/mcp` | any token | MCP Streamable-HTTP JSON-RPC (initialize returns Mcp-Session-Id; later calls send it) | — | `FreeFormJson` (≤ 1024 KiB) | — |
+| `DELETE` | `/mcp` | any token | Close an MCP session (Mcp-Session-Id header) | — | — | — |
 
 ## meta
 
@@ -148,7 +148,7 @@ Meta endpoints (schema, health, capabilities)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/openapi.json` | public | GET /openapi.json | — | — | JSON |
+| `GET` | `/openapi.json` | public | GET /openapi.json | — | — | `FreeFormJson` |
 
 ## orders
 
@@ -156,7 +156,7 @@ Meta endpoints (schema, health, capabilities)
 | --- | --- | --- | --- | --- | --- | --- |
 | `POST` | `/orders/basket` | trade | POST /orders/basket | — | `OrdersBasketRequest` (≤ 256 KiB) | `ResponseEnvelope_for_BasketQueuedResponse` |
 | `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | `ResponseEnvelope_for_LedgerOrderDto` |
-| `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_OrderCancelResponse` |
+| `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | — | `ResponseEnvelope_for_OrderCancelResponse` |
 
 ## portfolio
 
@@ -164,7 +164,7 @@ Portfolio endpoints (holdings, accounts, trades)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/portfolio` | read | Get portfolio | — | — | `PortfolioSummaryResponse` |
+| `GET` | `/portfolio` | read | Get portfolio | — | — | `ResponseEnvelope_for_PortfolioSummaryResponse` |
 | `GET` | `/portfolio/accounts` | read | List portfolio accounts | — | — | `ResponseEnvelope_for_PortfolioAccountsResponse` |
 | `GET` | `/portfolio/holdings` | read | Current holdings | — | — | `ResponseEnvelope_for_PortfolioHoldingsResponse` |
 | `GET` | `/portfolio/positions` | read | Current open positions | — | — | `ResponseEnvelope_for_PortfolioPositionsResponse` |
@@ -221,8 +221,8 @@ Ledger, tax, fees, audit, concentration, WAC and equity-curve reports
 | `GET` | `/research/dossiers` | read | GET /research/dossiers | — | — | `ResponseEnvelope_for_ResearchDossiersListResponse` |
 | `POST` | `/research/dossiers` | any token | POST /research/dossiers | — | `ResearchDossier` (≤ 2048 KiB) | `ResponseEnvelope_for_ResearchDossierResponse` |
 | `GET` | `/research/dossiers/{id}` | read | GET /research/dossiers/{id} | — | — | `ResponseEnvelope_for_ResearchDossierResponse` |
-| `POST` | `/research/dossiers/{id}/verify` | any token | POST /research/dossiers/{id}/verify | — | JSON (≤ 1 KiB) | `ResponseEnvelope_for_ResearchDossierResponse` |
-| `POST` | `/trade-plan` | read | Stateless trade-plan preview over recent daily bars; places no orders | — | `TradePlanPreviewRequest` (≤ 1024 KiB) | `TradePlanPreviewResponse` |
+| `POST` | `/research/dossiers/{id}/verify` | any token | POST /research/dossiers/{id}/verify | — | — | `ResponseEnvelope_for_ResearchDossierResponse` |
+| `POST` | `/trade-plan` | read | Stateless trade-plan preview over recent daily bars; places no orders | — | `TradePlanPreviewRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_TradePlanPreviewResponse` |
 
 ## runs
 
@@ -233,7 +233,7 @@ Backtest and parameter sweep runs, journals
 | `GET` | `/backtests` | research | List backtest runs | — | — | `ResponseEnvelope_for_Array_of_RunManifest` |
 | `POST` | `/backtests` | research | Start a backtest run | — | `BacktestRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_BacktestResponse` |
 | `GET` | `/backtests/{id}` | research | Backtest run detail | — | — | `ResponseEnvelope_for_BacktestResponse` |
-| `GET` | `/backtests/{id}/events` | research | Backtest run events | — | — | JSON |
+| `GET` | `/backtests/{id}/events` | research | Backtest run events | — | — | — |
 | `GET` | `/backtests/{id}/journal` | research | Backtest run journal | — | — | `ResponseEnvelope_for_TradesResponse` |
 | `GET` | `/sweeps` | research | List sweep runs | — | — | `ResponseEnvelope_for_Array_of_RunManifest` |
 | `POST` | `/sweeps` | research | Start a parameter sweep run | — | `SweepRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_SweepResponse` |
@@ -272,7 +272,7 @@ Composable strategy loop evaluation, bounded parameter sweeps, 6-layer OverlaySc
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/stream` | read | GET /stream | — | — | JSON |
+| `GET` | `/stream` | read | GET /stream | — | — | — |
 
 ## trade-journal
 
@@ -300,7 +300,7 @@ Trading endpoints (orders, positions)
 | `POST` | `/orders` | trade | Place a new order | — | `OrdersRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_PlaceOrderResponse` |
 | `GET` | `/orders/events` | trade | Caller-scoped order row changes after a cursor (live gateway drain) | `after`?, `limit`? | — | `ResponseEnvelope_for_OrderEventsPageDto` |
 | `GET` | `/orders/{id}/fills` | read | Fills for one order | — | — | `ResponseEnvelope_for_OrderFillsResponse` |
-| `POST` | `/positions/close` | trade | Close all open positions | — | JSON (≤ 1024 KiB) | `ResponseEnvelope_for_PositionsCloseResponse` |
+| `POST` | `/positions/close` | trade | Close all open positions | — | — | `ResponseEnvelope_for_PositionsCloseResponse` |
 | `GET` | `/trading-state` | admin | Read the operator trading state | — | — | `ResponseEnvelope_for_TradingStateResponse` |
 | `PUT` | `/trading-state` | admin | Transition the operator trading state | — | `TradingStateRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_TradingStateChange` |
 
@@ -310,5 +310,5 @@ WebSocket streaming endpoints
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GET` | `/acp` | any token | ACP agent WebSocket (newline-delimited JSON-RPC, one message per text frame) | — | — | JSON |
-| `GET` | `/ws/chat` | any token | WebSocket chat stream | — | — | JSON |
+| `GET` | `/acp` | any token | ACP agent WebSocket (newline-delimited JSON-RPC, one message per text frame) | — | — | — |
+| `GET` | `/ws/chat` | any token | WebSocket chat stream | — | — | — |
