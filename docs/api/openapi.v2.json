@@ -2500,6 +2500,264 @@
         ]
       }
     },
+    "/baskets/propose": {
+      "post": {
+        "tags": [
+          "orders"
+        ],
+        "summary": "Stage an atomic multi-leg basket with risk, margin, and cash-delta readiness",
+        "operationId": "postBasketsPropose",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "BasketProposeRequest",
+                "description": "`POST /api/v2/baskets/propose` request.",
+                "type": "object",
+                "required": [
+                  "basket"
+                ],
+                "properties": {
+                  "basket": {
+                    "description": "Validated multi-leg basket proposal (single leg per canonical symbol).",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/OrderBasketProposal"
+                      }
+                    ]
+                  },
+                  "destination": {
+                    "description": "Target execution destination (`paper` or `live`).",
+                    "default": "paper",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/BasketDestination"
+                      }
+                    ]
+                  },
+                  "portfolio_id": {
+                    "description": "Optional portfolio id to bind revision drift detection against.",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sequence": {
+                    "description": "Optional wave sequence override.",
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/BasketExecutionSequence"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sip_cash_required": {
+                    "description": "Optional explicit SIP cash requirement override (e.g. `200000`).",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "ttl_seconds": {
+                    "description": "Ticket TTL in seconds (default 300, max 3600).",
+                    "default": null,
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "format": "uint64",
+                    "minimum": 0.0
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Staged basket ticket and readiness breakdown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_BasketProposeResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/BasketProposeResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "trade"
+            ]
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      }
+    },
+    "/baskets/{ticket_id}/approve": {
+      "post": {
+        "tags": [
+          "orders"
+        ],
+        "summary": "Approve and wave-execute a staged basket ticket (cash-gated for live)",
+        "operationId": "postBasketsByTicketIdApprove",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "String",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "BasketApproveRequest",
+                "description": "`POST /api/v2/baskets/{ticket_id}/approve` request.",
+                "type": "object",
+                "properties": {
+                  "confirm_live": {
+                    "description": "Explicit operator confirmation when `destination == live`.",
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Wave execution results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_BasketApproveResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/BasketApproveResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "trade"
+            ]
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      }
+    },
     "/block-deals": {
       "get": {
         "tags": [
@@ -3335,6 +3593,298 @@
             ]
           }
         ]
+      }
+    },
+    "/derivatives/arbitrage-scan": {
+      "post": {
+        "tags": [
+          "derivatives"
+        ],
+        "summary": "Scan cash-futures carry, put-call parity, and calendar IV spreads net of fees",
+        "operationId": "postDerivativesArbitrageScan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "ArbitrageScanRequest",
+                "description": "Request for `POST /api/v2/derivatives/arbitrage-scan`.",
+                "type": "object",
+                "properties": {
+                  "calendar_quotes": {
+                    "description": "Calendar IV spread quotes.",
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/CalendarIvQuoteDto"
+                    }
+                  },
+                  "carry_quotes": {
+                    "description": "Cash-futures carry quotes.",
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/CashFuturesCarryQuoteDto"
+                    }
+                  },
+                  "parity_quotes": {
+                    "description": "Put-call parity quotes.",
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/OptionParityQuoteDto"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Fee-adjusted arbitrage opportunities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_ArbitrageScanResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ArbitrageScanResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
+      }
+    },
+    "/derivatives/hedge-scan": {
+      "post": {
+        "tags": [
+          "derivatives"
+        ],
+        "summary": "Rank 15-day portfolio protective option structures and payoff curves",
+        "operationId": "postDerivativesHedgeScan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "HedgeScanRequest",
+                "description": "Request for `POST /api/v2/derivatives/hedge-scan`.",
+                "type": "object",
+                "required": [
+                  "benchmark",
+                  "benchmark_spot",
+                  "holdings",
+                  "lot_size",
+                  "option_chain"
+                ],
+                "properties": {
+                  "benchmark": {
+                    "description": "Benchmark instrument (e.g. `NSE:NIFTY 50`).",
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/InstrumentId"
+                      }
+                    ]
+                  },
+                  "benchmark_spot": {
+                    "description": "Current benchmark spot price.",
+                    "type": "string",
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "holdings": {
+                    "description": "Portfolio holdings.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/HedgeHoldingDto"
+                    }
+                  },
+                  "india_vix": {
+                    "description": "Optional INDIAVIX level.",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "lot_size": {
+                    "description": "Option contract lot size.",
+                    "type": "string",
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "max_dte_days": {
+                    "description": "Max DTE days (default 30).",
+                    "default": null,
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "format": "int64"
+                  },
+                  "oi_resistance_strike": {
+                    "description": "Optional OI resistance strike.",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "oi_support_strike": {
+                    "description": "Optional OI support strike.",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  },
+                  "option_chain": {
+                    "description": "Option chain quotes (`DTE <= max_dte_days`).",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/HedgeOptionQuoteDto"
+                    }
+                  },
+                  "risk_free_rate": {
+                    "description": "Risk-free rate fraction (default `0.065`).",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ranked 15-day hedge candidates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_HedgeScanResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/HedgeScanResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
       }
     },
     "/fees/estimate": {
@@ -6568,6 +7118,11 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "exit_outside_universe": {
+                    "description": "Exit held instruments outside the target universe at market (`target_qty = 0`, default true).",
+                    "default": true,
+                    "type": "boolean"
+                  },
                   "ignore_unaffordable": {
                     "description": "Drop universe names that one equal-weight target cannot afford one share of, unless held.",
                     "default": false,
@@ -6590,6 +7145,11 @@
                     "default": true,
                     "type": "boolean"
                   },
+                  "sync_latest_universe": {
+                    "description": "When true and `universe_id` is provided, refresh the latest index constituents before planning.",
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "universe": {
                     "description": "Target universe (1 to 100). Empty: the instruments currently held long.",
                     "default": [],
@@ -6597,6 +7157,14 @@
                     "items": {
                       "$ref": "#/definitions/InstrumentId"
                     }
+                  },
+                  "universe_id": {
+                    "description": "Optional strategic-index identifier (e.g. `nifty200_alpha30`) to resolve/sync.",
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "additionalProperties": false
@@ -9047,6 +9615,130 @@
             ]
           }
         ]
+      },
+      "post": {
+        "tags": [
+          "market"
+        ],
+        "summary": "Compound OR/AND universe & Decimal metric screener scan",
+        "operationId": "postScreenerScan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "ScreenerQuerySpec",
+                "description": "Canonical screener query specification compiled from natural language or presets.",
+                "type": "object",
+                "properties": {
+                  "filters": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/ScreenerFilterRule"
+                    }
+                  },
+                  "limit": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "format": "uint32",
+                    "minimum": 0.0
+                  },
+                  "sort_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sort_desc": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "universe": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/UniverseExpr"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching rows inside the v2 envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ResponseEnvelope_for_ScreenerResponse",
+                  "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+                  "type": "object",
+                  "properties": {
+                    "api_version": {
+                      "description": "The API version the server answered under.",
+                      "default": "v2",
+                      "type": "string"
+                    },
+                    "data": {
+                      "description": "The payload; absent on a failure.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ScreenerResponse"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "description": "The failure; absent on a success.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/ErrorDetail"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "meta": {
+                      "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/EnvelopeMeta"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "schema_version": {
+                      "description": "The wire schema version the payload was written against.",
+                      "default": "4",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [
+              "read"
+            ]
+          }
+        ],
+        "x-tantra-max-body-bytes": 1048576
       }
     },
     "/session": {
@@ -14569,6 +15261,117 @@
           }
         }
       },
+      "ArbitrageOpportunityDto": {
+        "description": "One fee-adjusted arbitrage opportunity in `ArbitrageScanResponse`.",
+        "type": "object",
+        "required": [
+          "capital_required_inr",
+          "dte_days",
+          "executable",
+          "gross_edge_inr",
+          "kind",
+          "net_annualized_yield_pct",
+          "net_profit_inr",
+          "round_trip_fees_inr",
+          "underlying"
+        ],
+        "properties": {
+          "capital_required_inr": {
+            "description": "Capital required (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "dte_days": {
+            "description": "Days to expiry.",
+            "type": "integer",
+            "format": "int64"
+          },
+          "executable": {
+            "description": "Whether `net_profit_inr > 0`.",
+            "type": "boolean"
+          },
+          "gross_edge_inr": {
+            "description": "Gross spread edge (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "kind": {
+            "description": "Strategy kind (`cash_futures_carry`, `put_call_conversion`, `put_call_reversal`, `calendar_iv_spread`).",
+            "type": "string"
+          },
+          "net_annualized_yield_pct": {
+            "description": "Net annualized yield `%`.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "net_profit_inr": {
+            "description": "Net profit (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "round_trip_fees_inr": {
+            "description": "Round-trip statutory + brokerage fees (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "underlying": {
+            "description": "Underlying instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          }
+        }
+      },
+      "ArbitrageScanRequest": {
+        "title": "ArbitrageScanRequest",
+        "description": "Request for `POST /api/v2/derivatives/arbitrage-scan`.",
+        "type": "object",
+        "properties": {
+          "calendar_quotes": {
+            "description": "Calendar IV spread quotes.",
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/CalendarIvQuoteDto"
+            }
+          },
+          "carry_quotes": {
+            "description": "Cash-futures carry quotes.",
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/CashFuturesCarryQuoteDto"
+            }
+          },
+          "parity_quotes": {
+            "description": "Put-call parity quotes.",
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/OptionParityQuoteDto"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ArbitrageScanResponse": {
+        "description": "Response for `POST /api/v2/derivatives/arbitrage-scan`.",
+        "type": "object",
+        "required": [
+          "opportunities"
+        ],
+        "properties": {
+          "opportunities": {
+            "description": "Ranked opportunities (executable & highest annualized yield first).",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/ArbitrageOpportunityDto"
+            }
+          }
+        }
+      },
       "AssetClassCatalogGroup": {
         "description": "Grouped instruments and supported schedules for one asset class.",
         "type": "object",
@@ -15394,6 +16197,395 @@
           }
         }
       },
+      "BasketApproveRequest": {
+        "title": "BasketApproveRequest",
+        "description": "`POST /api/v2/baskets/{ticket_id}/approve` request.",
+        "type": "object",
+        "properties": {
+          "confirm_live": {
+            "description": "Explicit operator confirmation when `destination == live`.",
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BasketApproveResponse": {
+        "description": "`POST /api/v2/baskets/{ticket_id}/approve` response.",
+        "type": "object",
+        "required": [
+          "aborted_wave2",
+          "destination",
+          "sequence",
+          "ticket_id",
+          "wave1_results",
+          "wave2_results"
+        ],
+        "properties": {
+          "aborted_wave2": {
+            "description": "`true` if Wave 2 was aborted fail-closed due to a Wave 1 failure.",
+            "type": "boolean"
+          },
+          "destination": {
+            "description": "Execution destination.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/BasketDestination"
+              }
+            ]
+          },
+          "sequence": {
+            "description": "Wave sequence executed.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/BasketExecutionSequence"
+              }
+            ]
+          },
+          "ticket_id": {
+            "description": "Approved ticket identifier.",
+            "type": "string"
+          },
+          "wave1_results": {
+            "description": "Wave 1 order outcomes.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/RebalanceOrderResultDto"
+            }
+          },
+          "wave2_results": {
+            "description": "Wave 2 order outcomes.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/RebalanceOrderResultDto"
+            }
+          }
+        }
+      },
+      "BasketDestination": {
+        "description": "Execution destination for a staged basket ticket.",
+        "oneOf": [
+          {
+            "description": "Paper / draft execution (never gated on live Dhan cash balance).",
+            "type": "string",
+            "enum": [
+              "paper"
+            ]
+          },
+          {
+            "description": "Live broker execution (requires sufficient live cash balance & risk pre-check).",
+            "type": "string",
+            "enum": [
+              "live"
+            ]
+          }
+        ]
+      },
+      "BasketExecutionReadiness": {
+        "description": "Broker funding, margin, eDIS, and risk-gate readiness for an [`ActionProposalBlock`].",
+        "type": "object",
+        "required": [
+          "available_broker_cash",
+          "broker_margin_required",
+          "edis_required",
+          "funding_delta",
+          "hedge_margin_benefit",
+          "net_cash_required",
+          "risk_precheck_passed"
+        ],
+        "properties": {
+          "approval_ticket_id": {
+            "description": "Atomic approval ticket id (1..=128).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "available_broker_cash": {
+            "description": "Available broker cash balance (non-negative).",
+            "type": "string"
+          },
+          "broker_margin_required": {
+            "description": "Broker margin required (non-negative).",
+            "type": "string"
+          },
+          "edis_required": {
+            "description": "Whether CDSL eDIS authorisation is required.",
+            "type": "boolean"
+          },
+          "expires_at": {
+            "description": "Expiration timestamp for the approval ticket.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "funding_delta": {
+            "description": "Exact cash deposit delta needed.",
+            "type": "string"
+          },
+          "hedge_margin_benefit": {
+            "description": "Estimated hedge margin benefit (non-negative).",
+            "type": "string"
+          },
+          "net_cash_required": {
+            "description": "Total net cash required for buy legs + fees (non-negative).",
+            "type": "string"
+          },
+          "risk_precheck_passed": {
+            "description": "Whether `SharedRiskEngine` pre-check passed.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BasketExecutionSequence": {
+        "description": "Execution wave ordering for a multi-leg basket.",
+        "oneOf": [
+          {
+            "description": "Execute cash-freeing sells first (Wave 1), then buys (Wave 2) once proceeds settle/free.",
+            "type": "string",
+            "enum": [
+              "sell_first_cash_freeing"
+            ]
+          },
+          {
+            "description": "Execute margin-reducing / protective buys first (Wave 1), then short legs (Wave 2).",
+            "type": "string",
+            "enum": [
+              "buy_first_margin_benefit"
+            ]
+          },
+          {
+            "description": "All legs are independent and may be dispatched in parallel within broker rate limits.",
+            "type": "string",
+            "enum": [
+              "parallel_bounded"
+            ]
+          }
+        ]
+      },
+      "BasketLeg": {
+        "description": "One validated basket leg.",
+        "type": "object",
+        "required": [
+          "instrument",
+          "order_type",
+          "quantity",
+          "side"
+        ],
+        "properties": {
+          "churn_action": {
+            "description": "Strategic-index churn classification.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/IndexChurnAction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimated_fee": {
+            "description": "Estimated fee (`>= 0`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instrument": {
+            "description": "Instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "limit_price": {
+            "description": "Limit price, when applicable.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "order_type": {
+            "description": "Order type.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderType"
+              }
+            ]
+          },
+          "product": {
+            "description": "Product.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/Product"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quantity": {
+            "description": "Quantity (`> 0`).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "rationale": {
+            "description": "Rationale (<= 512).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "side": {
+            "description": "Side.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderSide"
+              }
+            ]
+          },
+          "variety": {
+            "description": "Order variety.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/OrderVariety"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "BasketProposeRequest": {
+        "title": "BasketProposeRequest",
+        "description": "`POST /api/v2/baskets/propose` request.",
+        "type": "object",
+        "required": [
+          "basket"
+        ],
+        "properties": {
+          "basket": {
+            "description": "Validated multi-leg basket proposal (single leg per canonical symbol).",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderBasketProposal"
+              }
+            ]
+          },
+          "destination": {
+            "description": "Target execution destination (`paper` or `live`).",
+            "default": "paper",
+            "allOf": [
+              {
+                "$ref": "#/definitions/BasketDestination"
+              }
+            ]
+          },
+          "portfolio_id": {
+            "description": "Optional portfolio id to bind revision drift detection against.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sequence": {
+            "description": "Optional wave sequence override.",
+            "default": null,
+            "anyOf": [
+              {
+                "$ref": "#/definitions/BasketExecutionSequence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sip_cash_required": {
+            "description": "Optional explicit SIP cash requirement override (e.g. `200000`).",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "ttl_seconds": {
+            "description": "Ticket TTL in seconds (default 300, max 3600).",
+            "default": null,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint64",
+            "minimum": 0.0
+          }
+        },
+        "additionalProperties": false
+      },
+      "BasketProposeResponse": {
+        "description": "`POST /api/v2/baskets/propose` response.",
+        "type": "object",
+        "required": [
+          "destination",
+          "readiness",
+          "sequence",
+          "ticket_id"
+        ],
+        "properties": {
+          "destination": {
+            "description": "Target execution destination.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/BasketDestination"
+              }
+            ]
+          },
+          "portfolio_revision": {
+            "description": "Portfolio revision captured at staging time, if bound to a portfolio.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint64",
+            "minimum": 0.0
+          },
+          "readiness": {
+            "description": "Broker funding, margin, eDIS, and risk readiness.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/BasketExecutionReadiness"
+              }
+            ]
+          },
+          "risk_refusals": {
+            "description": "Per-leg `SharedRiskEngine` refusal messages, if any.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sequence": {
+            "description": "Selected wave execution sequence.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/BasketExecutionSequence"
+              }
+            ]
+          },
+          "ticket_id": {
+            "description": "Server-minted atomic ticket identifier.",
+            "type": "string"
+          }
+        }
+      },
       "BasketQueuedResponse": {
         "description": "`POST /orders/basket` data.\n\ntantra-runtime gap 0079, plan 0020.",
         "type": "object",
@@ -15922,6 +17114,111 @@
           }
         }
       },
+      "CalendarIvQuoteDto": {
+        "description": "Calendar IV spread quote for `POST /api/v2/derivatives/arbitrage-scan`.",
+        "type": "object",
+        "required": [
+          "far_ask",
+          "far_bid",
+          "far_expiry",
+          "far_instrument",
+          "far_iv",
+          "lot_size",
+          "near_ask",
+          "near_bid",
+          "near_expiry",
+          "near_instrument",
+          "near_iv",
+          "option_type",
+          "strike",
+          "underlying"
+        ],
+        "properties": {
+          "far_ask": {
+            "description": "Far ask.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "far_bid": {
+            "description": "Far bid.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "far_expiry": {
+            "description": "Far expiry.",
+            "type": "string",
+            "format": "date"
+          },
+          "far_instrument": {
+            "description": "Far option instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "far_iv": {
+            "description": "Far IV fraction.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "lot_size": {
+            "description": "Lot size.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "near_ask": {
+            "description": "Near ask.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "near_bid": {
+            "description": "Near bid.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "near_expiry": {
+            "description": "Near expiry.",
+            "type": "string",
+            "format": "date"
+          },
+          "near_instrument": {
+            "description": "Near option instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "near_iv": {
+            "description": "Near IV fraction.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "option_type": {
+            "description": "Call or Put.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OptionType"
+              }
+            ]
+          },
+          "strike": {
+            "description": "Strike price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "underlying": {
+            "description": "Spot underlying instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "CalendarResponse": {
         "description": "`GET /trade-journal/calendar` response (vela `/api/journal/calendar` shape).",
         "type": "object",
@@ -16223,6 +17520,78 @@
           "start_date_ist": {
             "type": "string",
             "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CashFuturesCarryQuoteDto": {
+        "description": "Cash-futures carry quote for `POST /api/v2/derivatives/arbitrage-scan`.",
+        "type": "object",
+        "required": [
+          "exchange",
+          "expiry",
+          "fut_ask",
+          "fut_bid",
+          "futures_instrument",
+          "lot_size",
+          "spot_ask",
+          "spot_bid",
+          "underlying"
+        ],
+        "properties": {
+          "exchange": {
+            "description": "Derivatives exchange.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Exchange"
+              }
+            ]
+          },
+          "expiry": {
+            "description": "Futures expiry date.",
+            "type": "string",
+            "format": "date"
+          },
+          "fut_ask": {
+            "description": "Futures best ask.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "fut_bid": {
+            "description": "Futures best bid.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "futures_instrument": {
+            "description": "Futures contract instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "lot_size": {
+            "description": "Lot size.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "spot_ask": {
+            "description": "Spot best ask.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "spot_bid": {
+            "description": "Spot best bid.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "underlying": {
+            "description": "Spot equity instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
           }
         },
         "additionalProperties": false
@@ -20429,6 +21798,10 @@
           }
         }
       },
+      "ExtensionId": {
+        "description": "Stable extension identifier: 1..=64 chars of `[a-z0-9_.-]`, starting with `[a-z]`.",
+        "type": "string"
+      },
       "FeeBreakdown": {
         "description": "Itemized Indian equity/F&O transaction cost breakdown for a single fill.\n\nEach component is computed by `tantra-market-compute::finance::india::costs`'s statutory calculators; this type is just the shared wire shape they fill in.",
         "type": "object",
@@ -22081,6 +23454,136 @@
           }
         }
       },
+      "HedgeCandidateDto": {
+        "description": "Ranked protective hedge candidate in `HedgeScanResponse`.",
+        "type": "object",
+        "required": [
+          "dte_days",
+          "estimated_fees_inr",
+          "expiry",
+          "lots",
+          "net_delta",
+          "net_gamma",
+          "net_premium_inr",
+          "net_theta",
+          "net_vega",
+          "oi_aligned",
+          "payoff_curve",
+          "premium_pct_of_equity",
+          "proposal",
+          "structure"
+        ],
+        "properties": {
+          "dte_days": {
+            "description": "Days to expiry.",
+            "type": "integer",
+            "format": "int64"
+          },
+          "estimated_fees_inr": {
+            "description": "Estimated statutory + brokerage fees (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "expiry": {
+            "description": "Expiry date.",
+            "type": "string",
+            "format": "date"
+          },
+          "lots": {
+            "description": "Lots sized to beta-adjusted exposure.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "net_delta": {
+            "description": "Net Black-76 delta.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "net_gamma": {
+            "description": "Net Black-76 gamma.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "net_premium_inr": {
+            "description": "Net premium (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "net_theta": {
+            "description": "Net Black-76 theta/day.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "net_vega": {
+            "description": "Net Black-76 vega/1% IV.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "oi_aligned": {
+            "description": "Whether strikes align with OI walls.",
+            "type": "boolean"
+          },
+          "payoff_curve": {
+            "description": "`-10%..+10%` payoff curve.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/HedgePayoffPointDto"
+            }
+          },
+          "premium_pct_of_equity": {
+            "description": "Net premium as `%` of equity.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "proposal": {
+            "description": "Advisory `OrderBasketProposal` (`BuyFirstMarginBenefit` ordering).",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OrderBasketProposal"
+              }
+            ]
+          },
+          "structure": {
+            "description": "Structure kind (`protective_put`, `bear_put_spread`, `zero_cost_collar`, `put_ratio_spread`).",
+            "type": "string"
+          }
+        }
+      },
+      "HedgeHoldingDto": {
+        "description": "One portfolio holding input for `POST /api/v2/derivatives/hedge-scan`.",
+        "type": "object",
+        "required": [
+          "beta_to_benchmark",
+          "instrument",
+          "market_value"
+        ],
+        "properties": {
+          "beta_to_benchmark": {
+            "description": "Beta to benchmark.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "has_15d_event": {
+            "description": "Whether this holding has a known catalyst within 15 days.",
+            "default": false,
+            "type": "boolean"
+          },
+          "instrument": {
+            "description": "Underlying equity instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "market_value": {
+            "description": "Current mark-to-market value in INR.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "additionalProperties": false
+      },
       "HedgeLegDto": {
         "description": "Single leg inside a synthesized option/futures hedge recommendation.",
         "type": "object",
@@ -22255,6 +23758,122 @@
           }
         ]
       },
+      "HedgeOptionQuoteDto": {
+        "description": "One option quote row for `POST /api/v2/derivatives/hedge-scan`.",
+        "type": "object",
+        "required": [
+          "ask",
+          "bid",
+          "exchange",
+          "expiry",
+          "instrument",
+          "option_type",
+          "strike"
+        ],
+        "properties": {
+          "ask": {
+            "description": "Best ask price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "bid": {
+            "description": "Best bid price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "exchange": {
+            "description": "Derivatives exchange.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Exchange"
+              }
+            ]
+          },
+          "expiry": {
+            "description": "Expiry date.",
+            "type": "string",
+            "format": "date"
+          },
+          "fallback_vol": {
+            "description": "Fallback volatility fraction.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "instrument": {
+            "description": "Option contract instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "iv": {
+            "description": "Observed IV (optional).",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "oi": {
+            "description": "Open interest.",
+            "default": "0",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "option_type": {
+            "description": "Call or Put.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/OptionType"
+              }
+            ]
+          },
+          "strike": {
+            "description": "Strike price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HedgePayoffPointDto": {
+        "description": "One point on the `-10%..+10%` hedged vs unhedged payoff curve.",
+        "type": "object",
+        "required": [
+          "hedge_pnl",
+          "hedged_pnl",
+          "shock_pct",
+          "unhedged_pnl"
+        ],
+        "properties": {
+          "hedge_pnl": {
+            "description": "Option hedge PnL (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "hedged_pnl": {
+            "description": "Combined hedged PnL (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "shock_pct": {
+            "description": "Benchmark shock percentage.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "unhedged_pnl": {
+            "description": "Unhedged portfolio PnL (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
+      },
       "HedgeRecommendationDto": {
         "description": "Complete synthesized hedge recommendation for one target horizon.",
         "type": "object",
@@ -22342,6 +23961,144 @@
                 "$ref": "#/definitions/HedgeStructureKindDto"
               }
             ]
+          }
+        }
+      },
+      "HedgeScanRequest": {
+        "title": "HedgeScanRequest",
+        "description": "Request for `POST /api/v2/derivatives/hedge-scan`.",
+        "type": "object",
+        "required": [
+          "benchmark",
+          "benchmark_spot",
+          "holdings",
+          "lot_size",
+          "option_chain"
+        ],
+        "properties": {
+          "benchmark": {
+            "description": "Benchmark instrument (e.g. `NSE:NIFTY 50`).",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          },
+          "benchmark_spot": {
+            "description": "Current benchmark spot price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "holdings": {
+            "description": "Portfolio holdings.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/HedgeHoldingDto"
+            }
+          },
+          "india_vix": {
+            "description": "Optional INDIAVIX level.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "lot_size": {
+            "description": "Option contract lot size.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "max_dte_days": {
+            "description": "Max DTE days (default 30).",
+            "default": null,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "oi_resistance_strike": {
+            "description": "Optional OI resistance strike.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "oi_support_strike": {
+            "description": "Optional OI support strike.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "option_chain": {
+            "description": "Option chain quotes (`DTE <= max_dte_days`).",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/HedgeOptionQuoteDto"
+            }
+          },
+          "risk_free_rate": {
+            "description": "Risk-free rate fraction (default `0.065`).",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HedgeScanResponse": {
+        "description": "Response for `POST /api/v2/derivatives/hedge-scan`.",
+        "type": "object",
+        "required": [
+          "beta_adjusted_exposure",
+          "candidates",
+          "event_exposure_pct",
+          "portfolio_beta",
+          "top_concentration_pct",
+          "total_portfolio_value"
+        ],
+        "properties": {
+          "beta_adjusted_exposure": {
+            "description": "Beta-adjusted exposure (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "candidates": {
+            "description": "Ranked protective hedge structures.",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/HedgeCandidateDto"
+            }
+          },
+          "event_exposure_pct": {
+            "description": "`%` of equity exposed to 15-day events.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "portfolio_beta": {
+            "description": "Value-weighted portfolio beta.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "top_concentration_pct": {
+            "description": "Top single-stock concentration `%`.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "total_portfolio_value": {
+            "description": "Total portfolio market value (INR).",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           }
         }
       },
@@ -22720,6 +24477,46 @@
           }
         },
         "additionalProperties": false
+      },
+      "IndexChurnAction": {
+        "description": "Strategic-index rebalance churn classification for a basket leg.",
+        "oneOf": [
+          {
+            "description": "Held outside the reconstituted strategic index; exited at market (`target_qty = 0`).",
+            "type": "string",
+            "enum": [
+              "exited_drop"
+            ]
+          },
+          {
+            "description": "Newly added to the strategic index.",
+            "type": "string",
+            "enum": [
+              "new_addition"
+            ]
+          },
+          {
+            "description": "Existing constituent trimmed to target weight.",
+            "type": "string",
+            "enum": [
+              "trimmed"
+            ]
+          },
+          {
+            "description": "Existing constituent topped up via SIP / recycled proceeds.",
+            "type": "string",
+            "enum": [
+              "topped_up"
+            ]
+          },
+          {
+            "description": "Existing constituent already at target quantity.",
+            "type": "string",
+            "enum": [
+              "unchanged"
+            ]
+          }
+        ]
       },
       "IndicatorComputeRequest": {
         "title": "IndicatorComputeRequest",
@@ -24413,6 +26210,39 @@
           }
         }
       },
+      "MarketCapBucket": {
+        "description": "Jurisdiction-neutral market capitalization bucket (`large`, `mid`, `small`, `micro`).\n\nJurisdiction-specific cutoff logic (such as SEBI/AMFI rank cutoffs) lives outside L0 in `tantra-data` / `tantra-market-compute`.",
+        "oneOf": [
+          {
+            "description": "Large capitalization tier.",
+            "type": "string",
+            "enum": [
+              "large"
+            ]
+          },
+          {
+            "description": "Mid capitalization tier.",
+            "type": "string",
+            "enum": [
+              "mid"
+            ]
+          },
+          {
+            "description": "Small capitalization tier.",
+            "type": "string",
+            "enum": [
+              "small"
+            ]
+          },
+          {
+            "description": "Micro capitalization tier.",
+            "type": "string",
+            "enum": [
+              "micro"
+            ]
+          }
+        ]
+      },
       "MarketCircuitHalt": {
         "description": "Market-wide index circuit breaker state (10%, 15%, 20%).",
         "type": "object",
@@ -25256,6 +27086,106 @@
           }
         ]
       },
+      "OptionParityQuoteDto": {
+        "description": "Put-call parity quote for `POST /api/v2/derivatives/arbitrage-scan`.",
+        "type": "object",
+        "required": [
+          "call_ask",
+          "call_bid",
+          "exchange",
+          "expiry",
+          "lot_size",
+          "put_ask",
+          "put_bid",
+          "risk_free_rate",
+          "spot",
+          "strike",
+          "underlying"
+        ],
+        "properties": {
+          "call_ask": {
+            "description": "Call ask.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "call_bid": {
+            "description": "Call bid.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "exchange": {
+            "description": "Derivatives exchange.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/Exchange"
+              }
+            ]
+          },
+          "expiry": {
+            "description": "Option expiry date.",
+            "type": "string",
+            "format": "date"
+          },
+          "lot_size": {
+            "description": "Lot size.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "put_ask": {
+            "description": "Put ask.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "put_bid": {
+            "description": "Put bid.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "risk_free_rate": {
+            "description": "Risk-free rate fraction.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "spot": {
+            "description": "Spot price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "strike": {
+            "description": "Strike price.",
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "underlying": {
+            "description": "Spot underlying instrument.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "OptionType": {
+        "description": "Option right.",
+        "oneOf": [
+          {
+            "description": "Call option.",
+            "type": "string",
+            "enum": [
+              "call"
+            ]
+          },
+          {
+            "description": "Put option.",
+            "type": "string",
+            "enum": [
+              "put"
+            ]
+          }
+        ]
+      },
       "OptionsCapitalCheck": {
         "description": "Validated capital-suitability check for an options candidate.",
         "type": "object",
@@ -25840,6 +27770,37 @@
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           }
         }
+      },
+      "OrderBasketProposal": {
+        "description": "Advisory basket of orders proposed by an extension.\n\nA proposal is untrusted advisory data: it never reaches a broker except as staged `Decision`s through the shared `RiskEngine` (AGENTS.md: AI/script output is untrusted).",
+        "type": "object",
+        "required": [
+          "extension_id",
+          "legs",
+          "title"
+        ],
+        "properties": {
+          "extension_id": {
+            "description": "Proposing extension.",
+            "allOf": [
+              {
+                "$ref": "#/definitions/ExtensionId"
+              }
+            ]
+          },
+          "legs": {
+            "description": "Legs (1..=200, at most one leg per canonical `(exchange, symbol)`).",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/BasketLeg"
+            }
+          },
+          "title": {
+            "description": "Title (1..=128).",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       },
       "OrderCancelResponse": {
         "description": "`POST /orders/{id}/cancel` data.\n\ntantra-runtime gap 0079, plan 0020.",
@@ -28669,6 +30630,11 @@
             "default": false,
             "type": "boolean"
           },
+          "exit_outside_universe": {
+            "description": "Exit held instruments outside the target universe at market (`target_qty = 0`, default true).",
+            "default": true,
+            "type": "boolean"
+          },
           "ignore_unaffordable": {
             "description": "Drop universe names that one equal-weight target cannot afford one share of, unless held.",
             "default": false,
@@ -28691,6 +30657,11 @@
             "default": true,
             "type": "boolean"
           },
+          "sync_latest_universe": {
+            "description": "When true and `universe_id` is provided, refresh the latest index constituents before planning.",
+            "default": false,
+            "type": "boolean"
+          },
           "universe": {
             "description": "Target universe (1 to 100). Empty: the instruments currently held long.",
             "default": [],
@@ -28698,6 +30669,14 @@
             "items": {
               "$ref": "#/definitions/InstrumentId"
             }
+          },
+          "universe_id": {
+            "description": "Optional strategic-index identifier (e.g. `nifty200_alpha30`) to resolve/sync.",
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "additionalProperties": false
@@ -28734,6 +30713,13 @@
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
+          "churn_actions": {
+            "description": "Strategic-index churn action per canonical symbol (`exited_drop`, `new_addition`, ...).",
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/definitions/IndexChurnAction"
+            }
+          },
           "currency": {
             "description": "Currency of every amount.",
             "allOf": [
@@ -28758,12 +30744,28 @@
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
+          "gross_drop_exit_proceeds": {
+            "description": "Gross exit proceeds from dropped index holdings before fees.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
           "ignored_unaffordable": {
             "description": "Universe names pruned by `ignore_unaffordable`.",
             "type": "array",
             "items": {
               "$ref": "#/definitions/InstrumentId"
             }
+          },
+          "net_drop_exit_proceeds": {
+            "description": "Net exit proceeds from dropped index holdings after statutory + DP fees.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
           "per_stock_target": {
             "description": "Equal-weight target value per instrument.",
@@ -30945,6 +32947,56 @@
           }
         }
       },
+      "ResponseEnvelope_for_ArbitrageScanResponse": {
+        "title": "ResponseEnvelope_for_ArbitrageScanResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ArbitrageScanResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
       "ResponseEnvelope_for_Array_of_RunManifest": {
         "title": "ResponseEnvelope_for_Array_of_RunManifest",
         "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
@@ -31159,6 +33211,106 @@
             "anyOf": [
               {
                 "$ref": "#/definitions/BarsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
+      "ResponseEnvelope_for_BasketApproveResponse": {
+        "title": "ResponseEnvelope_for_BasketApproveResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/BasketApproveResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
+      "ResponseEnvelope_for_BasketProposeResponse": {
+        "title": "ResponseEnvelope_for_BasketProposeResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/BasketProposeResponse"
               },
               {
                 "type": "null"
@@ -32009,6 +34161,56 @@
             "anyOf": [
               {
                 "$ref": "#/definitions/HealthResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
+      "ResponseEnvelope_for_HedgeScanResponse": {
+        "title": "ResponseEnvelope_for_HedgeScanResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/HedgeScanResponse"
               },
               {
                 "type": "null"
@@ -33952,6 +36154,56 @@
             "anyOf": [
               {
                 "$ref": "#/definitions/ResearchDossiersListResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "description": "The failure; absent on a success.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "description": "Response metadata (provenance, pagination cursor); absent when unset. tantra-runtime gap 0079, plan 0020.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/EnvelopeMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "description": "The wire schema version the payload was written against.",
+            "default": "4",
+            "type": "string"
+          }
+        }
+      },
+      "ResponseEnvelope_for_ScreenerResponse": {
+        "title": "ResponseEnvelope_for_ScreenerResponse",
+        "description": "The response envelope every transport wraps a payload in (ADR 0012).\n\nA success carries `data`; a failure carries `error`. Both are optional on the wire so a payload from a newer server (extra fields, both absent) still parses for an older client.",
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "description": "The API version the server answered under.",
+            "default": "v2",
+            "type": "string"
+          },
+          "data": {
+            "description": "The payload; absent on a failure.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ScreenerResponse"
               },
               {
                 "type": "null"
@@ -37315,6 +39567,80 @@
           }
         ]
       },
+      "ScreenerFilterOp": {
+        "description": "Comparison operator for a [`ScreenerFilterRule`].",
+        "oneOf": [
+          {
+            "description": "Strictly greater than `value`.",
+            "type": "string",
+            "enum": [
+              "gt"
+            ]
+          },
+          {
+            "description": "Greater than or equal to `value`.",
+            "type": "string",
+            "enum": [
+              "gte"
+            ]
+          },
+          {
+            "description": "Strictly less than `value`.",
+            "type": "string",
+            "enum": [
+              "lt"
+            ]
+          },
+          {
+            "description": "Less than or equal to `value`.",
+            "type": "string",
+            "enum": [
+              "lte"
+            ]
+          },
+          {
+            "description": "Equal to `value`.",
+            "type": "string",
+            "enum": [
+              "eq"
+            ]
+          },
+          {
+            "description": "Inclusive range `[value, max]`.",
+            "type": "string",
+            "enum": [
+              "between"
+            ]
+          }
+        ]
+      },
+      "ScreenerFilterRule": {
+        "description": "One exact `Decimal` filter predicate in a [`ScreenerQuerySpec`].",
+        "type": "object",
+        "required": [
+          "field",
+          "op",
+          "value"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "max": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "op": {
+            "$ref": "#/definitions/ScreenerFilterOp"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "ScreenerQuery": {
         "title": "ScreenerQuery",
         "description": "`GET /screener/scans` query parameters.\n\nThe structured values are JSON text inside the query string, so the whole request is one flat string map on every transport.",
@@ -37376,6 +39702,48 @@
             "type": [
               "string",
               "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScreenerQuerySpec": {
+        "title": "ScreenerQuerySpec",
+        "description": "Canonical screener query specification compiled from natural language or presets.",
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/ScreenerFilterRule"
+            }
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint32",
+            "minimum": 0.0
+          },
+          "sort_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sort_desc": {
+            "default": false,
+            "type": "boolean"
+          },
+          "universe": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/UniverseExpr"
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         },
@@ -42116,6 +44484,137 @@
             }
           }
         }
+      },
+      "UniverseExpr": {
+        "description": "Compound universe algebra supporting `OR`/`AND` across indices, sectors, and market caps.",
+        "oneOf": [
+          {
+            "description": "Members of a named index (e.g., `niftymidcap150`).",
+            "type": "object",
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "index"
+                ]
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Instruments in a given sector (e.g., `Financial Services`).",
+            "type": "object",
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "sector"
+                ]
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Instruments in a given market-cap bucket (e.g., `MidCap`).",
+            "type": "object",
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "market_cap"
+                ]
+              },
+              "value": {
+                "$ref": "#/definitions/MarketCapBucket"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Explicit single instrument.",
+            "type": "object",
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "symbol"
+                ]
+              },
+              "value": {
+                "$ref": "#/definitions/InstrumentId"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Intersection of child expressions (`1..` children).",
+            "type": "object",
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "and"
+                ]
+              },
+              "value": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/UniverseExpr"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "Union of child expressions (`1..` children).",
+            "type": "object",
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "or"
+                ]
+              },
+              "value": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/UniverseExpr"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
       },
       "UniverseMemberDto": {
         "title": "UniverseMemberDto",

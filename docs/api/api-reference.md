@@ -65,6 +65,13 @@ Caller- and workspace-scoped conversational chat threads
 | `PATCH` | `/chat/threads/{id}` | any token | Update title, archived flag, or model on a chat thread | `workspace`? | `PatchChatThreadRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_ChatThreadDto` |
 | `DELETE` | `/chat/threads/{id}` | any token | Permanently delete a chat thread and its messages | `workspace`? | — | `ResponseEnvelope_for_DeleteChatThreadResponse` |
 
+## derivatives
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `POST` | `/derivatives/arbitrage-scan` | read | Scan cash-futures carry, put-call parity, and calendar IV spreads net of fees | — | `ArbitrageScanRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_ArbitrageScanResponse` |
+| `POST` | `/derivatives/hedge-scan` | read | Rank 15-day portfolio protective option structures and payoff curves | — | `HedgeScanRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_HedgeScanResponse` |
+
 ## experimental-analysis
 
 Multi-asset statistical & event study workbench
@@ -129,6 +136,7 @@ Market data endpoints (instruments, quotes, bars, depth)
 | `GET` | `/options/chain` | read | Live multi-expiry option chain with OI, IV, Greeks, PCR, and Max Pain | `symbol`, `expiry`?, `as_of`? | — | `ResponseEnvelope_for_OptionsChainResponse` |
 | `GET` | `/options/oi-timeseries` | read | Intraday PE-CE OI, PCR, ATM straddle decay and Smart OI zones (expired-expiry replay) | `symbol`, `expiry`?, `as_of`?, `limit`? | — | `ResponseEnvelope_for_OptionsOiTimeseriesResponse` |
 | `GET` | `/quotes` | read | Get latest quotes | — | — | `ResponseEnvelope_for_QuotesResponse` |
+| `POST` | `/screener/scans` | read | Compound OR/AND universe & Decimal metric screener scan | — | `ScreenerQuerySpec` (≤ 1024 KiB) | `ResponseEnvelope_for_ScreenerResponse` |
 
 ## market-reference
 
@@ -166,6 +174,8 @@ Meta endpoints (schema, health, capabilities)
 
 | Method | Path | Scope | Summary | Query | Request | Response |
 | --- | --- | --- | --- | --- | --- | --- |
+| `POST` | `/baskets/propose` | trade | Stage an atomic multi-leg basket with risk, margin, and cash-delta readiness | — | `BasketProposeRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_BasketProposeResponse` |
+| `POST` | `/baskets/{ticket_id}/approve` | trade | Approve and wave-execute a staged basket ticket (cash-gated for live) | — | `BasketApproveRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_BasketApproveResponse` |
 | `POST` | `/orders/basket` | trade | POST /orders/basket | — | `OrdersBasketRequest` (≤ 256 KiB) | `ResponseEnvelope_for_BasketQueuedResponse` |
 | `POST` | `/orders/cancel-all` | trade | POST /orders/cancel-all | — | — | `ResponseEnvelope_for_OrdersCancelAllResponse` |
 | `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | `ResponseEnvelope_for_OrderDto` |
