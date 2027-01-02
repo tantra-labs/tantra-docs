@@ -99,6 +99,16 @@ Multi-asset statistical & event study workbench
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/funds` | read | GET /funds | — | — | `ResponseEnvelope_for_FundsResponse` |
 
+## gtt
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/gtt` | read | GET /gtt | — | — | `ResponseEnvelope_for_GttListResponse` |
+| `POST` | `/gtt` | trade | POST /gtt | — | `GttCreateRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_GttDto` |
+| `GET` | `/gtt/{id}` | read | GET /gtt/{id} | — | — | `ResponseEnvelope_for_GttDto` |
+| `PATCH` | `/gtt/{id}` | trade | PATCH /gtt/{id} | — | `GttModifyRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_GttDto` |
+| `DELETE` | `/gtt/{id}` | trade | DELETE /gtt/{id} | — | — | `ResponseEnvelope_for_GttDto` |
+
 ## holdings
 
 | Method | Path | Scope | Summary | Query | Request | Response |
@@ -111,6 +121,13 @@ Multi-asset statistical & event study workbench
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/instruments/{id}/profile` | read | GET /instruments/{id}/profile | — | — | `ResponseEnvelope_for_SymbolProfileDto` |
 
+## kill-switch
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/kill-switch` | admin | GET /kill-switch | — | — | `ResponseEnvelope_for_KillSwitchStatusResponse` |
+| `POST` | `/kill-switch` | admin | POST /kill-switch | — | `KillSwitchRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_KillSwitchStatusResponse` |
+
 ## library
 
 | Method | Path | Scope | Summary | Query | Request | Response |
@@ -119,6 +136,13 @@ Multi-asset statistical & event study workbench
 | `GET` | `/studies/library/entries` | read | Search the indicator/study library | `query`?, `kind`?, `family`?, `limit`? | — | `ResponseEnvelope_for_FreeFormJson` |
 | `GET` | `/studies/library/entries/{id}` | read | Describe one library entry (markdown or json) | `format`? | — | `ResponseEnvelope_for_FreeFormJson` |
 | `POST` | `/studies/signal-study` | read | Run a signal event study | — | `SignalStudyRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_FreeFormJson` |
+
+## margins
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `POST` | `/margins/basket` | read | POST /margins/basket | — | `MarginBasketRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_MarginResponse` |
+| `POST` | `/margins/orders` | read | POST /margins/orders | — | `MarginOrderRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_MarginResponse` |
 
 ## market
 
@@ -170,6 +194,17 @@ Meta endpoints (schema, health, capabilities)
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/openapi.json` | public | GET /openapi.json | — | — | `FreeFormJson` |
 
+## options
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/options/expired-bars` | read | Fetch historical bars for an expired option contract | — | — | `ResponseEnvelope_for_ExpiredOptionBarsResponse` |
+| `GET` | `/options/expiries` | read | List available option expiry dates for an underlying | — | — | `ResponseEnvelope_for_OptionExpiriesResponse` |
+| `POST` | `/options/greeks` | read | Batch Black-76 option price and Greeks calculation | — | `OptionGreeksBatchRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OptionGreeksBatchResponse` |
+| `POST` | `/options/payoff` | read | Compute expiry payoff curve for multi-leg option positions | — | `OptionPayoffRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OptionPayoffResponse` |
+| `POST` | `/options/resolve` | read | Resolve ATM/ITM/OTM option strike for an underlying and expiry | — | `OptionResolveRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OptionResolveResponse` |
+| `GET` | `/options/synthetic-future` | read | Compute ATM synthetic future price (K + C - P) | — | — | `ResponseEnvelope_for_SyntheticFutureResponse` |
+
 ## orders
 
 | Method | Path | Scope | Summary | Query | Request | Response |
@@ -178,9 +213,18 @@ Meta endpoints (schema, health, capabilities)
 | `POST` | `/baskets/{ticket_id}/approve` | trade | Approve and wave-execute a staged basket ticket (cash-gated for live) | — | `BasketApproveRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_BasketApproveResponse` |
 | `POST` | `/orders/basket` | trade | POST /orders/basket | — | `OrdersBasketRequest` (≤ 256 KiB) | `ResponseEnvelope_for_BasketQueuedResponse` |
 | `POST` | `/orders/cancel-all` | trade | POST /orders/cancel-all | — | — | `ResponseEnvelope_for_OrdersCancelAllResponse` |
+| `POST` | `/orders/options-multi` | trade | POST /orders/options-multi | — | `OptionsMultiRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OptionsMultiResponse` |
+| `POST` | `/orders/smart` | trade | POST /orders/smart | — | `OrdersSmartRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OrdersSmartResponse` |
+| `POST` | `/orders/split` | trade | POST /orders/split | — | `OrdersSplitRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OrdersSplitResponse` |
+| `GET` | `/orders/super` | trade | GET /orders/super | — | — | `ResponseEnvelope_for_SuperOrderListResponse` |
+| `POST` | `/orders/super` | trade | POST /orders/super | — | `SuperOrderRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_SuperOrderCreateResponse` |
+| `GET` | `/orders/super/{id}` | trade | GET /orders/super/{id} | — | — | `ResponseEnvelope_for_SuperOrderDto` |
+| `PATCH` | `/orders/super/{id}` | trade | PATCH /orders/super/{id} | — | `SuperOrderModifyRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_SuperOrderDto` |
+| `DELETE` | `/orders/super/{id}` | trade | DELETE /orders/super/{id} | — | — | `ResponseEnvelope_for_SuperOrderDto` |
 | `GET` | `/orders/{id}` | trade | GET /orders/{id} | — | — | `ResponseEnvelope_for_OrderDto` |
 | `PATCH` | `/orders/{id}` | trade | PATCH /orders/{id} | — | `OrderModifyRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_OrderDto` |
 | `POST` | `/orders/{id}/cancel` | trade | POST /orders/{id}/cancel | — | — | `ResponseEnvelope_for_OrderCancelResponse` |
+| `POST` | `/postbacks/{broker}` | public | Receive broker order postback webhook | — | `FreeFormJson` (≤ 1024 KiB) | `ResponseEnvelope_for_PostbackAckResponse` |
 
 ## portfolio
 
@@ -255,6 +299,13 @@ Ledger, tax, fees, audit, concentration, WAC and equity-curve reports
 | `POST` | `/research/dossiers/{id}/verify` | any token | POST /research/dossiers/{id}/verify | — | — | `ResponseEnvelope_for_ResearchDossierResponse` |
 | `POST` | `/trade-plan` | read | Stateless trade-plan preview over recent daily bars; places no orders | — | `TradePlanPreviewRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_TradePlanPreviewResponse` |
 
+## restricted-scrips
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/restricted-scrips` | admin | GET /restricted-scrips | — | — | `ResponseEnvelope_for_RestrictedScripsListResponse` |
+| `PUT` | `/restricted-scrips` | admin | PUT /restricted-scrips | — | `RestrictedScripsRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_RestrictedScripsResponse` |
+
 ## runs
 
 Backtest and parameter sweep runs, journals
@@ -279,6 +330,18 @@ AST-filtered stock screening
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/screener/scans` | read | Scan a universe with structured filters; paged by limit and next_cursor | `filters`?, `universe`?, `tf`?, `as_of`?, `limit`?, `cursor`? | — | `ResponseEnvelope_for_ScreenerResponse` |
 
+## sessions
+
+| Method | Path | Scope | Summary | Query | Request | Response |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/edis/authorizations` | read | List eDIS delivery sell authorizations | — | — | `ResponseEnvelope_for_EdisAuthResponse` |
+| `POST` | `/edis/authorizations` | trade | Request eDIS delivery sell authorization | — | `EdisAuthRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_EdisAuthResponse` |
+| `GET` | `/sessions` | read | List broker sessions with 3-state SessionHealth | — | — | `ResponseEnvelope_for_SessionsListResponse` |
+| `DELETE` | `/sessions/{broker}` | admin | Revoke a broker session | — | — | `ResponseEnvelope_for_BrokerSessionActionResponse` |
+| `GET` | `/sessions/{broker}/egress` | read | Check static egress IP status for a broker | — | — | `ResponseEnvelope_for_BrokerEgressResponse` |
+| `POST` | `/sessions/{broker}/login` | admin | Initiate or validate a broker session | — | `BrokerLoginRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_BrokerSessionActionResponse` |
+| `POST` | `/sessions/{broker}/renew` | admin | Renew an active broker session token | — | — | `ResponseEnvelope_for_BrokerSessionActionResponse` |
+
 ## strategies
 
 Strategy authoring (catalog, compile, verify)
@@ -287,6 +350,9 @@ Strategy authoring (catalog, compile, verify)
 | --- | --- | --- | --- | --- | --- | --- |
 | `GET` | `/strategies` | research | List compiled strategies | — | — | `ResponseEnvelope_for_StrategiesResponse` |
 | `POST` | `/strategies` | research | Compile a strategy manifest | — | `StrategiesRequest` (≤ 4096 KiB) | `ResponseEnvelope_for_CompiledStrategy` |
+| `POST` | `/strategies/runs/close-all` | trade | Cancel working orders and close strategy runs | — | `StrategyRunActionRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_StrategyRunActionResponse` |
+| `POST` | `/strategies/runs/start` | trade | Start a strategy run with mandatory explicit mode (live or paper) | — | `StrategyRunActionRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_StrategyRunActionResponse` |
+| `POST` | `/strategies/runs/stop` | trade | Stop a strategy run | — | `StrategyRunActionRequest` (≤ 1024 KiB) | `ResponseEnvelope_for_StrategyRunActionResponse` |
 | `POST` | `/strategies/verify` | research | Verify a strategy manifest | — | `StrategyManifest` (≤ 4096 KiB) | `ResponseEnvelope_for_StrategyIr` |
 
 ## strategy-loop
